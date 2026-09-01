@@ -41,3 +41,7 @@ pnpm-lock.yaml
 yarn.lock
 package-lock.json
 bun.lockb
+
+# job-specific resumes + dropped-in reference PDFs (not site content)
+/tailored-resumes/
+/resume.pdf

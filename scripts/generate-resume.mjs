@@ -8,12 +8,13 @@ import { fileURLToPath } from "node:url";
 import PDFDocument from "pdfkit";
 
 import { resumes } from "./resume-content.mjs";
+import { tailoredResumes } from "./resume-tailored.mjs";
 
-const publicDir = path.join(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "..",
-  "public",
-);
+const projectRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+const publicDir = path.join(projectRoot, "public");
+// Job-specific resumes stay out of /public so they are never served with the
+// site, and out of git (see .gitignore).
+const tailoredDir = path.join(projectRoot, "tailored-resumes");
 
 // Type scale follows resume.pdf: a large body size with airy leading so the
 // bullets stay easy to read line by line, rather than a dense one-pager.
@@ -248,13 +249,23 @@ function renderResume(resume, outputPath) {
   });
 }
 
-for (const [language, resume] of Object.entries(resumes)) {
-  const outputPath = path.join(publicDir, resume.fileName);
+async function renderAll(entries, outputDir, label) {
+  const names = Object.entries(entries);
 
-  await renderResume(resume, outputPath);
-  const { size } = fs.statSync(outputPath);
+  if (names.length === 0) return;
+  fs.mkdirSync(outputDir, { recursive: true });
 
-  console.log(
-    `${language} → public/${resume.fileName} (${(size / 1024).toFixed(1)} KB)`,
-  );
+  for (const [key, resume] of names) {
+    const outputPath = path.join(outputDir, resume.fileName);
+
+    await renderResume(resume, outputPath);
+    const { size } = fs.statSync(outputPath);
+
+    console.log(
+      `${key} → ${label}/${resume.fileName} (${(size / 1024).toFixed(1)} KB)`,
+    );
+  }
 }
+
+await renderAll(resumes, publicDir, "public");
+await renderAll(tailoredResumes, tailoredDir, "tailored-resumes");
