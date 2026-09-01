@@ -87,6 +87,13 @@
     "aiError": "Une erreur est survenue en répondant.",
     "resting": "L'assistant fait une pause pour cette session. Les réponses rapides ci-dessous restent disponibles.",
     "inputLabel": "Votre question",
-    "resumeDownload": "Télécharger mon CV"
+    "resumeDownload": "Télécharger mon CV",
+    "quickLinks": {
+      "contact": "Me contacter",
+      "projects": "Voir mes projets",
+      "blogs": "Lire mes articles",
+      "skills": "Voir mes compétences",
+      "linkedin": "Me suivre sur LinkedIn"
+    }
   }
 }

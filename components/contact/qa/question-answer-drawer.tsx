@@ -3,7 +3,8 @@
 import { useEffect } from "react";
 import { Avatar } from "@heroui/avatar";
 import { Divider } from "@heroui/divider";
-import { useParams } from "next/navigation";
+import dynamic from "next/dynamic";
+import { useParams, useRouter } from "next/navigation";
 import {
   Drawer,
   DrawerBody,
@@ -11,14 +12,22 @@ import {
   DrawerHeader,
 } from "@heroui/drawer";
 
+import ContactFormSkeleton from "@/components/contact/contact-form-skeleton";
 import { useTranslation } from "@/i18n/client";
 import { fallbackLng, isLanguage } from "@/i18n/settings";
-import { trackQADrawerOpened } from "@/lib/analytics";
+import { useModal } from "@/providers/modal-provider";
+import { trackContactFormOpened, trackQADrawerOpened } from "@/lib/analytics";
 
 import ChatInput from "./chat/chat-input";
 import ChatMessages from "./chat/chat-messages";
 import { useQaChat } from "./chat/use-qa-chat";
+import { QaNavigationProvider } from "./qa-navigation";
 import RecruiterQuestions from "./recruiter-questions";
+
+const DynamicContactForm = dynamic(
+  () => import("@/components/contact/contact-form"),
+  { loading: () => <ContactFormSkeleton />, ssr: false },
+);
 
 interface QuestionAnswerDrawerProps {
   isOpen: boolean;
@@ -30,6 +39,9 @@ export default function QuestionAnswerDrawer({
   onOpenChange,
 }: QuestionAnswerDrawerProps) {
   const { t } = useTranslation("common");
+  const { t: tHome } = useTranslation("home");
+  const router = useRouter();
+  const { openModal } = useModal();
   const params = useParams<{ lng?: string }>();
   const language =
     typeof params?.lng === "string" && isLanguage(params.lng)
@@ -53,6 +65,24 @@ export default function QuestionAnswerDrawer({
     }
   }, [isOpen]);
 
+  // Classic is multi-page: sections are routes, and contact is a modal that
+  // can be opened from anywhere. Either way the drawer closes first.
+  const navigate = (section: "contact" | "projects" | "blogs" | "skills") => {
+    onOpenChange(false);
+
+    if (section === "contact") {
+      trackContactFormOpened();
+      openModal({
+        title: tHome("intro.contact"),
+        render: () => <DynamicContactForm />,
+      });
+
+      return;
+    }
+
+    router.push(`/${language}/${section}`);
+  };
+
   return (
     <Drawer
       backdrop="transparent"
@@ -74,11 +104,13 @@ export default function QuestionAnswerDrawer({
               <Divider />
             </DrawerHeader>
             <DrawerBody className="flex flex-col gap-3 p-2">
-              <ChatMessages
-                className="h-[45vh] w-full rounded-lg border-1 border-default"
-                messages={messages}
-                onRetry={retryLast}
-              />
+              <QaNavigationProvider navigate={navigate}>
+                <ChatMessages
+                  className="h-[45vh] w-full rounded-lg border-1 border-default"
+                  messages={messages}
+                  onRetry={retryLast}
+                />
+              </QaNavigationProvider>
 
               <RecruiterQuestions
                 isDisabled={isResponding}

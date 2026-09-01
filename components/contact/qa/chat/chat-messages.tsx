@@ -8,25 +8,38 @@ import { Fragment, ReactNode, useEffect, useRef } from "react";
 
 import { useTranslation } from "@/i18n/client";
 
-import ResumeDownloadLink from "../resume-download-link";
+import { QaLinkedInLink, QaResumeLink, QaSectionLink } from "../qa-actions";
+import { isQaSection } from "../qa-navigation";
 
-// The assistant marks "here is my resume" with this token instead of a raw
-// URL, so the answer renders a real download button in the bubble.
-const RESUME_TOKEN = "[[resume]]";
+// The assistant marks a quick action with a token instead of a raw URL, so the
+// answer renders a real button in the bubble.
+const TOKEN_PATTERN =
+  /\[\[(resume|linkedin|contact|projects|blogs|skills)\]\]/g;
 
 /**
  * Hides a half-streamed token so "[[res" never flashes in the bubble before
  * the rest of it arrives.
  */
 function hidePartialToken(text: string) {
-  for (let length = RESUME_TOKEN.length - 1; length > 0; length--) {
-    if (text.endsWith(RESUME_TOKEN.slice(0, length))) {
-      return text.slice(0, text.length - length);
-    }
+  const open = text.lastIndexOf("[[");
+
+  if (open !== -1 && !text.slice(open).includes("]]")) {
+    return text.slice(0, open);
   }
 
-  return text;
+  return text.endsWith("[") ? text.slice(0, -1) : text;
 }
+
+function renderToken(name: string) {
+  if (name === "resume") return <QaResumeLink />;
+  if (name === "linkedin") return <QaLinkedInLink />;
+
+  return isQaSection(name) ? <QaSectionLink section={name} /> : null;
+}
+
+// The prompt asks for at most two; this is the backstop when it over-eagerly
+// tags an answer with every link it can think of.
+const MAX_CHIPS = 2;
 
 function AssistantText({
   text,
@@ -36,17 +49,21 @@ function AssistantText({
   isStreaming: boolean;
 }) {
   const visible = isStreaming ? hidePartialToken(text) : text;
-  const segments = visible.split(RESUME_TOKEN);
+  // split() with a capturing group interleaves text and token names.
+  const parts = visible.split(TOKEN_PATTERN);
+  const rendered = new Set<string>();
 
   return (
     <>
-      {segments.map((segment, index) => (
-        <Fragment key={index}>
-          {segment}
-          {/* Models sometimes repeat the token; only the first becomes a button. */}
-          {index === 0 && segments.length > 1 ? <ResumeDownloadLink /> : null}
-        </Fragment>
-      ))}
+      {parts.map((part, index) => {
+        // Odd indices are the captured token names.
+        if (index % 2 === 0) return <Fragment key={index}>{part}</Fragment>;
+        // Models sometimes repeat a token; only the first becomes a button.
+        if (rendered.has(part) || rendered.size >= MAX_CHIPS) return null;
+        rendered.add(part);
+
+        return <Fragment key={index}>{renderToken(part)}</Fragment>;
+      })}
     </>
   );
 }

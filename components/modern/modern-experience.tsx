@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 
+import { QaNavigationProvider } from "@/components/contact/qa/qa-navigation";
 import ProjectDrawer from "@/components/projects/project-drawer";
 import type { Project } from "@/components/projects/data";
 import { fontDisplay } from "@/config/fonts";
@@ -165,7 +166,16 @@ function ModernExperienceInner({ lng }: { lng: AppLanguage }) {
         onClose={handleCloseDrawer}
       />
 
-      <QaDock isOpen={isQaOpen} language={lng} onOpenChange={setIsQaOpen} />
+      {/* The whole site is one page here, so a quick link closes the dock and
+          scrolls. "blogs" is the section id "blog". */}
+      <QaNavigationProvider
+        navigate={(section) => {
+          setIsQaOpen(false);
+          scrollToSection(section === "blogs" ? "blog" : section);
+        }}
+      >
+        <QaDock isOpen={isQaOpen} language={lng} onOpenChange={setIsQaOpen} />
+      </QaNavigationProvider>
     </div>
   );
 }

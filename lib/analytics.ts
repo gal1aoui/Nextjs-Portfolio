@@ -387,6 +387,15 @@ export const trackResumePdfDownloaded = () => {
   });
 };
 
+export const trackQaQuickLinkClicked = (target: string) => {
+  trackAnalyticsEvent({
+    category: "qa",
+    action: "quick_link_clicked",
+    label: target,
+    value: 1,
+  });
+};
+
 export const trackResumeChatLinkClicked = (language: string) => {
   trackAnalyticsEvent({
     category: "resume",

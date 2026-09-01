@@ -2,6 +2,7 @@ import OpenAI from "openai";
 
 import { isLanguage, type AppLanguage } from "@/i18n/settings";
 import { buildSystemPrompt } from "@/lib/qa/knowledge";
+import { QUICK_LINK_TOKEN_PATTERN, quickLinksFor } from "@/lib/qa/quick-links";
 import { checkRateLimit } from "@/lib/qa/rate-limit";
 
 export const maxDuration = 30;
@@ -14,10 +15,19 @@ const QA_MODEL = "nvidia/nemotron-3.5-lightning-30b-a3b";
 const MAX_MESSAGE_LENGTH = 500;
 const MAX_HISTORY_ITEMS = 12;
 const MAX_HISTORY_ITEM_LENGTH = 1000;
-// max_tokens caps reasoning (<think>) + visible answer together, so it must
-// comfortably exceed the reasoning budget or answers stream back empty.
+// Reasoning is off. This model thinks before it answers, and the whole
+// <think> block is stripped before anything reaches the client, so the user
+// stares at a typing indicator for the entire time. Measured on the real
+// prompt: budget 1024 => ~16s to the first visible token, and omitting the
+// field entirely (the model's own default) => 20-50s. At 0 it is ~1s, with no
+// loss of answer quality for these short grounded replies. Do not raise it
+// without re-measuring.
+const REASONING_BUDGET = 0;
+// Headroom, not a target: answers are normally 2-4 sentences, but a visitor
+// who asks for "everything in detail" gets a long one, and 700 cut those off
+// mid-word. Streaming stops at the model's natural end, so a high cap costs
+// nothing on normal replies.
 const MAX_OUTPUT_TOKENS = 2048;
-const REASONING_BUDGET = 1024;
 
 interface QaHistoryItem {
   role: "user" | "assistant";
@@ -66,6 +76,80 @@ function parseRequest(payload: unknown): QaRequest | null {
   }
 
   return { message: message.trim(), language, history: sanitizedHistory };
+}
+
+/**
+ * Enforces the output rules the prompt asks for but the model does not
+ * reliably follow: no em/en dashes, no markdown bold, and no quick-link
+ * tokens of its own (the route appends those itself).
+ *
+ * It holds back a trailing run of whitespace, dashes, asterisks or a partial
+ * "[[token" because any of those can straddle a chunk boundary ("end to end"
+ * + "— Octopora"), which would otherwise leave a stray space before a comma
+ * or emit half a token.
+ */
+function createTextFilter() {
+  let carry = "";
+  let atStart = true;
+
+  const clean = (text: string) =>
+    text
+      .replace(QUICK_LINK_TOKEN_PATTERN, "")
+      .replace(/\*\*/g, "")
+      .replace(/\s*[—–]\s*/g, ", ")
+      .replace(/\s+,/g, ",")
+      // The model echoes the visitor's phrasing ("Puis-je voir votre CV ?" ->
+      // "Votre CV est disponible"). Only Achref's own artifacts are rewritten,
+      // so "votre équipe" or "your team" are left alone.
+      .replace(/\byour\b(?=\s+(resume|cv|projects?|skills)\b)/gi, "my")
+      .replace(/\bvotre\b(?=\s+(CV|portfolio)\b)/gi, "mon")
+      .replace(/\bvos\b(?=\s+(projets?|comp[ée]tences?)\b)/gi, "mes");
+
+  // Hold the trailing partial word (with its leading spaces) so a dash or a
+  // "[[token]]" is never split across a chunk boundary. A possessive rewrite
+  // spans two words, so when the remainder would end on the trigger word,
+  // hold that back as well and let the pair arrive together.
+  const heldFrom = (text: string) => {
+    const word = text.match(/(\s*\S*)$/)?.[1] ?? "";
+    const head = text.slice(0, text.length - word.length);
+    const trigger = head.match(/\s*\b(?:your|votre|vos)$/i);
+
+    return trigger ? trigger[0] + word : word;
+  };
+
+  // A rewritten "Votre CV" becomes "mon CV", and the model sometimes opens on
+  // a lowercase label ("frontend: React"). Either way the answer should start
+  // with a capital.
+  const capitalizeOpening = (text: string) => {
+    if (!atStart) return text;
+    const index = text.search(/\S/);
+
+    if (index === -1) return text;
+    atStart = false;
+
+    return (
+      text.slice(0, index) + text[index].toUpperCase() + text.slice(index + 1)
+    );
+  };
+
+  return {
+    process(chunk: string): string {
+      const text = carry + chunk;
+
+      carry = heldFrom(text);
+
+      return capitalizeOpening(
+        clean(text.slice(0, text.length - carry.length)),
+      );
+    },
+    flush(): string {
+      const tail = capitalizeOpening(clean(carry));
+
+      carry = "";
+
+      return tail;
+    },
+  };
 }
 
 /**
@@ -198,25 +282,33 @@ export async function POST(req: Request) {
 
     const encoder = new TextEncoder();
     const thinkFilter = createThinkFilter();
+    const textFilter = createTextFilter();
+    const quickLinks = quickLinksFor(request.message, request.language);
 
     const stream = new ReadableStream({
       async start(controller) {
+        let sentAnything = false;
+        const send = (text: string) => {
+          if (!text) return;
+          sentAnything = true;
+          controller.enqueue(encoder.encode(text));
+        };
+
         try {
           for await (const chunk of completion) {
-            const text = thinkFilter.process(
-              chunk.choices[0]?.delta?.content ?? "",
+            send(
+              textFilter.process(
+                thinkFilter.process(chunk.choices[0]?.delta?.content ?? ""),
+              ),
             );
-
-            if (text) {
-              controller.enqueue(encoder.encode(text));
-            }
           }
 
-          const tail = thinkFilter.flush();
-
-          if (tail) {
-            controller.enqueue(encoder.encode(tail));
-          }
+          // Order matters: the think filter's tail still has to be cleaned.
+          send(textFilter.process(thinkFilter.flush()));
+          send(textFilter.flush());
+          // Chips are chosen from the question, not by the model, and only
+          // ride along on an answer that actually arrived.
+          if (sentAnything) send(quickLinks);
         } catch {
           // Client abort or mid-stream upstream failure — close what we have;
           // the client treats a truncated body as a stopped answer.

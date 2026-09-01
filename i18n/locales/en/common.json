@@ -87,6 +87,13 @@
     "aiError": "Something went wrong answering that.",
     "resting": "The assistant is taking a break for this session. The quick answers below still work.",
     "inputLabel": "Your question",
-    "resumeDownload": "Download my resume"
+    "resumeDownload": "Download my resume",
+    "quickLinks": {
+      "contact": "Contact me",
+      "projects": "See my projects",
+      "blogs": "Read my posts",
+      "skills": "See my skills",
+      "linkedin": "Connect on LinkedIn"
+    }
   }
 }

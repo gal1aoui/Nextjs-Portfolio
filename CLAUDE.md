@@ -36,6 +36,10 @@ redirects). Two experiences ship from one codebase:
 `lib/qa/knowledge.ts` from the data modules. Without `NVIDIA_API_KEY` the bot
 degrades to canned-only mode (chips still work).
 
+The model is a reasoning model but runs with `reasoning_budget: 0` — the
+`<think>` block is stripped before it reaches the client, so any budget is time
+the visitor spends watching a typing indicator (~16s at 1024, ~1s at 0).
+
 ## Env vars
 
 - `NVIDIA_API_KEY` — QA bot free-text answers (optional; canned mode without it)
