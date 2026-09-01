@@ -7,7 +7,10 @@ import { checkRateLimit } from "@/lib/qa/rate-limit";
 export const maxDuration = 30;
 
 const NIM_BASE_URL = "https://integrate.api.nvidia.com/v1";
-const QA_MODEL = "nvidia/nemotron-3-nano-30b-a3b";
+// nvidia/nemotron-3-nano-30b-a3b hit end of life on 2026-09-01 and started
+// returning 410, which surfaced as a generic error in the chat. Check
+// https://integrate.api.nvidia.com/v1/models before changing this.
+const QA_MODEL = "nvidia/nemotron-3.5-lightning-30b-a3b";
 const MAX_MESSAGE_LENGTH = 500;
 const MAX_HISTORY_ITEMS = 12;
 const MAX_HISTORY_ITEM_LENGTH = 1000;
@@ -233,13 +236,26 @@ export async function POST(req: Request) {
       return Response.json({ error: "rate_limited" }, { status: 429 });
     }
 
-    if (
-      error instanceof OpenAI.APIConnectionError ||
-      (error instanceof OpenAI.APIError &&
+    /* eslint-disable no-console */
+    if (error instanceof OpenAI.APIError) {
+      // 404/410 here means QA_MODEL was retired or is not enabled for this
+      // account — the failure is upstream, not a bug in this route.
+      console.error(
+        `[qa] NIM error ${error.status} for model ${QA_MODEL}: ${error.message}`,
+      );
+
+      if (
         typeof error.status === "number" &&
-        error.status >= 500)
-    ) {
+        (error.status >= 500 || error.status === 404 || error.status === 410)
+      ) {
+        return Response.json({ error: "upstream" }, { status: 502 });
+      }
+    } else if (error instanceof OpenAI.APIConnectionError) {
+      console.error("[qa] NIM connection error", error);
+
       return Response.json({ error: "upstream" }, { status: 502 });
+    } else {
+      console.error("[qa] unexpected error", error);
     }
 
     return Response.json({ error: "unknown" }, { status: 500 });

@@ -31,7 +31,7 @@ redirects). Two experiences ship from one codebase:
 ## AI QA bot
 
 `app/api/qa/route.ts` streams answers from **NVIDIA NIM**
-(`nvidia/nemotron-3-nano-30b-a3b` via the `openai` SDK, baseURL
+(`nvidia/nemotron-3.5-lightning-30b-a3b` via the `openai` SDK, baseURL
 `https://integrate.api.nvidia.com/v1`). Grounding prompt built in
 `lib/qa/knowledge.ts` from the data modules. Without `NVIDIA_API_KEY` the bot
 degrades to canned-only mode (chips still work).
