@@ -46,7 +46,7 @@ degrades to canned-only mode (chips still work).
 
 All `lib/analytics.ts` events fan out to Vercel Analytics + GA4 + Mixpanel
 when the corresponding env vars are set. `siteConfig.yearsOfExperience`
-(config/site.ts) is the single source for the "4+ years" figure.
+(config/site.ts) is the single source for the "5+ years" figure.
 
 After deploy: add a Vercel WAF rate-limit rule on `/api/qa` (the in-code
 limiter in `lib/qa/rate-limit.ts` is per-warm-instance best effort).
@@ -54,5 +54,7 @@ limiter in `lib/qa/rate-limit.ts` is per-warm-instance best effort).
 ## Commands
 
 - `npm run dev` / `npm run build` / `npm run lint` (lint auto-fixes)
+- `npm run resume:generate` — rebuilds both resume PDFs from
+  `scripts/resume-content.mjs` (never edit the PDFs in `public/` directly)
 - `npm run i18n:lint` / `i18n:status` — locale JSON parity checks
 - Typecheck: `npx tsc --noEmit`

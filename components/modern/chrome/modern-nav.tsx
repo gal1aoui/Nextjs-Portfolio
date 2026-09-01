@@ -1,6 +1,6 @@
 "use client";
 
-import { BotIcon, Logo } from "@/components/icons";
+import { Logo } from "@/components/icons";
 import ExperienceModeToggle from "@/components/experience-mode/experience-mode-toggle";
 import { useScrollHidden } from "@/components/hooks/use-scroll-hidden";
 import LanguageSwitcher from "@/components/language-switcher";
@@ -9,10 +9,9 @@ import { useTranslation } from "@/i18n/client";
 
 interface ModernNavProps {
   onScrollTop: () => void;
-  onOpenQa: () => void;
 }
 
-export default function ModernNav({ onScrollTop, onOpenQa }: ModernNavProps) {
+export default function ModernNav({ onScrollTop }: ModernNavProps) {
   const { t } = useTranslation("common");
   const isHidden = useScrollHidden(120);
 
@@ -38,14 +37,6 @@ export default function ModernNav({ onScrollTop, onOpenQa }: ModernNavProps) {
         <ThemeSwitch />
         <LanguageSwitcher />
         <ExperienceModeToggle placement="modern-nav" />
-        <button
-          aria-label={t("qa.tooltip")}
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-default-300 transition-colors hover:border-foreground"
-          type="button"
-          onClick={onOpenQa}
-        >
-          <BotIcon />
-        </button>
       </div>
     </header>
   );

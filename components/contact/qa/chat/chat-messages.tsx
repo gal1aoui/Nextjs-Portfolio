@@ -4,9 +4,52 @@ import type { ChatMessage, QaErrorReason } from "./types";
 
 import { Avatar } from "@heroui/avatar";
 import { Button } from "@heroui/button";
-import { ReactNode, useEffect, useRef } from "react";
+import { Fragment, ReactNode, useEffect, useRef } from "react";
 
 import { useTranslation } from "@/i18n/client";
+
+import ResumeDownloadLink from "../resume-download-link";
+
+// The assistant marks "here is my resume" with this token instead of a raw
+// URL, so the answer renders a real download button in the bubble.
+const RESUME_TOKEN = "[[resume]]";
+
+/**
+ * Hides a half-streamed token so "[[res" never flashes in the bubble before
+ * the rest of it arrives.
+ */
+function hidePartialToken(text: string) {
+  for (let length = RESUME_TOKEN.length - 1; length > 0; length--) {
+    if (text.endsWith(RESUME_TOKEN.slice(0, length))) {
+      return text.slice(0, text.length - length);
+    }
+  }
+
+  return text;
+}
+
+function AssistantText({
+  text,
+  isStreaming,
+}: {
+  text: string;
+  isStreaming: boolean;
+}) {
+  const visible = isStreaming ? hidePartialToken(text) : text;
+  const segments = visible.split(RESUME_TOKEN);
+
+  return (
+    <>
+      {segments.map((segment, index) => (
+        <Fragment key={index}>
+          {segment}
+          {/* Models sometimes repeat the token; only the first becomes a button. */}
+          {index === 0 && segments.length > 1 ? <ResumeDownloadLink /> : null}
+        </Fragment>
+      ))}
+    </>
+  );
+}
 
 function TypingDots() {
   return (
@@ -95,7 +138,10 @@ export default function ChatMessages({
                   </div>
                 ) : (
                   <div className="max-w-[85%] whitespace-pre-wrap rounded-2xl bg-default-100 px-3 py-2 text-sm leading-relaxed">
-                    {message.text}
+                    <AssistantText
+                      isStreaming={message.status === "streaming"}
+                      text={message.text}
+                    />
                     {message.status === "streaming" ? (
                       <span
                         aria-hidden

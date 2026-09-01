@@ -5,6 +5,7 @@ import { useRef } from "react";
 import { Button } from "@heroui/button";
 
 import ContactFormSkeleton from "@/components/contact/contact-form-skeleton";
+import PdfRendererSkeleton from "@/components/pdf-renderer-skeleton";
 import { useTranslation } from "@/i18n/client";
 import { useModal } from "@/providers/modal-provider";
 import {
@@ -27,6 +28,11 @@ const DynamicContactForm = dynamic(
     ssr: false,
   },
 );
+
+const DynamicPdfViewer = dynamic(() => import("@/components/pdf-renderer"), {
+  loading: () => <PdfRendererSkeleton />,
+  ssr: false,
+});
 
 export default function ContactCta({ onAskAi }: { onAskAi: () => void }) {
   const { t } = useTranslation("home");
@@ -73,6 +79,13 @@ export default function ContactCta({ onAskAi }: { onAskAi: () => void }) {
     });
   };
 
+  // Same viewer the classic experience uses; it resolves the locale's PDF
+  // (English resume vs French CV) on its own.
+  const handleResume = () => {
+    trackModernContactCtaClick("resume");
+    openModal({ render: () => <DynamicPdfViewer /> });
+  };
+
   return (
     <section
       ref={sectionRef}
@@ -92,7 +105,7 @@ export default function ContactCta({ onAskAi }: { onAskAi: () => void }) {
           {tModern("contact.subheading")}
         </p>
 
-        <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:gap-6">
+        <div className="mt-10 flex flex-col flex-wrap items-center justify-center gap-4 sm:flex-row sm:gap-6">
           <Magnetic>
             <Button
               className="bg-foreground px-8 text-background"
@@ -116,6 +129,17 @@ export default function ContactCta({ onAskAi }: { onAskAi: () => void }) {
               onPress={onAskAi}
             >
               {tModern("contact.askAi")}
+            </Button>
+          </Magnetic>
+
+          <Magnetic>
+            <Button
+              radius="full"
+              size="lg"
+              variant="bordered"
+              onPress={handleResume}
+            >
+              {tModern("contact.resume")}
             </Button>
           </Magnetic>
         </div>

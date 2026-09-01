@@ -86,6 +86,7 @@
     "rateLimited": "L'assistant fait une courte pause. Réessayez dans une minute.",
     "aiError": "Une erreur est survenue en répondant.",
     "resting": "L'assistant fait une pause pour cette session. Les réponses rapides ci-dessous restent disponibles.",
-    "inputLabel": "Votre question"
+    "inputLabel": "Votre question",
+    "resumeDownload": "Télécharger mon CV"
   }
 }

@@ -18,6 +18,15 @@ const recruiterQaByLanguage: Record<AppLanguage, RecruiterQuestion[]> = {
       ],
     },
     {
+      id: "resume",
+      question: "Can I see your resume?",
+      answers: [
+        "Of course. Here is my full resume with the detailed roles, dates and stack. [[resume]]",
+        "Sure, grab it here. It covers my experience, skills and education in full. [[resume]]",
+        "Absolutely. This is the up to date version, feel free to share it with your team. [[resume]]",
+      ],
+    },
+    {
       id: "current-work",
       question: "What are you currently working on?",
       answers: [
@@ -152,6 +161,15 @@ const recruiterQaByLanguage: Record<AppLanguage, RecruiterQuestion[]> = {
         "Je suis ingénieur logiciel senior avec une forte expertise en architecture frontend, spécialisé en React et Angular. Je conçois et livre des applications web évolutives et performantes utilisées en production.",
         "J'ai une base académique solide en informatique et en gestion de projet, combinée à une expérience terrain en freelance comme sur des produits concrets.",
         "Je mets l'accent sur l'architecture propre, l'optimisation des performances et la construction de systèmes maintenables qui accompagnent la croissance produit.",
+      ],
+    },
+    {
+      id: "resume",
+      question: "Puis-je voir votre CV ?",
+      answers: [
+        "Bien sûr. Voici mon CV complet, avec le détail des postes, des dates et de la stack. [[resume]]",
+        "Avec plaisir, il est juste ici. Il reprend toute mon expérience, mes compétences et ma formation. [[resume]]",
+        "Évidemment. C'est la version à jour, n'hésitez pas à la transmettre à votre équipe. [[resume]]",
       ],
     },
     {

@@ -44,16 +44,19 @@ const experienceDefinitions: ExperienceDefinition[] = [
   {
     id: "kpit",
     year: "2023",
-    company: "KPIT Technologies",
+    company: "KPIT Technologies (ex-Primatec Engineering)",
     type: "full-time",
-    techStack: ["React", "Angular", "TypeScript", "Node.js", "GitLab CI/CD"],
-  },
-  {
-    id: "primatec",
-    year: "2023",
-    company: "Primatec Engineering",
-    type: "contract",
-    techStack: ["Unity 3D", "C#", "WinForms", "Node.js", "WebSocket"],
+    techStack: [
+      "React",
+      "Angular",
+      "TypeScript",
+      "Node.js",
+      "GitLab CI/CD",
+      "Unity 3D",
+      "C#",
+      "WinForms",
+      "WebSocket",
+    ],
   },
   {
     id: "gwm",
@@ -112,7 +115,7 @@ const experienceContentByLanguage: Record<
 > = {
   en: {
     founder: {
-      title: "Founder & Fullstack Engineer",
+      title: "Founder & CTO",
       location: "Remote",
       period: "Aug 2025 - Present",
       story:
@@ -128,27 +131,16 @@ const experienceContentByLanguage: Record<
     kpit: {
       title: "Software Engineer",
       location: "Sfax, Tunisia",
-      period: "Aug 2023 - Aug 2025",
+      period: "Feb 2023 - Aug 2025",
       story:
-        "Two years shipping features across the stack in React, Angular, TypeScript and Node.js, improving delivery speed and runtime performance on enterprise modules. I carried out technical analysis for new developments and proposed design decisions with the team, took part in tech RUNs covering bug fixing, maintenance and tech-debt management, and kept quality high through code reviews and testing. I also configured and maintained our GitLab CI/CD pipelines and mentored interns and junior developers.",
+        "I joined while the company still traded as Primatec Engineering, for a six-month engineering internship where I integrated Unity 3D builds into a WinForms desktop application over WebSockets - bridging a game engine and enterprise software, and proving that the best solutions often come from combining unexpected technologies. I came back full-time for two years, shipping features across the stack in React, Angular, TypeScript and Node.js and improving delivery speed and runtime performance on enterprise modules. I carried out technical analysis for new developments and proposed design decisions with the team, took part in tech RUNs covering bug fixing, maintenance and tech-debt management, and kept quality high through code reviews and testing. I also configured and maintained our GitLab CI/CD pipelines and mentored interns and junior developers.",
       learned: [
+        "Cross-platform integration (Unity 3D + WinForms) over WebSockets",
         "Technical analysis and design decisions with the team",
         "Cross-stack delivery in React, Angular, TypeScript and Node.js",
         "GitLab CI/CD pipelines: reliable builds, less manual deployment",
         "Enforcing quality through code reviews and testing",
         "Mentoring interns and junior developers",
-      ],
-    },
-    primatec: {
-      title: "Software Developer",
-      location: "Sfax, Tunisia",
-      period: "Feb 2023 - Jun 2023",
-      story:
-        "A unique challenge that pushed my boundaries. I integrated Unity 3D builds into a desktop application, bridging the gap between game engines and enterprise software. This project taught me that the best solutions often come from combining unexpected technologies.",
-      learned: [
-        "Cross-platform integration (Unity + WinForms)",
-        "Real-time communication with WebSockets",
-        "Thinking outside conventional boundaries",
       ],
     },
     gwm: {
@@ -230,7 +222,7 @@ const experienceContentByLanguage: Record<
   },
   fr: {
     founder: {
-      title: "Fondateur & Ingénieur Fullstack",
+      title: "Fondateur & CTO",
       location: "Remote",
       period: "Août 2025 - Aujourd'hui",
       story:
@@ -246,27 +238,16 @@ const experienceContentByLanguage: Record<
     kpit: {
       title: "Ingénieur Logiciel",
       location: "Sfax, Tunisie",
-      period: "Août 2023 - Août 2025",
+      period: "Fév 2023 - Août 2025",
       story:
-        "Deux ans à livrer des fonctionnalités sur toute la stack (React, Angular, TypeScript et Node.js), en améliorant la vitesse de livraison et les performances de modules d'entreprise. J'ai mené des analyses techniques pour les nouveaux développements et proposé des décisions de conception avec l'équipe, puis participé aux RUNs techniques : correction de bugs, maintenance et gestion de la dette technique, avec des revues de code et des tests pour garantir la qualité. J'ai aussi configuré et maintenu nos pipelines GitLab CI/CD et accompagné stagiaires et développeurs juniors.",
+        "Je suis arrivé alors que l'entreprise s'appelait encore Primatec Engineering, pour un stage d'ingénieur de six mois où j'ai intégré des builds Unity 3D dans une application desktop WinForms via WebSockets : un pont entre moteur de jeu et logiciel d'entreprise, et la preuve que les meilleures solutions naissent souvent du croisement de technologies inattendues. Je suis revenu en CDI pour deux ans, à livrer des fonctionnalités sur toute la stack (React, Angular, TypeScript et Node.js) en améliorant la vitesse de livraison et les performances de modules d'entreprise. J'ai mené des analyses techniques pour les nouveaux développements et proposé des décisions de conception avec l'équipe, puis participé aux RUNs techniques : correction de bugs, maintenance et gestion de la dette technique, avec des revues de code et des tests pour garantir la qualité. J'ai aussi configuré et maintenu nos pipelines GitLab CI/CD et accompagné stagiaires et développeurs juniors.",
       learned: [
+        "Intégration cross-platform (Unity 3D + WinForms) via WebSockets",
         "Analyses techniques et décisions de conception en équipe",
         "Livraison cross-stack en React, Angular, TypeScript et Node.js",
         "Pipelines GitLab CI/CD : builds fiables, moins de déploiements manuels",
         "Qualité garantie par les revues de code et les tests",
         "Mentorat de stagiaires et de développeurs juniors",
-      ],
-    },
-    primatec: {
-      title: "Développeur Logiciel",
-      location: "Sfax, Tunisie",
-      period: "Fév 2023 - Juin 2023",
-      story:
-        "Un défi original qui a repoussé mes limites. J'ai intégré des builds Unity 3D dans une application desktop, en faisant le lien entre moteur de jeu et logiciel d'entreprise. Ce projet m'a appris que les meilleures solutions naissent souvent du croisement de technologies inattendues.",
-      learned: [
-        "Intégration cross-platform (Unity + WinForms)",
-        "Communication temps réel avec WebSockets",
-        "Capacité à sortir des sentiers battus",
       ],
     },
     gwm: {

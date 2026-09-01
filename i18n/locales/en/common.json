@@ -86,6 +86,7 @@
     "rateLimited": "The assistant is taking a short break. Try again in a minute.",
     "aiError": "Something went wrong answering that.",
     "resting": "The assistant is taking a break for this session. The quick answers below still work.",
-    "inputLabel": "Your question"
+    "inputLabel": "Your question",
+    "resumeDownload": "Download my resume"
   }
 }

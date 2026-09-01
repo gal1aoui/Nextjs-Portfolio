@@ -134,10 +134,7 @@ function ModernExperienceInner({ lng }: { lng: AppLanguage }) {
       <GrainOverlay />
       <CustomCursor />
       <ScrollProgress />
-      <ModernNav
-        onOpenQa={() => setIsQaOpen(true)}
-        onScrollTop={() => scrollToSection("hero")}
-      />
+      <ModernNav onScrollTop={() => scrollToSection("hero")} />
       <ProgressDots
         activeId={activeId}
         ariaLabel={tModern("nav.ariaLabel")}

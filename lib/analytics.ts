@@ -128,7 +128,7 @@ export const trackModernProjectLinkClick = (
   });
 };
 
-export const trackModernContactCtaClick = (source: "cta" | "ai") => {
+export const trackModernContactCtaClick = (source: "cta" | "ai" | "resume") => {
   trackAnalyticsEvent({
     category: "modern",
     action: "contact_cta_clicked",
@@ -383,6 +383,15 @@ export const trackResumePdfDownloaded = () => {
   trackAnalyticsEvent({
     category: "resume",
     action: "pdf_downloaded",
+    value: 1,
+  });
+};
+
+export const trackResumeChatLinkClicked = (language: string) => {
+  trackAnalyticsEvent({
+    category: "resume",
+    action: "chat_link_clicked",
+    label: language,
     value: 1,
   });
 };

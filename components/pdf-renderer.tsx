@@ -1,11 +1,14 @@
 "use client";
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { useParams } from "next/navigation";
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
 import { Divider } from "@heroui/divider";
 import { Button as EditorButton } from "@heroui/button";
 
+import { getResumeFileName } from "@/config/site";
+import { fallbackLng, isLanguage } from "@/i18n/settings";
 import {
   trackResumePdfOpened,
   trackResumePdfPageChanged,
@@ -24,6 +27,16 @@ pdfjs.GlobalWorkerOptions.workerSrc = new URL(
 ).toString();
 
 export default function ResumeViewer() {
+  // The English resume and the French CV are separate documents, so the
+  // viewer follows the /[lng] segment the modal was opened from.
+  const params = useParams<{ lng?: string }>();
+  const language =
+    typeof params?.lng === "string" && isLanguage(params.lng)
+      ? params.lng
+      : fallbackLng;
+  const resumeFileName = getResumeFileName(language);
+  const resumeUrl = `/${resumeFileName}`;
+
   const [numPages, setNumPages] = useState<number>(0);
   const [pageNumber, setPageNumber] = useState(1);
   const [scale, setScale] = useState(1.0);
@@ -140,8 +153,8 @@ export default function ResumeViewer() {
   const downloadPDF = () => {
     const link = document.createElement("a");
 
-    link.href = "/resume.pdf";
-    link.download = "Achref_Gallaoui_Resume.pdf";
+    link.href = resumeUrl;
+    link.download = resumeFileName;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -224,7 +237,7 @@ export default function ResumeViewer() {
                     </p>
                   </div>
                 }
-                file="/resume.pdf"
+                file={resumeUrl}
                 loading={<PdfRendererSkeleton />}
                 onLoadSuccess={onDocumentLoadSuccess}
               >
