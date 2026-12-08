@@ -38,7 +38,7 @@ export const resumes = {
         roles: [
           {
             title: "Founder & CTO",
-            dates: "Aug 2025 – Present",
+            dates: "Aug 2025 to Present",
             company: "Octopora & 9hiwa.tn + freelance · Remote",
             bullets: [
               "Own products end to end in **Node.js**, **React** and **TypeScript**, from first prototype through testing and production, working directly with users and stakeholders to shape what gets built.",
@@ -55,7 +55,7 @@ export const resumes = {
           },
           {
             title: "Software Engineer",
-            dates: "Feb 2023 – Aug 2025",
+            dates: "Feb 2023 to Aug 2025",
             company:
               "KPIT Technologies (ex-Primatec Engineering) · Internship, then full-time",
             bullets: [
@@ -73,7 +73,7 @@ export const resumes = {
           },
           {
             title: "Full Stack Developer",
-            dates: "Jun 2021 – Jun 2023",
+            dates: "Jun 2021 to Jun 2023",
             company: "Global Web Marketing · Part-time",
             bullets: [
               "Two years building and modernizing **ERP** and business platforms (**JavaScript**, **Tailwind CSS**, **Laravel**, **MySQL**, **PHP**), improving usability for daily business users.",
@@ -115,8 +115,8 @@ export const resumes = {
         education: {
           school: "Higher Institute of Computer Science and Multimedia of Sfax",
           degrees: [
-            ["Master's in Project Management & Innovation", "2021 – 2023"],
-            ["Bachelor's in Computer Science", "2018 – 2021"],
+            ["Master's in Project Management & Innovation", "2021 to 2023"],
+            ["Bachelor's in Computer Science", "2018 to 2021"],
           ],
         },
       },
@@ -141,7 +141,7 @@ export const resumes = {
         roles: [
           {
             title: "Fondateur & CTO",
-            dates: "Août 2025 – Aujourd'hui",
+            dates: "Août 2025 à aujourd'hui",
             company: "Octopora & 9hiwa.tn + freelance · Remote",
             bullets: [
               "Je porte mes produits de bout en bout en **Node.js**, **React** et **TypeScript**, du premier prototype aux tests et à la production, en travaillant directement avec les utilisateurs et les parties prenantes.",
@@ -158,7 +158,7 @@ export const resumes = {
           },
           {
             title: "Ingénieur Logiciel",
-            dates: "Fév 2023 – Août 2025",
+            dates: "Fév 2023 à août 2025",
             company:
               "KPIT Technologies (ex-Primatec Engineering) · Stage, puis CDI",
             bullets: [
@@ -176,7 +176,7 @@ export const resumes = {
           },
           {
             title: "Développeur Full Stack",
-            dates: "Juin 2021 – Juin 2023",
+            dates: "Juin 2021 à juin 2023",
             company: "Global Web Marketing · Temps partiel",
             bullets: [
               "Deux ans à construire et moderniser des plateformes **ERP** et métiers (**JavaScript**, **Tailwind CSS**, **Laravel**, **MySQL**, **PHP**), en améliorant l'usage quotidien des équipes.",
@@ -222,8 +222,8 @@ export const resumes = {
           school:
             "Institut Supérieur d'Informatique et de Multimédia de Sfax",
           degrees: [
-            ["Master en Gestion de Projet & Innovation", "2021 – 2023"],
-            ["Licence en Informatique", "2018 – 2021"],
+            ["Master en Gestion de Projet & Innovation", "2021 à 2023"],
+            ["Licence en Informatique", "2018 à 2021"],
           ],
         },
       },

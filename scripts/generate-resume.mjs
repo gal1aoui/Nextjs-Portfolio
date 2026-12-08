@@ -50,7 +50,7 @@ function renderResume(resume, outputPath) {
       right: PAGE_MARGIN,
     },
     info: {
-      Title: `${resume.name} — ${resume.headline}`,
+      Title: `${resume.name} | ${resume.headline}`,
       Author: resume.name,
       Subject: resume.headline,
     },
