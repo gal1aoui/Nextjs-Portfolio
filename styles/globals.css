@@ -30,4 +30,33 @@ html[data-gate-pending] [data-gate-blank] {
 	border-radius: 48px;
 }
 
+/* Modern preloader (see app/[lng]/modern/page.tsx): hidden before first
+   paint when it already played this session; while it shows, the page behind
+   it cannot scroll. */
+html[data-preloader-skip] [data-preloader] {
+    display: none;
+}
+
+html:not([data-preloader-skip]):has([data-preloader]) {
+    overflow: hidden;
+}
+
+/* Modern experience: the custom cursor replaces the native pointer. The
+   cursor component adds this class only for fine pointers without reduced
+   motion, and removes it when the experience unmounts. */
+html.custom-cursor,
+html.custom-cursor * {
+    cursor: none !important;
+}
+
+/* Progress line of the classic/modern transition. */
+@keyframes mode-progress {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+
 @config "../tailwind.config.js"

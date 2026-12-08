@@ -542,3 +542,27 @@ export const trackEstimateSent = (
     value: Math.round(lowEur),
   });
 };
+
+// ============================================
+// QUICK MENU EVENTS
+// ============================================
+
+/** The quick menu opened: Ctrl/Cmd+K, a right-click or the header button. */
+export const trackQuickMenuOpened = (
+  trigger: "shortcut" | "context" | "button",
+) => {
+  trackAnalyticsEvent({
+    category: "quick_menu",
+    action: "opened",
+    label: trigger,
+  });
+};
+
+/** A quick menu entry ran (its id, e.g. "start-project" or "page-/pricing"). */
+export const trackQuickMenuAction = (actionId: string) => {
+  trackAnalyticsEvent({
+    category: "quick_menu",
+    action: "action_selected",
+    label: actionId,
+  });
+};

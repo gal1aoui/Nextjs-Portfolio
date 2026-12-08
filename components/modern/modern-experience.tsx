@@ -2,9 +2,10 @@
 
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { QaNavigationProvider } from "@/components/contact/qa/qa-navigation";
+import { EXPERIENCE_REVEAL_EVENT } from "@/components/experience-mode/experience-transition";
 import type { BlogSummary } from "@/components/blogs/blogs-data";
 import ProjectDrawer from "@/components/projects/project-drawer";
 import type { Project } from "@/components/projects/data";
@@ -12,6 +13,7 @@ import { fontDisplay } from "@/config/fonts";
 import { useTranslation } from "@/i18n/client";
 import { localizePath } from "@/i18n/routing";
 import type { AppLanguage } from "@/i18n/settings";
+import { modernPreloaderSeenKey } from "@/lib/experience-mode";
 import {
   trackModernContactCtaClick,
   trackModernPreloaderCompleted,
@@ -23,17 +25,19 @@ import BackgroundGlow from "./chrome/background-glow";
 import CustomCursor from "./chrome/custom-cursor";
 import GrainOverlay from "./chrome/grain-overlay";
 import ModernNav from "./chrome/modern-nav";
+import ModernQuickMenu from "./chrome/modern-quick-menu";
 import ProgressDots from "./chrome/progress-dots";
 import ScrollProgress from "./chrome/scroll-progress";
 import { LenisProvider, useScrollToSection } from "./hooks/use-lenis";
 import { useSectionObserver } from "./hooks/use-section-observer";
 import AboutStats from "./sections/about-stats";
-import BlogTeaser from "./sections/blog-teaser";
+import BlogList from "./sections/blog-list";
 import ContactCta from "./sections/contact-cta";
 import ExperienceTimeline from "./sections/experience-timeline";
 import Hero from "./sections/hero";
 import ModernFooter from "./sections/modern-footer";
 import Preloader from "./sections/preloader";
+import PricingEstimator from "./sections/pricing-estimator";
 import ProjectsGallery from "./sections/projects-gallery";
 import SkillsStack from "./sections/skills-stack";
 
@@ -45,25 +49,33 @@ const SECTION_IDS = [
   "skills",
   "experience",
   "projects",
+  "pricing",
   "blog",
   "contact",
 ] as const;
 
-const PRELOADER_SEEN_KEY = "modern-preloader-seen";
+// Runs before paint on the client; plain useEffect on the server.
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 function ModernExperienceInner({
   lng,
-  latestBlog,
+  blogs,
 }: {
   lng: AppLanguage;
-  latestBlog?: BlogSummary;
+  blogs: BlogSummary[];
 }) {
   const { t: tModern } = useTranslation("modern");
   const router = useRouter();
-  const [showPreloader, setShowPreloader] = useState(false);
-  // Hero entrance waits for the preloader curtain (or plays immediately when
-  // the preloader is skipped) so the intro never runs hidden behind it.
-  const [introReady, setIntroReady] = useState(false);
+  // The curtain is part of the server HTML, so nothing paints before it. The
+  // inline script in app/[lng]/modern/page.tsx hides it before first paint
+  // when it already ran this session (or motion is reduced), and the layout
+  // effect below unmounts it before the first client paint.
+  const [showPreloader, setShowPreloader] = useState(true);
+  // The hero entrance plays once, as a curtain lifts (the preloader's, or a
+  // classic-to-modern transition's). A skipped curtain means the hero was
+  // already on screen: animating it again would show the intro twice.
+  const [playIntro, setPlayIntro] = useState(false);
   const [isQaOpen, setIsQaOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
@@ -72,21 +84,37 @@ function ModernExperienceInner({
   const activeId = useSectionObserver(SECTION_IDS);
   const scrollToSection = useScrollToSection();
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (preloaderEvaluated.current) return;
     preloaderEvaluated.current = true;
 
-    const alreadySeen = sessionStorage.getItem(PRELOADER_SEEN_KEY) === "1";
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const root = document.documentElement;
 
-    if (!alreadySeen && !prefersReducedMotion) {
-      setShowPreloader(true);
-    } else {
-      setIntroReady(true);
+    // Tells the inline script's safety timer that React took over.
+    root.setAttribute("data-preloader-hydrated", "");
+
+    let skip = root.hasAttribute("data-preloader-skip");
+
+    try {
+      skip ||= sessionStorage.getItem(modernPreloaderSeenKey) === "1";
+    } catch {
+      skip = true;
+    }
+    skip ||= window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (skip) {
+      setShowPreloader(false);
       trackModernPreloaderCompleted(true);
     }
+  }, []);
+
+  // Arriving from classic: the transition overlay is the curtain here.
+  useEffect(() => {
+    const reveal = () => setPlayIntro(true);
+
+    window.addEventListener(EXPERIENCE_REVEAL_EVENT, reveal);
+
+    return () => window.removeEventListener(EXPERIENCE_REVEAL_EVENT, reveal);
   }, []);
 
   // Lock page scroll while the curtain is up so the user can't end up
@@ -106,7 +134,11 @@ function ModernExperienceInner({
   }, []);
 
   const handlePreloaderComplete = () => {
-    sessionStorage.setItem(PRELOADER_SEEN_KEY, "1");
+    try {
+      sessionStorage.setItem(modernPreloaderSeenKey, "1");
+    } catch {
+      // Private mode: the curtain may play again on the next load.
+    }
     trackModernPreloaderCompleted(false);
     setShowPreloader(false);
     ScrollTrigger.refresh();
@@ -137,7 +169,7 @@ function ModernExperienceInner({
       {showPreloader ? (
         <Preloader
           onComplete={handlePreloaderComplete}
-          onReveal={() => setIntroReady(true)}
+          onReveal={() => setPlayIntro(true)}
         />
       ) : null}
 
@@ -154,12 +186,13 @@ function ModernExperienceInner({
       />
 
       <main>
-        <Hero introReady={introReady} />
+        <Hero playIntro={playIntro} />
         <AboutStats lng={lng} />
         <SkillsStack />
         <ExperienceTimeline lng={lng} />
         <ProjectsGallery lng={lng} onSelect={handleSelectProject} />
-        <BlogTeaser blog={latestBlog} lng={lng} />
+        <PricingEstimator lng={lng} />
+        <BlogList blogs={blogs} lng={lng} />
         <ContactCta
           onAskAi={() => {
             trackModernContactCtaClick("ai");
@@ -170,6 +203,13 @@ function ModernExperienceInner({
 
       <ModernFooter />
 
+      <ModernQuickMenu
+        activeId={activeId}
+        sections={sections}
+        onAskAi={() => setIsQaOpen(true)}
+        onNavigate={scrollToSection}
+      />
+
       <ProjectDrawer
         isOpen={isDrawerOpen}
         project={selectedProject}
@@ -177,19 +217,14 @@ function ModernExperienceInner({
       />
 
       {/* The whole site is one page here, so a quick link closes the dock and
-          scrolls. "blogs" is the section id "blog". Services and pricing have
-          no section here: they open their own (classic) pages. */}
+          scrolls. "blogs" is the section id "blog". Services has no section
+          here: it opens its own (classic) page. */}
       <QaNavigationProvider
         navigate={(section) => {
           setIsQaOpen(false);
 
-          if (section === "services" || section === "pricing") {
-            router.push(
-              localizePath(
-                lng,
-                section === "pricing" ? "/pricing#estimator" : "/services",
-              ),
-            );
+          if (section === "services") {
+            router.push(localizePath(lng, "/services"));
 
             return;
           }
@@ -205,14 +240,14 @@ function ModernExperienceInner({
 
 export default function ModernExperience({
   lng,
-  latestBlog,
+  blogs,
 }: {
   lng: AppLanguage;
-  latestBlog?: BlogSummary;
+  blogs: BlogSummary[];
 }) {
   return (
     <LenisProvider>
-      <ModernExperienceInner latestBlog={latestBlog} lng={lng} />
+      <ModernExperienceInner blogs={blogs} lng={lng} />
     </LenisProvider>
   );
 }

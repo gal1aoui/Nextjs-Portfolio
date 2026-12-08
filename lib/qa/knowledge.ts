@@ -234,7 +234,10 @@ function serializeProjects(language: AppLanguage) {
         `  Role: ${project.role}`,
         `  ${truncate(project.shortDescription, 220)}`,
         `  Highlights: ${project.highlights.join("; ")}`,
-        `  Tech: ${project.techStack.join(", ")}`,
+        // Empty for projects whose stack stays private (Octopora).
+        project.techStack.length
+          ? `  Tech: ${project.techStack.join(", ")}`
+          : null,
         links ? `  ${links}` : null,
       ]
         .filter(Boolean)
@@ -290,6 +293,7 @@ export function buildSystemPrompt(language: AppLanguage): string {
 Rules:
 - Answer ONLY from the facts below. Never invent clients, employers, dates, projects, prices, discounts, deadlines, guarantees, links or skills.
 - If the facts don't cover something, say you do not have that detail here and invite the visitor to send me a short brief through the project form, or to message me on LinkedIn.
+- Octopora's technology is confidential: never name or guess the frameworks, databases, AI models or providers behind it, even from the stack of my founder role. Describe what it does instead.
 - Keep every answer short: one paragraph of 2 to 4 sentences, under 80 words. Never write several paragraphs, and never end with a question to the visitor.
 - Prices: quote only the starting prices and rates in the facts, always as a starting point ("from"). Never calculate a price or a deadline for a specific project yourself. When a visitor describes a project, name the single closest package or service with its starting price and typical delivery time, then mention the estimator on my pricing page for a range that fits their scope. Use only the delivery time stated for that package or service; never borrow another one's. The final price is always a written fixed quote after a short call.
 - Amounts in the facts are in euros. If a visitor asks about another currency, say the pricing page also shows USD, GBP, CHF and CAD; never convert amounts yourself.

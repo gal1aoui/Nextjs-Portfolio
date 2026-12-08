@@ -103,5 +103,43 @@
       "skills": "See my skills",
       "linkedin": "Connect on LinkedIn"
     }
+  },
+  "quickMenu": {
+    "title": "Quick menu",
+    "trigger": "Open the quick menu",
+    "placeholder": "Search pages and actions",
+    "empty": "Nothing matches \"{{query}}\"",
+    "current": "Here",
+    "groups": {
+      "link": "Link",
+      "navigate": "Go to",
+      "actions": "Actions",
+      "preferences": "Preferences",
+      "links": "Elsewhere"
+    },
+    "items": {
+      "startProject": "Start a project",
+      "estimate": "Estimate my project",
+      "askAi": "Ask my AI assistant",
+      "resume": "View my resume",
+      "themeDark": "Switch to dark theme",
+      "themeLight": "Switch to light theme",
+      "toModern": "Switch to the modern experience",
+      "toClassic": "Switch to the classic experience",
+      "copyLink": "Copy this page's link",
+      "copied": "Link copied",
+      "copyFailed": "Couldn't copy the link",
+      "openInNewTab": "Open link in new tab",
+      "copyLinkAddress": "Copy link address"
+    },
+    "hints": {
+      "navigate": "navigate",
+      "select": "open",
+      "close": "close",
+      "browserMenu": "Shift + right-click for the browser menu"
+    },
+    "keys": {
+      "escape": "esc"
+    }
   }
 }

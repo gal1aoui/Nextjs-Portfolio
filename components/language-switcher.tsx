@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
+import { useCallback } from "react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -28,21 +29,28 @@ function getAlternatePath(language: AppLanguage) {
   return `${url.pathname}${window.location.search}${window.location.hash}`;
 }
 
-export default function LanguageSwitcher() {
+/** The other language and how to switch to it (header button, quick menu). */
+export function useSwitchLanguage() {
   const pathname = usePathname();
   const router = useRouter();
   const currentLanguage = getLanguageFromPathname(pathname);
   const currentPath = getPathWithoutLanguage(pathname);
-  const { t } = useTranslation("common");
   const nextLanguage: AppLanguage = currentLanguage === "en" ? "fr" : "en";
 
-  const handleLanguageChange = (nextLanguage: AppLanguage) => {
+  const switchLanguage = useCallback(() => {
     trackLanguageChange(nextLanguage);
     document.cookie = `${cookieName}=${nextLanguage}; path=/; max-age=31536000; samesite=lax`;
     router.replace(
       getAlternatePath(nextLanguage) ?? localizePath(nextLanguage, currentPath),
     );
-  };
+  }, [currentPath, nextLanguage, router]);
+
+  return { nextLanguage, switchLanguage };
+}
+
+export default function LanguageSwitcher() {
+  const { t } = useTranslation("common");
+  const { nextLanguage, switchLanguage } = useSwitchLanguage();
 
   return (
     <Button
@@ -51,7 +59,7 @@ export default function LanguageSwitcher() {
       radius="full"
       size="sm"
       variant="light"
-      onPress={() => handleLanguageChange(nextLanguage)}
+      onPress={switchLanguage}
     >
       {t(`language.${nextLanguage}`)}
     </Button>

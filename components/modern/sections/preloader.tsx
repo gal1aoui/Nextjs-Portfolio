@@ -59,6 +59,7 @@ export default function Preloader({ onReveal, onComplete }: PreloaderProps) {
     <div
       ref={rootRef}
       aria-hidden
+      data-preloader
       className="fixed inset-0 z-[90] flex flex-col items-center justify-center bg-zinc-950 text-zinc-50"
       style={{ clipPath: "inset(0% 0% 0% 0%)" }}
     >

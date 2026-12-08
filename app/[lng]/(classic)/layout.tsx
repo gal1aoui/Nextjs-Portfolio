@@ -2,6 +2,7 @@ import { ReactNode } from "react";
 
 import ExperienceGate from "@/components/experience-mode/experience-gate";
 import { Navbar } from "@/components/navbar";
+import ClassicQuickMenu from "@/components/quick-menu/classic-quick-menu";
 import RouteProgress from "@/components/route-progress";
 
 // Runs before the classic shell is parsed: on a first visit to the home page
@@ -22,6 +23,7 @@ export default function ClassicLayout({ children }: { children: ReactNode }) {
         <main className="p-0 md:px-4 md:pt-6">{children}</main>
       </div>
       <ExperienceGate />
+      <ClassicQuickMenu />
     </>
   );
 }

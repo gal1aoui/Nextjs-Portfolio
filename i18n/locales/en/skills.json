@@ -1,14 +1,22 @@
 {
   "title": "Technical Expertise",
-  "description": "A curated overview of the technologies, tools, and practices I use to design, build, and maintain modern web applications.",
+  "description": "A curated overview of the technologies, tools, and practices I use to design, build, and maintain web, mobile and AI products.",
   "categories": {
     "frontend": {
       "title": "Frontend",
-      "summary": "Modern UI development, scalable component systems, and high-performance web applications."
+      "summary": "Modern UI development, scalable component systems, and fast, search-friendly web applications."
     },
     "backend": {
       "title": "Backend",
-      "summary": "Server-side development, APIs, authentication, business logic, and scalable architectures."
+      "summary": "Server-side development, APIs, authentication, real-time features, and scalable architectures."
+    },
+    "mobile": {
+      "title": "Mobile & Desktop",
+      "summary": "Cross-platform mobile apps with React Native and Expo, plus Windows desktop software in C#."
+    },
+    "ai": {
+      "title": "AI & LLM",
+      "summary": "Language models, retrieval, and agents built into real products, with grounding and guardrails."
     },
     "databases": {
       "title": "Databases",
@@ -16,7 +24,7 @@
     },
     "devops": {
       "title": "DevOps & Tools",
-      "summary": "Containerization, version control, CI/CD pipelines, and deployment workflows."
+      "summary": "Containers, CI/CD, web servers, and hosting, from Vercel to self-managed VPS servers."
     },
     "testing": {
       "title": "Testing",
@@ -69,6 +77,27 @@
     "robot": "Automating end-to-end and workflow tests with readable keyword-driven suites.",
     "postman": "Designing, testing, and validating API behavior during development.",
     "jest": "Writing unit and integration tests for reliable frontend and backend logic.",
-    "mocha": "Testing JavaScript applications with flexible assertion and runner setups."
+    "mocha": "Testing JavaScript applications with flexible assertion and runner setups.",
+    "seo": "Metadata, structured data, sitemaps, hreflang, and Core Web Vitals, so pages rank and load fast.",
+    "websockets": "Real-time features such as live tables, chat, and presence over WebSockets and Supabase Realtime.",
+    "reactnative": "One TypeScript codebase for iOS and Android apps that share logic with the web product.",
+    "expo": "Builds, device APIs, and push notifications for React Native apps.",
+    "winforms": "Windows desktop software in C#, including a WinForms app connected to Unity 3D over WebSockets.",
+    "llm": "Connecting language models to products, with streamed answers, grounding in real content, and cost limits.",
+    "rag": "Retrieval over documents and websites, so answers cite their sources.",
+    "aiagents": "Agents that call tools and APIs, from browser automation to drafting records for a human to approve.",
+    "promptengineering": "Prompts, guardrails, and evaluations that keep answers accurate, on topic, and safe.",
+    "aicoding": "Claude Code, Codex, and Cursor in my daily workflow to ship and review code faster.",
+    "redis": "In-memory caching and fast lookups that take load off the main database.",
+    "nginx": "Reverse proxy, TLS, and static delivery in front of Node.js and Next.js apps on VPS servers.",
+    "caddy": "Web server with automatic HTTPS, used to serve self-hosted apps on a VPS.",
+    "vercel": "Preview and production deployments for Next.js projects.",
+    "vps": "Linux servers set up with Docker, backups, and automated deploys for self-hosted products."
+  },
+  "names": {
+    "llm": "LLM integration",
+    "aiagents": "AI agents",
+    "aicoding": "AI coding agents",
+    "vps": "VPS hosting"
   }
 }

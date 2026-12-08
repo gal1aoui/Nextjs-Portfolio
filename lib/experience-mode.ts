@@ -26,3 +26,9 @@ export function writeExperienceModeCookie(mode: ExperienceMode) {
 
   document.cookie = `${experienceModeCookieName}=${mode}; path=/; max-age=31536000; SameSite=Lax`;
 }
+
+/**
+ * Session flag: the modern preloader already played (or a mode transition
+ * stood in for it), so the modern page opens without its curtain.
+ */
+export const modernPreloaderSeenKey = "modern-preloader-seen";

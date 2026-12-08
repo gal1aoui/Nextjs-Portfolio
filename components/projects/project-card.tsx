@@ -71,7 +71,7 @@ const ProjectCard = forwardRef<HTMLDivElement, ProjectCardProps>(
       >
         <Card
           isPressable
-          className="relative w-full overflow-hidden rounded-2xl border border-default-200/50 bg-background/60 backdrop-blur-sm transition-all duration-300 hover:shadow-xl"
+          className="relative h-full w-full overflow-hidden rounded-2xl border border-default-200/50 bg-background/60 backdrop-blur-sm transition-all duration-300 hover:shadow-xl"
           onMouseEnter={handleMouseEnter}
           onMouseMove={handleMouseMove}
           onPress={handleCardClick}
@@ -131,23 +131,25 @@ const ProjectCard = forwardRef<HTMLDivElement, ProjectCardProps>(
               {project.shortDescription}
             </p>
 
-            <div className="flex flex-wrap gap-1.5">
-              {project.techStack.slice(0, 4).map((tech) => (
-                <Chip
-                  key={tech}
-                  className="text-xs"
-                  size="sm"
-                  variant="bordered"
-                >
-                  {tech}
-                </Chip>
-              ))}
-              {project.techStack.length > 4 && (
-                <Chip className="text-xs" size="sm" variant="bordered">
-                  +{project.techStack.length - 4}
-                </Chip>
-              )}
-            </div>
+            {project.techStack.length > 0 ? (
+              <div className="flex flex-wrap gap-1.5">
+                {project.techStack.slice(0, 4).map((tech) => (
+                  <Chip
+                    key={tech}
+                    className="text-xs"
+                    size="sm"
+                    variant="bordered"
+                  >
+                    {tech}
+                  </Chip>
+                ))}
+                {project.techStack.length > 4 && (
+                  <Chip className="text-xs" size="sm" variant="bordered">
+                    +{project.techStack.length - 4}
+                  </Chip>
+                )}
+              </div>
+            ) : null}
 
             <motion.div
               className={`absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r ${project.gradient} origin-left`}

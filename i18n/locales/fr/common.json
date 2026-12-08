@@ -103,5 +103,43 @@
       "skills": "Voir mes compétences",
       "linkedin": "Me suivre sur LinkedIn"
     }
+  },
+  "quickMenu": {
+    "title": "Menu rapide",
+    "trigger": "Ouvrir le menu rapide",
+    "placeholder": "Rechercher une page ou une action",
+    "empty": "Aucun résultat pour « {{query}} »",
+    "current": "Ici",
+    "groups": {
+      "link": "Lien",
+      "navigate": "Aller à",
+      "actions": "Actions",
+      "preferences": "Préférences",
+      "links": "Ailleurs"
+    },
+    "items": {
+      "startProject": "Démarrer un projet",
+      "estimate": "Estimer mon projet",
+      "askAi": "Demander à mon assistant IA",
+      "resume": "Voir mon CV",
+      "themeDark": "Passer au thème sombre",
+      "themeLight": "Passer au thème clair",
+      "toModern": "Passer à l'expérience moderne",
+      "toClassic": "Passer à l'expérience classique",
+      "copyLink": "Copier le lien de cette page",
+      "copied": "Lien copié",
+      "copyFailed": "Impossible de copier le lien",
+      "openInNewTab": "Ouvrir le lien dans un nouvel onglet",
+      "copyLinkAddress": "Copier l'adresse du lien"
+    },
+    "hints": {
+      "navigate": "naviguer",
+      "select": "ouvrir",
+      "close": "fermer",
+      "browserMenu": "Maj + clic droit pour le menu du navigateur"
+    },
+    "keys": {
+      "escape": "échap"
+    }
   }
 }

@@ -14,7 +14,7 @@ import {
   useGSAP,
 } from "../gsap/gsap-config";
 
-export default function Hero({ introReady }: { introReady: boolean }) {
+export default function Hero({ playIntro }: { playIntro: boolean }) {
   const { t } = useTranslation("home");
   const { t: tModern } = useTranslation("modern");
   const sectionRef = useRef<HTMLElement>(null);
@@ -26,12 +26,13 @@ export default function Hero({ introReady }: { introReady: boolean }) {
   const translatedRoles = t("roles", { returnObjects: true, defaultValue: [] });
   const roles = Array.isArray(translatedRoles) ? translatedRoles : [];
 
-  // Name entrance waits for the preloader curtain to start lifting, and
-  // autoSplit re-splits (and replays) cleanly on viewport resize. "words" is
-  // included so lines never break mid-word.
+  // The name entrance plays as a curtain lifts (preloader or experience
+  // transition). Without a curtain the name is already on screen, so it stays
+  // still instead of animating a second time. autoSplit re-splits cleanly on
+  // viewport resize; "words" keeps lines from breaking mid-word.
   useGSAP(
     () => {
-      if (!introReady || !nameRef.current) return;
+      if (!playIntro || !nameRef.current) return;
 
       const mm = gsap.matchMedia();
 
@@ -51,7 +52,7 @@ export default function Hero({ introReady }: { introReady: boolean }) {
         });
       });
     },
-    { scope: sectionRef, dependencies: [introReady] },
+    { scope: sectionRef, dependencies: [playIntro] },
   );
 
   useGSAP(
