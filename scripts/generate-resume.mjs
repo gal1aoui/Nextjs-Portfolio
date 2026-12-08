@@ -28,6 +28,16 @@ const INK = "#1c2b45";
 const MUTED = "#54627a";
 const RULE = "#b9c6db";
 
+const PAGE_OPTIONS = {
+  size: "A4",
+  margins: {
+    top: PAGE_MARGIN,
+    bottom: PAGE_MARGIN,
+    left: PAGE_MARGIN,
+    right: PAGE_MARGIN,
+  },
+};
+
 /**
  * Content marks emphasis with **double asterisks**. Splits a string into
  * runs so the renderer can alternate regular and bold without leaving the
@@ -40,15 +50,142 @@ function splitEmphasis(text) {
     .filter((run) => run.text.length > 0);
 }
 
+// Punctuation that must never open a line. pdfkit can break a line where one
+// style run ends and the next begins, so "**Primatec Engineering** : ..." may
+// strand " : ..." at the start of the next line. French sets a space before
+// ":", ";", "!" and "?", which makes it likely.
+const LEADING_PUNCTUATION = /^\s*[,.;:!?)\]»%]+\s*/;
+
+/**
+ * Draws a paragraph as one or more chains of runs. Each chain starts on a new
+ * line and links its runs with pdfkit's `continued`, so emphasis stays
+ * inline. A "\n" inside a continued run would not work here: pdfkit indents
+ * the line after it by the previous line's offset.
+ *
+ * With `probe`, each run's leading punctuation is set on its own first, and
+ * the first one pushed onto a new line is returned (null when there is none).
+ */
+function drawParagraph(target, chains, x, y, style, { probe = false } = {}) {
+  for (const [chainIndex, runs] of chains.entries()) {
+    for (const [index, run] of runs.entries()) {
+      const isBold = style.allBold || run.bold;
+
+      target
+        .font(isBold ? "Helvetica-Bold" : "Helvetica")
+        .fontSize(style.size)
+        .fillColor(isBold && !style.allBold ? style.boldColor : style.color);
+
+      const options = {
+        width: style.width,
+        lineGap: style.lineGap,
+        align: style.align,
+        continued: index < runs.length - 1,
+      };
+
+      if (index === 0) {
+        target.text(run.text, x, chainIndex === 0 ? y : target.y, options);
+        continue;
+      }
+
+      let lead = probe ? (run.text.match(LEADING_PUNCTUATION)?.[0] ?? "") : "";
+
+      // A chain has to end on a drawn line before the next one starts, so a
+      // last run made only of punctuation is drawn whole there.
+      const endsChain = !options.continued && chainIndex < chains.length - 1;
+
+      if (lead === run.text && endsChain) lead = "";
+
+      if (lead) {
+        const lineY = target.y;
+
+        target.text(lead, { ...options, continued: true });
+        if (target.y > lineY) return { chainIndex, runIndex: index };
+      }
+      if (run.text.length > lead.length) {
+        target.text(run.text.slice(lead.length), options);
+      }
+    }
+  }
+
+  return null;
+}
+
+/**
+ * Splits a chain before the last word that precedes run `runIndex`, so that
+ * word opens the next line together with the punctuation after it. Returns
+ * null when there is no such word, or when the split would end a line on
+ * punctuation.
+ */
+function splitChain(runs, runIndex) {
+  const before = runs
+    .slice(0, runIndex)
+    .map((run) => run.text)
+    .join("");
+  const breakAt = before.lastIndexOf(" ", before.trimEnd().length - 1);
+
+  if (breakAt <= 0) return null;
+
+  const head = [];
+  const tail = [];
+  let start = 0;
+
+  for (const run of runs) {
+    const end = start + run.text.length;
+
+    if (end <= breakAt) {
+      head.push(run);
+    } else if (start > breakAt) {
+      tail.push(run);
+    } else {
+      const left = run.text.slice(0, breakAt - start).trimEnd();
+      const right = run.text.slice(breakAt - start + 1);
+
+      if (left) head.push({ ...run, text: left });
+      if (right) tail.push({ ...run, text: right });
+    }
+    start = end;
+  }
+
+  const lastHead = head.at(-1);
+
+  if (!lastHead || tail.length === 0) return null;
+  if (/^[\s,.;:!?)\]»%]*$/.test(lastHead.text)) return null;
+
+  return [head, tail];
+}
+
+/**
+ * Lays the paragraph out on a scratch page and splits it into chains until no
+ * line opens with punctuation. Most paragraphs stay a single chain, drawn
+ * exactly as before.
+ */
+function chainRuns(runs, style) {
+  const chains = [runs];
+
+  for (let attempt = 0; attempt < 5 && runs.length > 1; attempt++) {
+    const stranded = drawParagraph(
+      new PDFDocument(PAGE_OPTIONS),
+      chains,
+      PAGE_MARGIN,
+      PAGE_MARGIN,
+      style,
+      { probe: true },
+    );
+
+    if (!stranded) break;
+
+    const split = splitChain(chains[stranded.chainIndex], stranded.runIndex);
+
+    if (!split) break;
+    chains.splice(stranded.chainIndex, 1, ...split);
+  }
+
+  return chains;
+}
+
 function renderResume(resume, outputPath) {
   const doc = new PDFDocument({
-    size: "A4",
-    margins: {
-      top: PAGE_MARGIN,
-      bottom: PAGE_MARGIN,
-      left: PAGE_MARGIN,
-      right: PAGE_MARGIN,
-    },
+    ...PAGE_OPTIONS,
     info: {
       Title: `${resume.name} | ${resume.headline}`,
       Author: resume.name,
@@ -92,28 +229,12 @@ function renderResume(resume, outputPath) {
       allBold = false,
     } = options;
 
+    const style = { size, color, boldColor, lineGap, align, width, allBold };
     const runs = splitEmphasis(value);
-    const startY = doc.y;
-    const shared = { width, lineGap, align };
 
     if (runs.length === 0) return;
 
-    runs.forEach((run, index) => {
-      const isBold = allBold || run.bold;
-
-      doc
-        .font(isBold ? "Helvetica-Bold" : "Helvetica")
-        .fontSize(size)
-        .fillColor(isBold && !allBold ? boldColor : color);
-
-      const opts = { ...shared, continued: index < runs.length - 1 };
-
-      if (index === 0) {
-        doc.text(run.text, left + indent, startY, opts);
-      } else {
-        doc.text(run.text, opts);
-      }
-    });
+    drawParagraph(doc, chainRuns(runs, style), left + indent, doc.y, style);
   };
 
   // ---- Header (centered) ----
