@@ -118,14 +118,15 @@ export default function Hero({ playIntro }: { playIntro: boolean }) {
     <section
       ref={sectionRef}
       aria-labelledby="modern-hero-title"
-      className="relative flex min-h-screen items-center overflow-hidden px-6 pt-20 sm:px-10"
+      className="relative flex min-h-svh items-center overflow-hidden px-6 pb-28 pt-20 sm:px-10 lg:pb-0"
       id="hero"
     >
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-10 lg:grid-cols-[1fr_1.4fr]">
-        <div
-          ref={portraitRef}
-          className="relative hidden justify-center lg:flex"
-        >
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-6 lg:grid-cols-[1fr_1.4fr] lg:gap-10">
+        {/* Below lg the portrait stacks above the text instead of hiding,
+            which left the text alone in a full-height section. 32rem covers
+            the nav offset, the gap, the text and the scroll hint's clearance
+            (pb-28), so the portrait takes the rest of the screen height. */}
+        <div ref={portraitRef} className="relative flex justify-center">
           <div className="relative">
             <div
               aria-hidden
@@ -134,9 +135,9 @@ export default function Hero({ playIntro }: { playIntro: boolean }) {
             <NextImage
               priority
               alt={t("intro.name")}
-              className="relative object-contain contrast-110 drop-shadow-2xl"
+              className="relative object-contain contrast-110 drop-shadow-2xl max-lg:h-[clamp(10rem,100svh_-_32rem,22rem)] max-lg:w-auto sm:max-lg:h-[clamp(10rem,100svh_-_32rem,28rem)]"
               height={520}
-              sizes="(max-width: 1023px) 0px, 420px"
+              sizes="(max-width: 639px) 300px, (max-width: 1023px) 380px, 420px"
               src={profile}
               width={430}
             />

@@ -19,15 +19,15 @@
   ],
   "bio": {
     "highlightRole": "Freelance full-stack developer",
-    "beforeSpecialization": "helping startups and businesses ship",
+    "beforeSpecialization": "building",
     "specialization": "web, mobile and AI products",
     "beforeExperience": "with",
     "experience": "{{years}}+ years",
-    "beforePerformance": "of production experience. I take products from",
-    "performance": "first idea to launch",
-    "beforeMaintainable": ", including design, deployment and",
-    "maintainable": "SEO",
-    "beforeBackend": ", then keep them healthy with",
+    "beforePerformance": "of production experience.",
+    "performance": "From first idea to launch",
+    "beforeMaintainable": ",",
+    "maintainable": "SEO included",
+    "beforeBackend": ", then",
     "backend": "maintenance",
     "afterBackend": "and support."
   }
