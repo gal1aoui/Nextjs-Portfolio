@@ -42,12 +42,12 @@ export const tailoredResumes = {
         roles: [
           {
             title: "Fondateur & CTO",
-            dates: "Août 2025 – Aujourd'hui",
+            dates: "Août 2025 à aujourd'hui",
             company: "Octopora & 9hiwa.tn + freelance · Remote",
             bullets: [
               "**Direction technique** de l'ensemble du portefeuille : architecture, choix de stack, standards de développement et **cohérence technique** entre les projets.",
               "**Développements complexes** de bout en bout en **Node.js**, **React**, **Next.js** et **TypeScript**, du prototype à la mise en production.",
-              "**9hiwa.tn** côté **B2C** : plateforme **temps réel** sur **WebSockets** qui gère l'état de jeu en direct, les files de matchmaking et les mises à jour asynchrones à l'échelle — un terrain exigeant en **performance** et en **robustesse**.",
+              "**9hiwa.tn** côté **B2C** : plateforme **temps réel** sur **WebSockets** qui gère l'état de jeu en direct, les files de matchmaking et les mises à jour asynchrones à l'échelle, un terrain exigeant en **performance** et en **robustesse**.",
               "**9hiwa.tn** côté **B2B** pour les cafés : **CRM**, **système de commande par QR code** et **système de gestion des commandes**, avec catalogue, parcours de commande en ligne et suivi côté établissement.",
               "**Octopora** : SaaS **B2B** de gestion de projet appuyé sur des **APIs REST**, des workers en arrière-plan et des **files de tâches asynchrones**.",
               "Conduite de **plusieurs projets en parallèle** (produits internes et missions freelance) : gestion des priorités, du planning, des livraisons et de leur suivi.",
@@ -57,7 +57,7 @@ export const tailoredResumes = {
           },
           {
             title: "Ingénieur Logiciel",
-            dates: "Août 2023 – Août 2025",
+            dates: "Août 2023 à août 2025",
             company: "KPIT Technologies · CDI",
             bullets: [
               "Développement et optimisation de fonctionnalités à forte composante frontend en **React**, **Angular** et **TypeScript**, avec des gains mesurés sur la vitesse de livraison et les **performances** d'exécution.",
@@ -72,7 +72,7 @@ export const tailoredResumes = {
           },
           {
             title: "Développeur Full Stack",
-            dates: "Juin 2021 – Juin 2023",
+            dates: "Juin 2021 à juin 2023",
             company: "Global Web Marketing · Temps partiel",
             bullets: [
               "Modernisation de plateformes **ERP** et métiers en **JavaScript**, **Tailwind CSS**, **Laravel** et **MySQL**, avec un gain net d'ergonomie pour les utilisateurs quotidiens.",
@@ -116,8 +116,8 @@ export const tailoredResumes = {
         education: {
           school: "Institut Supérieur d'Informatique et de Multimédia de Sfax",
           degrees: [
-            ["Master en Gestion de Projet & Innovation (Bac +5)", "2021 – 2023"],
-            ["Licence en Informatique", "2018 – 2021"],
+            ["Master en Gestion de Projet & Innovation (Bac +5)", "2021 à 2023"],
+            ["Licence en Informatique", "2018 à 2021"],
           ],
         },
       },

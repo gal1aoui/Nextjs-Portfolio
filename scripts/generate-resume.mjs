@@ -2,6 +2,7 @@
 // Run with `npm run resume:generate` after editing the content module.
 
 import fs from "node:fs";
+import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -56,14 +57,33 @@ function splitEmphasis(text) {
 // ":", ";", "!" and "?", which makes it likely.
 const LEADING_PUNCTUATION = /^\s*[,.;:!?)\]»%]+\s*/;
 
+// An elided word or an opening bracket must not end a line when the next run
+// carries on the same word, as in "à l'" + "**outillage interne**".
+const STICKY_END = /['’(\[«]$/;
+
+// pdfkit's own line breaker, loaded from pdfkit's dependencies, so a probe
+// splits words exactly where pdfkit wraps them.
+const LineBreaker = createRequire(
+  createRequire(import.meta.url).resolve("pdfkit"),
+)("linebreak");
+
+/** The first word of `text`, as pdfkit's line breaker sees it. */
+function firstWord(text) {
+  const position = new LineBreaker(text).nextBreak()?.position;
+
+  return text.slice(0, position ?? text.length);
+}
+
 /**
  * Draws a paragraph as one or more chains of runs. Each chain starts on a new
  * line and links its runs with pdfkit's `continued`, so emphasis stays
  * inline. A "\n" inside a continued run would not work here: pdfkit indents
  * the line after it by the previous line's offset.
  *
- * With `probe`, each run's leading punctuation is set on its own first, and
- * the first one pushed onto a new line is returned (null when there is none).
+ * With `probe`, the start of each run that has to stay on the current line
+ * (leading punctuation, or the word after an elided "l'") is set on its own
+ * first, and the first one pushed onto a new line is returned (null when
+ * there is none).
  */
 function drawParagraph(target, chains, x, y, style, { probe = false } = {}) {
   for (const [chainIndex, runs] of chains.entries()) {
@@ -87,7 +107,16 @@ function drawParagraph(target, chains, x, y, style, { probe = false } = {}) {
         continue;
       }
 
-      let lead = probe ? (run.text.match(LEADING_PUNCTUATION)?.[0] ?? "") : "";
+      let lead = "";
+
+      if (probe) {
+        lead = run.text.match(LEADING_PUNCTUATION)?.[0] ?? "";
+
+        const continuesWord =
+          STICKY_END.test(runs[index - 1].text) && /^\S/.test(run.text);
+
+        if (!lead && continuesWord) lead = firstWord(run.text);
+      }
 
       // A chain has to end on a drawn line before the next one starts, so a
       // last run made only of punctuation is drawn whole there.
@@ -112,7 +141,7 @@ function drawParagraph(target, chains, x, y, style, { probe = false } = {}) {
 
 /**
  * Splits a chain before the last word that precedes run `runIndex`, so that
- * word opens the next line together with the punctuation after it. Returns
+ * word opens the next line together with what follows it. Returns
  * null when there is no such word, or when the split would end a line on
  * punctuation.
  */
@@ -156,8 +185,8 @@ function splitChain(runs, runIndex) {
 
 /**
  * Lays the paragraph out on a scratch page and splits it into chains until no
- * line opens with punctuation. Most paragraphs stay a single chain, drawn
- * exactly as before.
+ * line opens with punctuation or ends on an elided word like "l'". Most
+ * paragraphs stay a single chain, drawn exactly as before.
  */
 function chainRuns(runs, style) {
   const chains = [runs];
