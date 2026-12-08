@@ -11,7 +11,7 @@ export const mobileAppDevelopmentCostPost: BlogPost = {
     subtitle:
       "Cross-platform or native, price ranges by app type, the backend people forget, store fees and what an app costs to keep alive.",
     description:
-      "Mobile app development cost in 2027: from EUR 7,000 for a lean iOS and Android app. Price ranges by app type, store fees, backend and yearly maintenance.",
+      "Mobile app development cost in 2027: from EUR 4,900 for a lean iOS and Android app. Price ranges by app type, store fees, backend and yearly maintenance.",
     readingTime: "9 min read",
     keywords: [
       "mobile app development cost",
@@ -21,7 +21,7 @@ export const mobileAppDevelopmentCostPost: BlogPost = {
       "react native app development",
       "app development cost canada",
     ],
-    content: `A mobile app usually costs from about EUR 7,000 (about $7,700) for a lean iOS and Android app built by a freelance developer, and from around $50,000 at an agency. Across the market, custom apps range from roughly $15,000 to $300,000 or more. "How much does it cost to build an app" really means "how much app do I need", because accounts, payments, real-time features and AI move the price far more than the number of screens.
+    content: `A mobile app usually costs from about EUR 4,900 (about $5,400) for a lean iOS and Android app built by a freelance developer, and from around $50,000 at an agency. Across the market, custom apps range from roughly $15,000 to $300,000 or more. "How much does it cost to build an app" really means "how much app do I need", because accounts, payments, real-time features and AI move the price far more than the number of screens.
 
 This guide covers mobile app development cost by app type, cross-platform versus native, the backend that most quotes hide, store fees, yearly maintenance and the cases where a web app is enough. I am Achref Gallaoui, a freelance full-stack developer, so I will also point out the cheaper options when they fit.
 
@@ -46,10 +46,10 @@ The type of app matters more than the platform. The market ranges below are gene
 
 | App type | Typical market range | My starting point |
 |---|---|---|
-| Simple utility or content app | $5,000 to $70,000 | From EUR 7,000 (about $7,700) |
-| App with accounts and a backend | $40,000 to $150,000 | From about EUR 8,000 |
-| Marketplace or real-time app | $120,000 to $300,000+ | From EUR 13,000, platforms from EUR 30,000 |
-| App with AI features | Often in the complex tier | App price plus AI (agents from EUR 3,000) |
+| Simple utility or content app | $5,000 to $70,000 | From EUR 4,900 (about $5,400) |
+| App with accounts and a backend | $40,000 to $150,000 | From about EUR 5,600 |
+| Marketplace or real-time app | $120,000 to $300,000+ | From EUR 9,100, platforms from EUR 21,000 |
+| App with AI features | Often in the complex tier | App price plus AI (agents from EUR 2,100) |
 
 A simple app means a few screens, a login, push notifications and content from an existing service. Once users have accounts, data that must be stored and an admin to manage it, you are building a product, not just an app. Marketplaces and real-time apps (live tracking, chat, bookings that must not collide) add the most complexity because many things happen at once.
 
@@ -69,7 +69,7 @@ Every feature you postpone is money kept for what real users end up asking for.
 
 Third-party guides put custom apps in Canada between $20,000 and $150,000 CAD or more, with many standard business apps at $40,000 to $100,000 CAD and lean first versions lower. For Quebec, plan extra for a French and English interface, data residency if your clients require it, accessibility and provincial tax handling in billing. Some Canadian companies may also qualify for tax credits on development work, so ask an accountant.
 
-My EUR 7,000 starting price is about CAD 10,900, about CHF 6,700 or about £6,000.
+My EUR 4,900 starting price is about CAD 7,600, about CHF 4,700 or about £4,200.
 
 ## The hidden half of an app: backend, admin and push notifications
 
@@ -116,7 +116,7 @@ Besides maintenance, expect these running costs:
 - the yearly Apple fee
 - AI usage fees, if the app calls an AI service
 
-My [Care plan](/pricing#care-plans) is EUR 150 a month and covers hosting, updates, backups, monitoring and 2 hours of changes. Higher plans add development hours.
+My [Care plan](/pricing#care-plans) is EUR 105 a month and covers hosting, updates, backups, monitoring and 2 hours of changes. Higher plans add development hours.
 
 ## When a responsive web app or PWA is enough
 
@@ -133,7 +133,7 @@ A web version first is often the cheaper start. Many products begin as a web app
 
 ## My prices and next step
 
-A mobile app (iOS and Android) starts at EUR 7,000 with me, backend and store releases included. With accounts, an admin panel and integrations, my [estimator](/pricing#estimator) puts a small app at EUR 11,000 to 16,000 and 8 to 11 weeks, and it gives the range for your own feature list. A web app and a mobile app together form the Product package, from EUR 15,000. You work with me directly, from the first call to maintenance. See [mobile app services](/services#mobile) for the details.
+A mobile app (iOS and Android) starts at EUR 4,900 with me, backend and store releases included. With accounts, an admin panel and integrations, my [estimator](/pricing#estimator) puts a small app at EUR 7,800 to 11,500 and 8 to 11 weeks, and it gives the range for your own feature list. A web app and a mobile app together form the Product package, from EUR 10,500. You work with me directly, from the first call to maintenance. See [mobile app services](/services#mobile) for the details.
 
 I have shipped mobile apps: the 9hiwa Android app, the owner app of 9hiwa Coffee and the technicians' field app on SolarixPro, which is built with React Native.
 
@@ -144,12 +144,12 @@ To put a number on your own idea, use the free [price estimator](/pricing#estima
       {
         question: "How much does it cost to build an app?",
         answer:
-          "A lean iOS and Android app starts around EUR 7,000 (about $7,700) with a freelance developer. Agency-built custom apps commonly run from $50,000 to $300,000 or more, depending on features, backend and platforms. Accounts, payments, real-time features and AI raise the price the most.",
+          "A lean iOS and Android app starts around EUR 4,900 (about $5,400) with a freelance developer. Agency-built custom apps commonly run from $50,000 to $300,000 or more, depending on features, backend and platforms. Accounts, payments, real-time features and AI raise the price the most.",
       },
       {
         question: "How much does it cost to develop an app in Canada?",
         answer:
-          "Third-party guides put custom apps in Canada between $20,000 and $150,000 CAD or more, with many business apps at $40,000 to $100,000 CAD. A lean cross-platform app from a freelancer starts at EUR 7,000, about CAD 10,900. Budget extra for French and English versions if you serve Quebec.",
+          "Third-party guides put custom apps in Canada between $20,000 and $150,000 CAD or more, with many business apps at $40,000 to $100,000 CAD. A lean cross-platform app from a freelancer starts at EUR 4,900, about CAD 7,600. Budget extra for French and English versions if you serve Quebec.",
       },
       {
         question: "How much does it cost to run an app every month?",
@@ -180,7 +180,7 @@ To put a number on your own idea, use the free [price estimator](/pricing#estima
     subtitle:
       "Multiplateforme ou natif, prix selon le type d'application, le serveur qu'on oublie, les frais de boutiques et la maintenance.",
     description:
-      "Prix d'une application mobile en 2027 : à partir de 7 000 € pour une app iOS et Android. Fourchettes par type d'application, frais de boutiques et maintenance.",
+      "Prix d'une application mobile en 2027 : à partir de 4 900 € pour une app iOS et Android. Fourchettes par type d'application, frais de boutiques et maintenance.",
     readingTime: "9 min de lecture",
     keywords: [
       "prix d'une application mobile",
@@ -189,7 +189,7 @@ To put a number on your own idea, use the free [price estimator](/pricing#estima
       "coût création application",
       "développement application mobile",
     ],
-    content: `Le prix d'une application mobile démarre autour de 7 000 € (environ 7 700 $, 10 900 CAD ou 6 700 CHF) pour une application iOS et Android sobre réalisée par un développeur freelance, et à partir d'environ 50 000 dollars en agence. Sur le marché, les applications sur mesure vont d'environ 15 000 à 300 000 dollars et plus. Pour savoir **combien coûte une application mobile**, la vraie question est de savoir quelle application il vous faut : comptes, paiements, temps réel et IA pèsent bien plus que le nombre d'écrans.
+    content: `Le prix d'une application mobile démarre autour de 4 900 € (environ 5 400 $, 7 600 CAD ou 4 700 CHF) pour une application iOS et Android sobre réalisée par un développeur freelance, et à partir d'environ 50 000 dollars en agence. Sur le marché, les applications sur mesure vont d'environ 15 000 à 300 000 dollars et plus. Pour savoir **combien coûte une application mobile**, la vraie question est de savoir quelle application il vous faut : comptes, paiements, temps réel et IA pèsent bien plus que le nombre d'écrans.
 
 Ce guide détaille le prix du développement d'une application mobile selon son type, le choix entre multiplateforme et natif, le serveur que la plupart des devis passent sous silence, les frais de boutiques, la maintenance annuelle et les cas où une application web suffit. Je suis Achref Gallaoui, développeur full-stack freelance : je vous indique aussi les solutions moins chères quand elles conviennent.
 
@@ -214,10 +214,10 @@ Le type d'application compte plus que la plateforme. Les fourchettes de marché 
 
 | Type d'application | Fourchette de marché | Mon prix de départ |
 |---|---|---|
-| Application simple ou de contenu | 5 000 à 70 000 $ | À partir de 7 000 € |
-| Application avec comptes et serveur | 40 000 à 150 000 $ | À partir d'environ 8 000 € |
-| Place de marché ou temps réel | 120 000 à 300 000 $ et plus | À partir de 13 000 €, plateformes dès 30 000 € |
-| Application avec fonctions d'IA | Souvent dans la tranche complexe | Prix de l'app plus l'IA (agents dès 3 000 €) |
+| Application simple ou de contenu | 5 000 à 70 000 $ | À partir de 4 900 € |
+| Application avec comptes et serveur | 40 000 à 150 000 $ | À partir d'environ 5 600 € |
+| Place de marché ou temps réel | 120 000 à 300 000 $ et plus | À partir de 9 100 €, plateformes dès 21 000 € |
+| Application avec fonctions d'IA | Souvent dans la tranche complexe | Prix de l'app plus l'IA (agents dès 2 100 €) |
 
 Une application simple, ce sont quelques écrans, une connexion, des notifications et du contenu venant d'un service existant. Dès que les utilisateurs ont des comptes, des données à stocker et une administration à gérer, vous construisez un produit, pas seulement une application. Les places de marché et les applications en temps réel (suivi en direct, messagerie, réservations qui ne doivent pas se chevaucher) ajoutent le plus de complexité, car beaucoup de choses se passent en même temps.
 
@@ -237,7 +237,7 @@ Chaque fonctionnalité repoussée est de l'argent gardé pour ce que vos vrais u
 
 Les guides tiers situent les applications sur mesure au Canada entre 20 000 et 150 000 CAD et plus, avec beaucoup d'applications d'entreprise classiques entre 40 000 et 100 000 CAD et des premières versions plus légères en dessous. Pour le Québec, prévoyez en plus une interface en français et en anglais, l'hébergement des données au Canada si vos clients l'exigent, l'accessibilité et la gestion des taxes provinciales dans la facturation. Certaines entreprises canadiennes peuvent aussi prétendre à des crédits d'impôt sur le développement : demandez conseil à votre comptable.
 
-Mon prix de départ de 7 000 € représente environ 10 900 CAD, 6 700 CHF ou 7 700 $.
+Mon prix de départ de 4 900 € représente environ 7 600 CAD, 4 700 CHF ou 5 400 $.
 
 ## La moitié cachée d'une application : serveur, administration et notifications
 
@@ -284,7 +284,7 @@ En plus de la maintenance, comptez ces frais de fonctionnement :
 - la cotisation annuelle Apple
 - la consommation d'IA, si l'application fait appel à un service d'IA
 
-Mon [forfait Care](/pricing#care-plans) est à 150 € par mois et couvre l'hébergement, les mises à jour, les sauvegardes, la supervision et 2 heures de modifications. Les forfaits supérieurs ajoutent des heures de développement.
+Mon [forfait Care](/pricing#care-plans) est à 105 € par mois et couvre l'hébergement, les mises à jour, les sauvegardes, la supervision et 2 heures de modifications. Les forfaits supérieurs ajoutent des heures de développement.
 
 ## Quand une application web ou une PWA suffit
 
@@ -301,7 +301,7 @@ Commencer par une version web est souvent moins cher. Mon [guide du coût d'un M
 
 ## Mes tarifs et la suite
 
-Une application mobile (iOS et Android) démarre à 7 000 € chez moi, serveur et publication sur les stores compris. Avec des comptes, un espace d'administration et des intégrations, mon [simulateur](/pricing#estimator) situe une petite application entre 11 000 et 16 000 € pour 8 à 11 semaines, et il calcule la fourchette de votre propre liste de fonctionnalités. Une application web et une application mobile ensemble forment la formule Produit, à partir de 15 000 €. Vous travaillez directement avec moi, du premier appel à la maintenance. Voir les [services mobiles](/services#mobile) pour le détail.
+Une application mobile (iOS et Android) démarre à 4 900 € chez moi, serveur et publication sur les stores compris. Avec des comptes, un espace d'administration et des intégrations, mon [simulateur](/pricing#estimator) situe une petite application entre 7 800 et 11 500 € pour 8 à 11 semaines, et il calcule la fourchette de votre propre liste de fonctionnalités. Une application web et une application mobile ensemble forment la formule Produit, à partir de 10 500 €. Vous travaillez directement avec moi, du premier appel à la maintenance. Voir les [services mobiles](/services#mobile) pour le détail.
 
 J'ai livré des applications mobiles : l'application Android de 9hiwa, l'application propriétaire de 9hiwa Coffee et l'application terrain des techniciens de SolarixPro, développée avec React Native.
 
@@ -312,13 +312,13 @@ Pour chiffrer votre propre projet, utilisez le [simulateur de prix](/pricing#est
       {
         question: "Combien coûte une application mobile ?",
         answer:
-          "Une application iOS et Android sobre démarre autour de 7 000 € avec un développeur freelance. En agence, les applications sur mesure tournent couramment entre 50 000 et 300 000 dollars ou plus, selon les fonctionnalités, le serveur et les plateformes. Les comptes, les paiements, le temps réel et l'IA font monter le prix le plus.",
+          "Une application iOS et Android sobre démarre autour de 4 900 € avec un développeur freelance. En agence, les applications sur mesure tournent couramment entre 50 000 et 300 000 dollars ou plus, selon les fonctionnalités, le serveur et les plateformes. Les comptes, les paiements, le temps réel et l'IA font monter le prix le plus.",
       },
       {
         question:
           "Combien coûte la création d'une application mobile au Québec ?",
         answer:
-          "Les guides tiers situent les applications sur mesure au Canada entre 20 000 et 150 000 CAD et plus, avec beaucoup d'applications d'entreprise entre 40 000 et 100 000 CAD. Une application multiplateforme sobre démarre à 7 000 € chez moi, soit environ 10 900 CAD. Prévoyez un supplément pour les versions française et anglaise si vous servez le Québec.",
+          "Les guides tiers situent les applications sur mesure au Canada entre 20 000 et 150 000 CAD et plus, avec beaucoup d'applications d'entreprise entre 40 000 et 100 000 CAD. Une application multiplateforme sobre démarre à 4 900 € chez moi, soit environ 7 600 CAD. Prévoyez un supplément pour les versions française et anglaise si vous servez le Québec.",
       },
       {
         question:

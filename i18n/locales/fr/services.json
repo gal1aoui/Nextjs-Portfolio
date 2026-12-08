@@ -17,7 +17,7 @@
   "hero": {
     "eyebrow": "Développement de produits en freelance",
     "title": "Développement web, mobile et IA, de la première idée à la maintenance",
-    "subtitle": "Je conçois, développe, mets en ligne et maintiens des applications web, mobiles et desktop, des agents IA et des sites internet pour les startups et les PME en Europe, aux États-Unis et au Canada. Vous travaillez avec un seul développeur responsable, du premier appel aux années qui suivent le lancement.",
+    "subtitle": "Je conçois, développe, mets en ligne et maintiens des applications web, mobiles et desktop, des agents IA et des sites internet pour les startups et les PME en Tunisie, en Europe, aux États-Unis et au Canada. Vous travaillez avec un seul développeur responsable, du premier appel aux années qui suivent le lancement.",
     "primaryCta": "Estimer mon projet",
     "secondaryCta": "Démarrer un projet",
     "badges": [
@@ -85,7 +85,7 @@
       "title": "SEO et croissance",
       "summary": "SEO technique, recherche de mots-clés et contenus qui attirent les bons visiteurs, dans chaque langue où vous vendez.",
       "points": [
-        "Recherche de mots-clés par marché : France, Suisse, Belgique, Québec, Royaume-Uni, États-Unis",
+        "Recherche de mots-clés par marché : France, Suisse, Belgique, Québec, Tunisie, Royaume-Uni, États-Unis",
         "SEO technique, données structurées et Core Web Vitals",
         "Sites multilingues avec hreflang et pages locales",
         "Search Console, analytics et suivi des conversions"
@@ -181,6 +181,10 @@
         "answer": "Oui. Je travaille à distance avec des clients en France, en Suisse, en Belgique, au Canada et aux États-Unis. Ma journée de travail (UTC+1) correspond aux horaires européens et recoupe les matinées nord-américaines."
       },
       {
+        "question": "Travaillez-vous avec des entreprises en Tunisie ?",
+        "answer": "Oui. Les startups et les entreprises basées en Tunisie ont des prix locaux en dinars tunisiens (TND), et nous pouvons échanger en français, en anglais ou en arabe."
+      },
+      {
         "question": "Travaillez-vous seul ou en équipe ?",
         "answer": "Vous travaillez directement avec moi, du premier appel à la maintenance. Quand un projet demande une expertise que je ne couvre pas, je vous le dis dès le départ."
       },
@@ -194,7 +198,7 @@
       },
       {
         "question": "Comment se passent les paiements ?",
-        "answer": "Les projets à prix fixe sont payés par jalon, selon un échéancier défini dans le devis avant le démarrage. Les contrats de maintenance sont facturés chaque mois, en EUR, USD, GBP, CHF ou CAD."
+        "answer": "Les projets à prix fixe sont payés par jalon, selon un échéancier défini dans le devis avant le démarrage. Les contrats de maintenance sont facturés chaque mois, en EUR, USD, GBP, CHF, CAD ou TND."
       },
       {
         "question": "Dans quelles langues travaillez-vous ?",
@@ -211,7 +215,7 @@
   "pricing": {
     "eyebrow": "Tarifs",
     "title": "Des prix clairs pour vos projets web, mobiles et IA",
-    "subtitle": "Des prix de départ pour chaque formule, des contrats de maintenance mensuels et un simulateur qui transforme votre projet en fourchette de prix et en délai en deux minutes. Chaque projet fait l'objet d'un devis écrit à prix fixe avant le démarrage.",
+    "subtitle": "Un simulateur en deux minutes, des formules, des contrats de maintenance et un TJM, dans votre devise. Chaque projet fait l'objet d'un devis écrit à prix fixe avant le démarrage.",
     "packagesTitle": "Les formules, du MVP au produit complet",
     "packagesSubtitle": "La plupart des projets entrent dans l'une d'elles. Les prix correspondent à la version la plus simple ; votre devis suit votre périmètre.",
     "popular": "La plus choisie",
@@ -220,12 +224,13 @@
     "choose": "Demander un devis",
     "careTitle": "Contrats de maintenance après le lancement",
     "careSubtitle": "Un produit sûr, rapide et qui progresse. Sans engagement de durée, facturé au mois.",
-    "servicesTitle": "Prix de départ par service",
-    "servicesSubtitle": "Pour une mission ponctuelle, ou en complément d'une formule.",
+    "ratesTitle": "TJM et travail à l'heure",
+    "ratesSubtitle": "Pour le travail hors formule ou contrat de maintenance.",
+    "servicePrices": "Prix de départ par service",
     "dayRate": "TJM",
     "hourlyRate": "Taux horaire",
     "thirdParty": "Les prix n'incluent pas les frais tiers, qui restent sur vos propres comptes : hébergement, domaines, frais des stores, API payantes et usage des modèles d'IA. La TVA peut s'appliquer selon votre pays.",
-    "disclaimer": "Les montants dans une autre devise que l'euro sont convertis avec des taux indicatifs, puis arrondis.",
+    "disclaimer": "Les montants dans une autre devise que l'euro sont convertis avec des taux indicatifs, puis arrondis. Les prix en dinars tunisiens (TND) sont des prix locaux, réservés aux clients basés en Tunisie.",
     "quoteSubject": "Demande de devis : formule {{name}}",
     "planSubject": "Contrat de maintenance : {{name}}"
   },
@@ -326,8 +331,25 @@
       "scope": "Quelle taille pour la première version ?",
       "features": "De quoi a-t-il besoin ?",
       "extras": "Que dois-je prendre en charge en plus ?",
-      "timeline": "Dans quels délais ?"
+      "timeline": "Dans quels délais ?",
+      "result": "Votre estimation"
     },
+    "stepLabels": {
+      "kind": "Projet",
+      "scope": "Taille",
+      "features": "Besoins",
+      "extras": "Options",
+      "timeline": "Délai",
+      "result": "Estimation"
+    },
+    "progress": "Étape {{current}} sur {{total}}",
+    "back": "Retour",
+    "next": "Suivant",
+    "seeEstimate": "Voir mon estimation",
+    "live": "Estimation actuelle",
+    "liveHint": "Votre fourchette s'affiche après les deux premières réponses.",
+    "multiHint": "Cochez tout ce qui s'applique, ou rien.",
+    "answers": "Vos réponses",
     "kinds": {
       "website": {
         "label": "Site internet",
@@ -404,15 +426,29 @@
       }
     },
     "result": {
-      "title": "Votre estimation",
       "range": "Fourchette indicative",
       "timeline": "Délai",
       "package": "Formule la plus proche",
       "noPackage": "Un projet ciblé, sous les formules",
       "carePlan": "Maintenance après le lancement",
       "note": "Purement indicatif, basé sur mon TJM de {{rate}} et des projets comparables. Vous recevez un devis écrit à prix fixe après un court appel.",
-      "send": "M'envoyer cette estimation",
       "reset": "Recommencer"
+    },
+    "contact": {
+      "title": "Envie d'un devis ferme ?",
+      "subtitle": "Envoyez-moi cette estimation. Je réponds sous un jour ouvré.",
+      "name": "Votre nom",
+      "email": "E-mail",
+      "company": "Entreprise (facultatif)",
+      "message": "Autre chose à préciser ? (facultatif)",
+      "messagePlaceholder": "Objectifs, échéance, produits qui vous inspirent",
+      "send": "Envoyer mon estimation",
+      "sending": "Envoi…",
+      "privacy": "Utilisé uniquement pour vous répondre.",
+      "error": "L'envoi a échoué. Réessayez, ou passez par le formulaire de contact ci-dessous.",
+      "call": "Vous préférez choisir un créneau d'appel ? Ouvrir le formulaire de contact",
+      "successTitle": "Merci {{name}}, votre estimation est bien envoyée.",
+      "successText": "Je réponds en général sous un jour ouvré."
     },
     "summary": {
       "subject": "Estimation de projet : {{kind}} ({{scope}})",
@@ -440,7 +476,11 @@
       },
       {
         "question": "Prix fixe ou facturation à l'heure ?",
-        "answer": "La plupart des projets sont au forfait, par jalon, validés par écrit avant le démarrage. Le travail continu passe par un contrat de maintenance mensuel ou à l'heure, à partir de 45 euros de l'heure."
+        "answer": "La plupart des projets sont au forfait, par jalon, validés par écrit avant le démarrage. Le travail continu passe par un contrat de maintenance mensuel ou à l'heure, à partir de 32 euros de l'heure."
+      },
+      {
+        "question": "Puis-je payer en dinars tunisiens ?",
+        "answer": "Oui, si votre entreprise est basée en Tunisie. Choisissez TND plus haut pour voir les prix locaux : les mêmes formules et contrats de maintenance, au prix du marché tunisien et facturés en dinars."
       },
       {
         "question": "Qu'est-ce qui n'est pas inclus dans le prix ?",

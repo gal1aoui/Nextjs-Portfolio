@@ -17,7 +17,7 @@
   "hero": {
     "eyebrow": "Freelance product development",
     "title": "Web, mobile and AI development, from first idea to long-term maintenance",
-    "subtitle": "I design, build, launch and maintain web apps, mobile and desktop apps, AI agents and websites for startups and small businesses in Europe, the US and Canada. You work with one accountable developer, from the first call to the years after launch.",
+    "subtitle": "I design, build, launch and maintain web apps, mobile and desktop apps, AI agents and websites for startups and small businesses in Europe, the US, Canada and Tunisia. You work with one accountable developer, from the first call to the years after launch.",
     "primaryCta": "Estimate my project",
     "secondaryCta": "Start a project",
     "badges": [
@@ -85,7 +85,7 @@
       "title": "SEO & growth",
       "summary": "Technical SEO, keyword research and content that bring the right visitors, in every language you sell in.",
       "points": [
-        "Keyword research per market: US, UK, Canada, France, Switzerland, Belgium",
+        "Keyword research per market: US, UK, Canada, France, Switzerland, Belgium, Tunisia",
         "Technical SEO, structured data and Core Web Vitals",
         "Multilingual sites with hreflang and local pages",
         "Search Console, analytics and conversion tracking"
@@ -181,6 +181,10 @@
         "answer": "Yes. I work remotely with clients in Europe, the US and Canada. My working day (UTC+1) overlaps fully with European business hours and with mornings in North America."
       },
       {
+        "question": "Do you work with businesses in Tunisia?",
+        "answer": "Yes. Startups and businesses based in Tunisia get local prices in Tunisian dinars (TND), and we can work in French, English or Arabic."
+      },
+      {
         "question": "Do you work alone or with a team?",
         "answer": "You work directly with me, from the first call to maintenance. When a project needs a specialist I do not cover, I say so upfront."
       },
@@ -194,7 +198,7 @@
       },
       {
         "question": "How do payments work?",
-        "answer": "Fixed-price projects are paid by milestone, on a schedule agreed in the quote before work starts. Care plans are billed monthly, and I can invoice in EUR, USD, GBP, CHF or CAD."
+        "answer": "Fixed-price projects are paid by milestone, on a schedule agreed in the quote before work starts. Care plans are billed monthly, and I can invoice in EUR, USD, GBP, CHF, CAD or TND."
       },
       {
         "question": "Which languages do you work in?",
@@ -211,7 +215,7 @@
   "pricing": {
     "eyebrow": "Pricing",
     "title": "Clear prices for web, mobile and AI projects",
-    "subtitle": "Starting prices for every package, monthly care plans, and an estimator that turns your project into a price range and a timeline in two minutes. Every project gets a written fixed quote before work starts.",
+    "subtitle": "A two-minute estimator, packages, care plans and rates, in your currency. Every project gets a written fixed quote before work starts.",
     "packagesTitle": "Packages, from MVP to complete product",
     "packagesSubtitle": "Most projects fit one of these. Prices are starting points for the smallest version; your quote follows your scope.",
     "popular": "Most popular",
@@ -220,12 +224,13 @@
     "choose": "Get a quote",
     "careTitle": "Care plans after launch",
     "careSubtitle": "Keep the product safe, fast and improving. Month to month, billed monthly.",
-    "servicesTitle": "Starting prices by service",
-    "servicesSubtitle": "For a single piece of work, or to add to a package.",
+    "ratesTitle": "Day rate and hourly work",
+    "ratesSubtitle": "For work outside a package or a care plan.",
+    "servicePrices": "Starting prices per service",
     "dayRate": "Day rate",
     "hourlyRate": "Hourly rate",
     "thirdParty": "Prices exclude third-party costs that stay on your own accounts: hosting, domains, app store fees, paid APIs and AI model usage. VAT may apply depending on your country.",
-    "disclaimer": "Amounts in currencies other than EUR are converted with indicative rates and rounded.",
+    "disclaimer": "Amounts in currencies other than EUR are converted with indicative rates and rounded. Prices in Tunisian dinars (TND) are local prices for clients based in Tunisia.",
     "quoteSubject": "Quote request: {{name}} package",
     "planSubject": "Care plan: {{name}}"
   },
@@ -326,8 +331,25 @@
       "scope": "How big is the first version?",
       "features": "What does it need?",
       "extras": "What else should I handle?",
-      "timeline": "How fast?"
+      "timeline": "How fast?",
+      "result": "Your estimate"
     },
+    "stepLabels": {
+      "kind": "Project",
+      "scope": "Size",
+      "features": "Needs",
+      "extras": "Extras",
+      "timeline": "Timeline",
+      "result": "Estimate"
+    },
+    "progress": "Step {{current}} of {{total}}",
+    "back": "Back",
+    "next": "Next",
+    "seeEstimate": "See my estimate",
+    "live": "Current estimate",
+    "liveHint": "Your range appears after the first two answers.",
+    "multiHint": "Pick all that apply, or none.",
+    "answers": "Your answers",
     "kinds": {
       "website": {
         "label": "Website",
@@ -403,15 +425,29 @@
       }
     },
     "result": {
-      "title": "Your estimate",
       "range": "Indicative range",
       "timeline": "Timeline",
       "package": "Closest package",
       "noPackage": "A focused project, below the packages",
       "carePlan": "Care plan after launch",
       "note": "Indicative only, based on my day rate of {{rate}} and similar projects. You get a written fixed quote after a short call.",
-      "send": "Send me this estimate",
       "reset": "Start over"
+    },
+    "contact": {
+      "title": "Want a fixed quote?",
+      "subtitle": "Send me this estimate. I reply within one business day.",
+      "name": "Your name",
+      "email": "Email",
+      "company": "Company (optional)",
+      "message": "Anything else? (optional)",
+      "messagePlaceholder": "Goals, deadline, products you like",
+      "send": "Send my estimate",
+      "sending": "Sending…",
+      "privacy": "Used only to reply to you.",
+      "error": "Sending failed. Try again, or use the contact form below.",
+      "call": "Prefer to pick a call time? Open the contact form",
+      "successTitle": "Thanks {{name}}, your estimate is on its way.",
+      "successText": "I usually reply within one business day."
     },
     "summary": {
       "subject": "Project estimate: {{kind}} ({{scope}})",
@@ -439,7 +475,11 @@
       },
       {
         "question": "Fixed price or hourly?",
-        "answer": "Most projects are fixed-price per milestone, agreed in writing before work starts. Ongoing work runs on a monthly care plan or by the hour, from EUR 45 an hour."
+        "answer": "Most projects are fixed-price per milestone, agreed in writing before work starts. Ongoing work runs on a monthly care plan or by the hour, from EUR 32 an hour."
+      },
+      {
+        "question": "Can I pay in Tunisian dinars?",
+        "answer": "Yes, if your business is based in Tunisia. Pick TND above to see local prices: the same packages and care plans, priced for the Tunisian market and invoiced in dinars."
       },
       {
         "question": "What is not included in the price?",

@@ -103,7 +103,7 @@ The risk of depending on one person is real, so I set up every project so that n
 - **Documentation.** A README, setup steps, the list of environment variables and short architecture notes, so another developer can pick the project up.
 - **CI/CD.** GitHub Actions pipelines test and deploy the same way every time, so no manual steps live only in my head.
 - **A clean handover.** A walkthrough call, a written handover and a transfer of any access still in my hands.
-- **Maintenance plans.** After launch, my [care plans](/pricing#care-plans) keep someone watching: Care from EUR 150 a month, Growth EUR 450 and Partner EUR 1,200, covering hosting, updates, backups, monitoring and a set number of development hours.
+- **Maintenance plans.** After launch, my [care plans](/pricing#care-plans) keep someone watching: Care from EUR 105 a month, Growth EUR 315 and Partner EUR 840, covering hosting, updates, backups, monitoring and a set number of development hours.
 
 What I cannot offer is a second developer on the same day. If your business needs that guarantee, an agency is the right choice.
 
@@ -111,13 +111,13 @@ What I cannot offer is a second developer on the same day. If your business need
 
 Freelance web developer rates vary widely by country, seniority and specialty. As a rough picture, juniors in lower-cost markets can charge around $30 an hour, while senior specialists in the USA, the UK or Western Europe often charge $100 to $150 or more. Agencies usually bill more per hour because the rate covers project management, QA, sales and overhead, and agency quotes for an MVP commonly run from $25,000 to $90,000.
 
-My own numbers are starting points for a focused scope: a day rate from EUR 350 (about $385) and an hourly rate from EUR 45 (about $50).
+My own numbers are starting points for a focused scope: a day rate from EUR 245 (about $270) and an hourly rate from EUR 32 (about $35).
 
 | Project | Starting price | Typical timeline |
 |---|---|---|
-| Launch (website or landing page) | From EUR 1,500 (about $1,650) | 1 to 3 weeks |
-| MVP (web app with accounts and core features) | From EUR 6,000 (about $6,600) | 4 to 8 weeks |
-| Product (complete product, can include mobile, desktop or AI) | From EUR 15,000 (about $16,500) | 2 to 4 months |
+| Launch (website or landing page) | From EUR 1,050 (about $1,200) | 1 to 3 weeks |
+| MVP (web app with accounts and core features) | From EUR 4,200 (about $4,600) | 4 to 8 weeks |
+| Product (complete product, can include mobile, desktop or AI) | From EUR 10,500 (about $11,600) | 2 to 4 months |
 
 A lower rate is not a cheaper project if the work is slow or if you spend your own time managing it. For a detailed breakdown of one common case, read the [MVP cost guide](/blogs/mvp-development-cost).
 
@@ -245,7 +245,7 @@ Le risque de dépendre d'une personne est réel, donc je prépare chaque projet 
 - **La documentation.** Un README, les étapes d'installation, la liste des variables d'environnement et de courtes notes d'architecture, pour qu'un autre développeur puisse reprendre le projet.
 - **Le CI/CD.** Des pipelines GitHub Actions testent et déploient toujours de la même façon, donc aucune étape manuelle ne reste dans ma tête.
 - **Une passation propre.** Un appel de présentation, un document de passation écrit et le transfert de tout accès encore entre mes mains.
-- **Les forfaits de maintenance.** Après le lancement, mes [forfaits de maintenance](/pricing#care-plans) gardent quelqu'un derrière le projet : Care à partir de 150 EUR par mois, Growth à 450 EUR et Partner à 1 200 EUR, avec hébergement, mises à jour, sauvegardes, surveillance et un nombre d'heures de développement.
+- **Les forfaits de maintenance.** Après le lancement, mes [forfaits de maintenance](/pricing#care-plans) gardent quelqu'un derrière le projet : Care à partir de 105 EUR par mois, Growth à 315 EUR et Partner à 840 EUR, avec hébergement, mises à jour, sauvegardes, surveillance et un nombre d'heures de développement.
 
 Ce que je ne peux pas offrir, c'est un deuxième développeur le jour même. Si votre activité exige cette garantie, l'agence est le bon choix.
 
@@ -255,13 +255,13 @@ Le TJM, ou taux journalier moyen, est le prix facturé pour une journée de trav
 
 Le tarif d'un développeur web freelance varie beaucoup selon le pays, l'expérience et la spécialité : de moins de 300 EUR par jour pour un profil junior à plus de 600 EUR pour un expert sur une technologie pointue, en France ou en Suisse. Les agences facturent en général plus cher, car leur tarif couvre la gestion de projet, la QA, la vente et les frais de structure, et leurs devis pour un MVP vont couramment de 25 000 à 90 000 dollars.
 
-Mes propres chiffres sont des points de départ pour un périmètre ciblé : un TJM à partir de 350 EUR (environ 330 CHF ou 540 CAD) et un taux horaire à partir de 45 EUR (environ 43 CHF ou 70 CAD).
+Mes propres chiffres sont des points de départ pour un périmètre ciblé : un TJM à partir de 245 EUR (environ 230 CHF ou 380 CAD) et un taux horaire à partir de 32 EUR (environ 30 CHF ou 50 CAD).
 
 | Projet | À partir de | Délai typique |
 |---|---|---|
-| Lancement (site vitrine ou page d'atterrissage) | 1 500 EUR (environ 1 400 CHF) | 1 à 3 semaines |
-| MVP (application web avec comptes et fonctionnalités clés) | 6 000 EUR (environ 5 700 CHF) | 4 à 8 semaines |
-| Produit (produit complet, avec mobile, bureau ou IA possibles) | 15 000 EUR (environ 14 250 CHF) | 2 à 4 mois |
+| Lancement (site vitrine ou page d'atterrissage) | 1 050 EUR (environ 1 000 CHF) | 1 à 3 semaines |
+| MVP (application web avec comptes et fonctionnalités clés) | 4 200 EUR (environ 4 000 CHF) | 4 à 8 semaines |
+| Produit (produit complet, avec mobile, bureau ou IA possibles) | 10 500 EUR (environ 10 000 CHF) | 2 à 4 mois |
 
 Un tarif plus bas ne fait pas un projet moins cher si le travail est lent ou si vous passez votre propre temps à piloter. Pour le détail d'un cas courant, lisez le [guide du coût d'un MVP](/blogs/cout-developpement-mvp).
 

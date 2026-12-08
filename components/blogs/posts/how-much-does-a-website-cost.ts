@@ -12,7 +12,7 @@ export const websiteCostPost: BlogPost = {
     subtitle:
       "Ranges by site type, DIY versus freelancer versus agency, the recurring costs people forget, and how to ask for a precise quote.",
     description:
-      "How much does a website cost? Website development cost by site type, DIY vs freelancer vs agency, recurring fees and a precise quote. Launch from EUR 1,500.",
+      "How much does a website cost? Website development cost by site type, DIY vs freelancer vs agency, recurring fees and a precise quote. Launch from EUR 1,050.",
     readingTime: "8 min read",
     keywords: [
       "how much does a website cost",
@@ -22,7 +22,7 @@ export const websiteCostPost: BlogPost = {
       "small business website cost",
       "custom website cost",
     ],
-    content: `How much does a website cost? Anywhere from under £200 with a DIY builder to £20,000 or more for a bespoke agency build, and most small business websites land between £500 and £5,000 (roughly $650 to $6,500). The final number depends on how many page templates you need, how many languages, how much custom design, which integrations, and who writes the content. My Launch package, for a custom website or landing page, starts at EUR 1,500 (about $1,650, £1,300 or CAD 2,300).
+    content: `How much does a website cost? Anywhere from under £200 with a DIY builder to £20,000 or more for a bespoke agency build, and most small business websites land between £500 and £5,000 (roughly $650 to $6,500). The final number depends on how many page templates you need, how many languages, how much custom design, which integrations, and who writes the content. My Launch package, for a custom website or landing page, starts at EUR 1,050 (about $1,200, £900 or CAD 1,600).
 
 The market ranges below are general figures I use as context, not data from my own clients. UK figures are in pounds: multiply by about 1.3 for US dollars and about 1.8 for Canadian dollars. My own prices are starting points in euros, with approximate conversions.
 
@@ -32,11 +32,11 @@ Here is where I start for each kind of project. Where you land depends on the fa
 
 | Site type | My starting price | What decides where you land |
 |---|---|---|
-| One-page landing page | From EUR 1,500 (about $1,650) | Copy ready or not, form and tracking setup |
-| Small business site (5 to 10 pages) | From EUR 1,500 | Number of page templates, content, SEO |
-| Multilingual site | From EUR 1,500, rising with each language | Translation, search setup per language |
-| E-commerce store | From EUR 4,000 (about $4,400) | Products, payments, shipping, tax rules |
-| Custom web app | From EUR 6,000 (about $6,600) | Accounts, roles, integrations, reporting |
+| One-page landing page | From EUR 1,050 (about $1,200) | Copy ready or not, form and tracking setup |
+| Small business site (5 to 10 pages) | From EUR 1,050 | Number of page templates, content, SEO |
+| Multilingual site | From EUR 1,050, rising with each language | Translation, search setup per language |
+| E-commerce store | From EUR 2,800 (about $3,100) | Products, payments, shipping, tax rules |
+| Custom web app | From EUR 4,200 (about $4,600) | Accounts, roles, integrations, reporting |
 
 Read these numbers as the floor for a clean, well-scoped project. Prices climb when the content is not ready, when the design is fully custom, or when the scope grows halfway through. Fixing the scope before work starts is the best way to keep the final invoice close to the quote.
 
@@ -55,7 +55,7 @@ Market ranges overlap a lot, because the right route depends more on your projec
 
 ### When a DIY builder is the right call
 
-If you need a simple presence, you have the time, and you do not need custom features or strong search visibility, build it yourself. It is the cheapest way to get online, and spending EUR 1,500 or more would be a waste at that stage. You can always rebuild once the business justifies it.
+If you need a simple presence, you have the time, and you do not need custom features or strong search visibility, build it yourself. It is the cheapest way to get online, and spending EUR 1,050 or more would be a waste at that stage. You can always rebuild once the business justifies it.
 
 ### When a freelancer fits
 
@@ -74,11 +74,11 @@ The build is only the first bill. A site also needs a domain, hosting, business 
 | Domain name | About £10 to £20 a year | Sometimes free for the first year |
 | Hosting | About £3 to £45 a month | Depends on the tier and traffic |
 | Business email | About £3 to £10 a month | Check whether the price is per mailbox |
-| Maintenance | About £50 to £300 a month | My Care plan is EUR 150 a month |
+| Maintenance | About £50 to £300 a month | My Care plan is EUR 105 a month |
 
 Some costs sit outside the monthly bill: stock photos or a photo shoot, premium plugins or fonts, payment processing fees on a store, and the time you spend writing texts.
 
-A realistic first-year budget for a small business site: the build from EUR 1,500, then about EUR 1,800 over the year if you take my Care plan (12 months at EUR 150), plus your domain and email. Care includes hosting, updates, backups, monitoring and 2 hours of changes. The guide to [website maintenance services](/blogs/website-maintenance-services-cost) explains what each part covers and when you can skip it.
+A realistic first-year budget for a small business site: the build from EUR 1,050, then about EUR 1,260 over the year if you take my Care plan (12 months at EUR 105), plus your domain and email. Care includes hosting, updates, backups, monitoring and 2 hours of changes. The guide to [website maintenance services](/blogs/website-maintenance-services-cost) explains what each part covers and when you can skip it.
 
 ## What moves the price
 
@@ -102,7 +102,7 @@ Online payments, booking, a CRM, a newsletter tool, analytics or an AI chat assi
 
 ### Content and SEO
 
-Copywriting, photography, keyword research and redirects from an old site are often forgotten, then billed later. If you want to rank locally, plan for it from the start. My standalone SEO and content setup starts at EUR 800.
+Copywriting, photography, keyword research and redirects from an old site are often forgotten, then billed later. If you want to rank locally, plan for it from the start. My standalone SEO and content setup starts at EUR 560.
 
 ### Two examples where location drives scope
 
@@ -144,12 +144,12 @@ If the range fits, send me your answers to the checklist above and we can book a
       {
         question: "How much should I pay someone to build a website for me?",
         answer:
-          "For a standard small business site or landing page, freelancers commonly quote about £500 to £5,000, while agencies often start around £2,500 and go well past £20,000 for bespoke work. My Launch package starts at EUR 1,500 (about $1,650). Pay for what your project needs: a simple presence does not need a custom build.",
+          "For a standard small business site or landing page, freelancers commonly quote about £500 to £5,000, while agencies often start around £2,500 and go well past £20,000 for bespoke work. My Launch package starts at EUR 1,050 (about $1,200). Pay for what your project needs: a simple presence does not need a custom build.",
       },
       {
         question: "How much does it cost monthly to own a website?",
         answer:
-          "Expect a domain at about £10 to £20 a year, hosting at about £3 to £45 a month, business email at about £3 to £10 a month, and optional maintenance from about £50 to £300 a month. DIY builders bundle some of this into a monthly fee. My Care plan is EUR 150 a month and includes hosting.",
+          "Expect a domain at about £10 to £20 a year, hosting at about £3 to £45 a month, business email at about £3 to £10 a month, and optional maintenance from about £50 to £300 a month. DIY builders bundle some of this into a monthly fee. My Care plan is EUR 105 a month and includes hosting.",
       },
       {
         question: "How much do website designers charge per site?",
@@ -176,7 +176,7 @@ If the range fits, send me your answers to the checklist above and we can book a
     subtitle:
       "Prix par type de site, outil à faire soi-même, freelance ou agence, coûts récurrents, et comment préparer un devis précis.",
     description:
-      "Combien coûte un site internet ? Prix site internet par type de projet, freelance ou agence, coûts récurrents, devis précis. Création de site dès 1 500 €.",
+      "Combien coûte un site internet ? Prix site internet par type de projet, freelance ou agence, coûts récurrents, devis précis. Création de site dès 1 050 €.",
     readingTime: "8 min de lecture",
     keywords: [
       "prix site internet",
@@ -187,7 +187,7 @@ If the range fits, send me your answers to the checklist above and we can book a
       "création site web bruxelles",
       "tarif création site internet",
     ],
-    content: `Combien coûte un site internet ? De moins de 250 € avec un outil à faire soi-même à 20 000 € et plus pour une création sur mesure en agence, la plupart des sites de PME se situant entre 600 et 6 000 €. Le prix final dépend du nombre de modèles de page, des langues, du design sur mesure, des intégrations et de la personne qui rédige les contenus. Mon offre Launch, pour un site ou une page d'atterrissage sur mesure, démarre à 1 500 € (environ 1 400 CHF ou 2 300 CAD).
+    content: `Combien coûte un site internet ? De moins de 250 € avec un outil à faire soi-même à 20 000 € et plus pour une création sur mesure en agence, la plupart des sites de PME se situant entre 600 et 6 000 €. Le prix final dépend du nombre de modèles de page, des langues, du design sur mesure, des intégrations et de la personne qui rédige les contenus. Mon offre Launch, pour un site ou une page d'atterrissage sur mesure, démarre à 1 050 € (environ 1 000 CHF ou 1 600 CAD).
 
 Les repères de marché ci-dessous sont des ordres de grandeur que j'utilise comme contexte, pas des données issues de mes clients. Mes propres tarifs sont des prix de départ en euros, avec des conversions approximatives. Pour obtenir un devis de site internet fiable, la dernière partie explique comment préparer votre demande.
 
@@ -197,11 +197,11 @@ Voici mon point de départ pour chaque type de projet. Le prix final dépend des
 
 | Type de site | Prix de départ | Ce qui décide du prix final |
 |---|---|---|
-| Page unique (landing page) | À partir de 1 500 € (environ 1 400 CHF) | Textes prêts ou non, formulaire, suivi |
-| Site de PME (5 à 10 pages) | À partir de 1 500 € | Nombre de modèles de page, contenu, SEO |
-| Site multilingue | À partir de 1 500 €, en hausse avec chaque langue | Traduction, référencement par langue |
-| Boutique en ligne | À partir de 4 000 € (environ 3 800 CHF) | Produits, paiement, livraison, taxes |
-| Application web sur mesure | À partir de 6 000 € (environ 5 700 CHF) | Comptes, rôles, intégrations, tableaux de bord |
+| Page unique (landing page) | À partir de 1 050 € (environ 1 000 CHF) | Textes prêts ou non, formulaire, suivi |
+| Site de PME (5 à 10 pages) | À partir de 1 050 € | Nombre de modèles de page, contenu, SEO |
+| Site multilingue | À partir de 1 050 €, en hausse avec chaque langue | Traduction, référencement par langue |
+| Boutique en ligne | À partir de 2 800 € (environ 2 700 CHF) | Produits, paiement, livraison, taxes |
+| Application web sur mesure | À partir de 4 200 € (environ 4 000 CHF) | Comptes, rôles, intégrations, tableaux de bord |
 
 Un projet Launch prend de 1 à 3 semaines. Une application web sur mesure commence par un MVP, qui demande de 4 à 8 semaines : le guide sur le [coût de développement d'un MVP](/blogs/cout-developpement-mvp) détaille ces chiffres. Ce sont des prix de départ, pas des promesses. Un vrai devis vient après que j'ai compris votre besoin, et toutes les [offres](/pricing#packages) sont présentées sur une seule page.
 
@@ -218,7 +218,7 @@ Les fourchettes du marché se recoupent beaucoup, car le bon choix dépend davan
 
 ### Quand un outil à faire soi-même suffit
 
-Si vous voulez une simple présence en ligne, que vous avez le temps et que vous n'avez besoin ni de fonctions sur mesure ni d'un fort référencement, créez-le vous-même. C'est la façon la moins chère d'être en ligne, et dépenser 1 500 € ou plus serait inutile à ce stade. Vous pourrez toujours le refaire quand l'activité le justifiera.
+Si vous voulez une simple présence en ligne, que vous avez le temps et que vous n'avez besoin ni de fonctions sur mesure ni d'un fort référencement, créez-le vous-même. C'est la façon la moins chère d'être en ligne, et dépenser 1 050 € ou plus serait inutile à ce stade. Vous pourrez toujours le refaire quand l'activité le justifiera.
 
 ### Quand un freelance convient
 
@@ -237,9 +237,9 @@ La création n'est que la première facture. Un site demande aussi un nom de dom
 | Nom de domaine | 12 à 25 € par an environ | Parfois offert la première année |
 | Hébergement | 3 à 55 € par mois environ | Selon la formule et le trafic |
 | Messagerie professionnelle | 4 à 12 € par mois environ | Vérifiez si le prix est par boîte |
-| Maintenance | 60 à 350 € par mois environ | Ma formule Care coûte 150 € par mois |
+| Maintenance | 60 à 350 € par mois environ | Ma formule Care coûte 105 € par mois |
 
-Un budget réaliste pour la première année d'un site de PME : la création à partir de 1 500 €, puis environ 1 800 € sur l'année si vous prenez ma formule Care (12 mois à 150 €), plus votre domaine et votre messagerie. Care comprend l'hébergement, les mises à jour, les sauvegardes, la supervision et 2 h de modifications. Le guide sur la [maintenance de site internet](/blogs/maintenance-site-internet-prix) détaille chaque poste et dit quand on peut s'en passer.
+Un budget réaliste pour la première année d'un site de PME : la création à partir de 1 050 €, puis environ 1 260 € sur l'année si vous prenez ma formule Care (12 mois à 105 €), plus votre domaine et votre messagerie. Care comprend l'hébergement, les mises à jour, les sauvegardes, la supervision et 2 h de modifications. Le guide sur la [maintenance de site internet](/blogs/maintenance-site-internet-prix) détaille chaque poste et dit quand on peut s'en passer.
 
 ## Ce qui fait vraiment varier le prix d'un site
 
@@ -263,7 +263,7 @@ Paiement en ligne, prise de rendez-vous, CRM, outil de newsletter, statistiques 
 
 ### Contenu et référencement
 
-La rédaction, les photos, la recherche de mots-clés et les redirections depuis un ancien site sont souvent oubliées, puis facturées après coup. Si vous voulez apparaître localement, prévoyez-le dès le départ. Ma prestation autonome de SEO et de contenu démarre à 800 €.
+La rédaction, les photos, la recherche de mots-clés et les redirections depuis un ancien site sont souvent oubliées, puis facturées après coup. Si vous voulez apparaître localement, prévoyez-le dès le départ. Ma prestation autonome de SEO et de contenu démarre à 560 €.
 
 ## Prix d'un site internet en Suisse, en France et en Belgique
 
@@ -302,12 +302,12 @@ Si la fourchette vous convient, envoyez-moi vos réponses à la liste ci-dessus 
       {
         question: "Combien coûte la création d'un site internet ?",
         answer:
-          "Pour un site de PME standard, le marché se situe en général entre 600 et 6 000 € chez un freelance, et à partir de 3 000 € chez une agence, avec des projets sur mesure qui dépassent 20 000 €. Mon offre Launch démarre à 1 500 € (environ 1 400 CHF). Payez ce que votre projet exige : une simple présence en ligne ne demande pas forcément un développement sur mesure.",
+          "Pour un site de PME standard, le marché se situe en général entre 600 et 6 000 € chez un freelance, et à partir de 3 000 € chez une agence, avec des projets sur mesure qui dépassent 20 000 €. Mon offre Launch démarre à 1 050 € (environ 1 000 CHF). Payez ce que votre projet exige : une simple présence en ligne ne demande pas forcément un développement sur mesure.",
       },
       {
         question: "Quel est le prix d'un site internet en Suisse ?",
         answer:
-          "Le prix dépend du périmètre : nombre de modèles de page, langues, design, intégrations et référencement local. Pour une création de site internet à Genève ou Lausanne, comptez à partir de 1 400 CHF avec mon offre Launch, soit environ 1 500 €. Le simulateur donne une fourchette en CHF selon vos choix.",
+          "Le prix dépend du périmètre : nombre de modèles de page, langues, design, intégrations et référencement local. Pour une création de site internet à Genève ou Lausanne, comptez à partir de 1 000 CHF avec mon offre Launch, soit environ 1 050 €. Le simulateur donne une fourchette en CHF selon vos choix.",
       },
       {
         question: "Que doit contenir un devis de site internet ?",
@@ -317,7 +317,7 @@ Si la fourchette vous convient, envoyez-moi vos réponses à la liste ci-dessus 
       {
         question: "Quels sont les coûts après la mise en ligne d'un site ?",
         answer:
-          "Prévoyez un nom de domaine, un hébergement, une messagerie professionnelle et de la maintenance. Sur le marché, comptez environ 12 à 25 € par an pour le domaine, 3 à 55 € par mois pour l'hébergement et 60 à 350 € par mois pour la maintenance. Ma formule Care à 150 € par mois inclut l'hébergement.",
+          "Prévoyez un nom de domaine, un hébergement, une messagerie professionnelle et de la maintenance. Sur le marché, comptez environ 12 à 25 € par an pour le domaine, 3 à 55 € par mois pour l'hébergement et 60 à 350 € par mois pour la maintenance. Ma formule Care à 105 € par mois inclut l'hébergement.",
       },
       {
         question: "Un outil à faire soi-même suffit-il pour mon entreprise ?",

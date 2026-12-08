@@ -24,11 +24,13 @@ export default function Bio() {
   const notationDelay = 0.7;
   // Box, circle, highlight and brackets wrap the bounding rect of their text:
   // a phrase that broke across two lines would get one shape around both.
-  const oneLine = "whitespace-nowrap";
+  // Phones never draw the notations (see the width check above), so there
+  // the phrases may wrap instead of making the page wider than the screen.
+  const oneLine = "sm:whitespace-nowrap";
 
   return (
     <motion.h2
-      className="text-2xl md:text-4xl antialiased md:subpixel-antialiased tracking-wide leading-12"
+      className="text-2xl md:text-4xl antialiased md:subpixel-antialiased tracking-wide leading-9 sm:leading-12"
       initial={{ opacity: 0, y: 15 }}
       transition={{ duration: 0.7, ease: "easeOut" }}
       viewport={{ once: true, margin: "-50px" }}

@@ -2,6 +2,7 @@
 
 import { ComponentType, useState } from "react";
 import { Tooltip } from "@heroui/tooltip";
+import { usePathname } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/i18n/client";
@@ -17,6 +18,7 @@ export default function GameLauncher() {
   const [GameClientComponent, setGameClientComponent] =
     useState<GameClientComponent | null>(null);
   const [isVisible, setIsVisible] = useState(false);
+  const pathname = usePathname();
 
   const handleOpen = async () => {
     if (GameClientComponent) {
@@ -48,6 +50,10 @@ export default function GameLauncher() {
       />
     );
   }
+
+  // The pricing page is a form: the floating pill would sit on top of the
+  // estimator's Next and Send buttons, on phones especially.
+  if (pathname?.endsWith("/pricing")) return null;
 
   return (
     <div className="fixed bottom-5 right-5 z-40">

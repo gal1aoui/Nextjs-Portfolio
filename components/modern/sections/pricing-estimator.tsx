@@ -1,7 +1,7 @@
 "use client";
 
 import NextLink from "next/link";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 
 import {
   CurrencyProvider,
@@ -12,11 +12,16 @@ import { useTranslation } from "@/i18n/client";
 import { localizePath } from "@/i18n/routing";
 import type { AppLanguage } from "@/i18n/settings";
 
-import { ANY_MOTION_MEDIA, gsap, useGSAP } from "../gsap/gsap-config";
+import {
+  ANY_MOTION_MEDIA,
+  gsap,
+  ScrollTrigger,
+  useGSAP,
+} from "../gsap/gsap-config";
 
 /**
  * The same estimator as the classic pricing page, so both experiences quote
- * from config/pricing.ts. "Send this estimate" opens the shared contact form.
+ * from config/pricing.ts. Its last step sends the estimate in place.
  */
 export default function PricingEstimator({ lng }: { lng: AppLanguage }) {
   const { t } = useTranslation("services");
@@ -46,6 +51,32 @@ export default function PricingEstimator({ lng }: { lng: AppLanguage }) {
     },
     { scope: sectionRef },
   );
+
+  // Every estimator step has its own height, which moves the sections below.
+  // Their scroll-triggered reveals keep the old positions until a refresh,
+  // and would fire late or early, so refresh once the height settles.
+  useEffect(() => {
+    const section = sectionRef.current;
+
+    if (!section || typeof ResizeObserver === "undefined") return;
+
+    let height = section.offsetHeight;
+    let timer: number | undefined;
+    const observer = new ResizeObserver(() => {
+      if (section.offsetHeight === height) return;
+
+      height = section.offsetHeight;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => ScrollTrigger.refresh(), 150);
+    });
+
+    observer.observe(section);
+
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(timer);
+    };
+  }, []);
 
   return (
     <CurrencyProvider>

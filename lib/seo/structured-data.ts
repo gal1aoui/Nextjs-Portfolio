@@ -1,4 +1,5 @@
 import type { Blog, BlogFaq } from "@/components/blogs/types";
+import { currencies } from "@/config/pricing";
 import { siteConfig } from "@/config/site";
 import { getAbsoluteLocalizedUrl } from "@/i18n/routing";
 import type { AppLanguage } from "@/i18n/settings";
@@ -19,6 +20,7 @@ export const AREA_SERVED = [
   "United Kingdom",
   "Ireland",
   "France",
+  "Tunisia",
   "Switzerland",
   "Belgium",
   "Luxembourg",
@@ -29,7 +31,6 @@ export const AREA_SERVED = [
   "Sweden",
   "Denmark",
   "Norway",
-  "Tunisia",
 ];
 
 const KNOWS_ABOUT = [
@@ -105,7 +106,7 @@ export function businessJsonLd(lng: AppLanguage, description: string) {
     areaServed: AREA_SERVED.map((name) => ({ "@type": "Country", name })),
     availableLanguage: ["English", "French", "Arabic"],
     priceRange: "€€",
-    currenciesAccepted: "EUR, USD, GBP, CHF, CAD",
+    currenciesAccepted: currencies.join(", "),
     knowsAbout: KNOWS_ABOUT,
     sameAs: [siteConfig.links.linkedin, siteConfig.links.github],
   };

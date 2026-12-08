@@ -529,7 +529,17 @@ export const trackPricingCurrencyChanged = (currency: string) => {
   });
 };
 
-/** The visitor sent their estimator result to the contact form. */
+/** The estimator showed a step: the funnel shows where visitors stop. */
+export const trackEstimatorStep = (step: string, position: number) => {
+  trackAnalyticsEvent({
+    category: "pricing",
+    action: "estimator_step",
+    label: step,
+    value: position,
+  });
+};
+
+/** The visitor sent their estimator result from the in-page form. */
 export const trackEstimateSent = (
   kind: string,
   scope: string,

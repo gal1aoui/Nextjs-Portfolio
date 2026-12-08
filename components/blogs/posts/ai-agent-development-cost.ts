@@ -12,7 +12,7 @@ export const aiAgentDevelopmentCostPost: BlogPost = {
     subtitle:
       "What a chatbot, a document assistant and a real AI agent cost to build and run, and how to keep each one safe.",
     description:
-      "AI agent development cost explained: what a chatbot, a document assistant and an agent cost to build and run, plus the risks. Projects start at EUR 3,000.",
+      "AI agent development cost explained: what a chatbot, a document assistant and an agent cost to build and run, plus the risks. Projects start at EUR 2,100.",
     readingTime: "8 min read",
     keywords: [
       "ai agent development",
@@ -25,7 +25,7 @@ export const aiAgentDevelopmentCostPost: BlogPost = {
     ],
     content: `## What AI agent development costs, in short
 
-AI agent development cost depends on scope far more than on the AI itself. My AI chatbot development and AI agent projects start at EUR 3,000 (about $3,300) for one focused workflow, and agents that work across several workflows start at EUR 30,000 (about $33,000). Most small businesses should start with the first kind.
+AI agent development cost depends on scope far more than on the AI itself. My AI chatbot development and AI agent projects start at EUR 2,100 (about $2,300) for one focused workflow, and agents that work across several workflows start at EUR 21,000 (about $23,100). Most small businesses should start with the first kind.
 
 For context, agency quotes for a single-workflow agent commonly run from $15,000 to $40,000, and multi-system builds from $40,000 to $150,000 or more. Hosted no-code agent platforms often cost $20 to $250 or more per month. Those are third-party market ranges, not my prices, and the gap comes mostly from scope, integrations and overhead.
 
@@ -69,7 +69,7 @@ I have built this kind of system. [Helpdot](/projects?project=helpdot), which I 
 
 ## What AI agent development costs to build
 
-The starting point for an AI agent or chatbot with me is EUR 3,000. Five things move the price from there:
+The starting point for an AI agent or chatbot with me is EUR 2,100. Five things move the price from there:
 
 1. **Sources.** Ten clean pages are easy. Years of scattered PDFs, spreadsheets and emails need cleaning before the assistant can use them.
 2. **Tools.** A read-only assistant is simpler than one that books, updates a CRM or sends a message.
@@ -77,7 +77,7 @@ The starting point for an AI agent or chatbot with me is EUR 3,000. Five things 
 4. **Evaluation.** The more a wrong answer costs you, the more testing the use case deserves.
 5. **Admin side.** Seeing conversations, fixing gaps and editing content needs a small back office.
 
-If the assistant is one feature inside a bigger product, it belongs in a Product build, which starts at EUR 15,000 (about $16,500). You can see the tiers on the [pricing page](/pricing#packages).
+If the assistant is one feature inside a bigger product, it belongs in a Product build, which starts at EUR 10,500 (about $11,600). You can see the tiers on the [pricing page](/pricing#packages).
 
 You can also spend less. If you have a dozen fixed questions, a well-written FAQ page or a no-code chat widget is cheaper and may be enough. A custom build makes sense when answers must come from your own documents, when you need several languages, when you want to own your data, or when the assistant has to connect to your tools.
 
@@ -94,7 +94,7 @@ The build is a one-off cost. Running it is a small, continuous one, and it has f
 
 A short customer question answered from your pages usually costs cents, not euros, in model usage. Long conversations, large attached documents and heavy traffic raise it, so I set limits on message length and on requests per visitor. I prefer to set up the model account in your name, so the bill and the control are yours.
 
-For hosting, monitoring and updates, my Care plan starts at EUR 150 a month (about $165) and covers hosting, updates, backups, monitoring and 2 hours of changes. The [maintenance cost guide](/blogs/website-maintenance-services-cost) explains what to expect from any maintenance contract.
+For hosting, monitoring and updates, my Care plan starts at EUR 105 a month (about $120) and covers hosting, updates, backups, monitoring and 2 hours of changes. The [maintenance cost guide](/blogs/website-maintenance-services-cost) explains what to expect from any maintenance contract.
 
 ## The risks, and how to contain them
 
@@ -131,7 +131,7 @@ If you already know your first workflow, send me three real questions your custo
       {
         question: "How much does it cost to build an AI agent?",
         answer:
-          "It depends on scope. My AI agent or chatbot projects start at EUR 3,000 (about $3,300) for one focused workflow, and agents across several workflows start at EUR 30,000. Agency quotes for single-workflow agents commonly run from $15,000 to $40,000.",
+          "It depends on scope. My AI agent or chatbot projects start at EUR 2,100 (about $2,300) for one focused workflow, and agents across several workflows start at EUR 21,000. Agency quotes for single-workflow agents commonly run from $15,000 to $40,000.",
       },
       {
         question: "How much do AI agents cost per month?",
@@ -163,7 +163,7 @@ If you already know your first workflow, send me three real questions your custo
     subtitle:
       "Chatbot, assistant sur vos documents ou agent qui agit : ce que chacun coûte à construire et à exploiter, et comment limiter les risques.",
     description:
-      "Agent IA entreprise : prix à partir de 3 000 EUR, différence entre chatbot, assistant et agent, coûts d'exploitation, RGPD et risques à maîtriser.",
+      "Agent IA entreprise : prix à partir de 2 100 EUR, différence entre chatbot, assistant et agent, coûts d'exploitation, RGPD et risques à maîtriser.",
     readingTime: "8 min de lecture",
     keywords: [
       "agent ia entreprise",
@@ -176,7 +176,7 @@ If you already know your first workflow, send me three real questions your custo
     ],
     content: `## Combien coûte un agent IA pour une entreprise ?
 
-Un agent IA entreprise coûte à partir de 3 000 EUR (environ 2 850 CHF ou 4 650 CAD) pour un assistant qui répond à partir de vos propres documents, et à partir de 30 000 EUR (environ 28 500 CHF) pour des agents qui couvrent plusieurs processus. Le prix d'un agent IA dépend du périmètre, c'est-à-dire de ce qu'il lit et de ce qu'il peut faire, bien plus que de l'IA elle-même.
+Un agent IA entreprise coûte à partir de 2 100 EUR (environ 2 000 CHF ou 3 300 CAD) pour un assistant qui répond à partir de vos propres documents, et à partir de 21 000 EUR (environ 20 000 CHF) pour des agents qui couvrent plusieurs processus. Le prix d'un agent IA dépend du périmètre, c'est-à-dire de ce qu'il lit et de ce qu'il peut faire, bien plus que de l'IA elle-même.
 
 À titre de repère, les devis d'agences pour un agent sur un seul processus tournent couramment autour de 15 000 à 40 000 dollars, et de 40 000 à 150 000 dollars ou plus pour des intégrations multi-outils. Les plateformes d'agents hébergées, sans code, coûtent souvent de 20 à 250 dollars ou plus par mois. Ce sont des ordres de grandeur du marché, pas mes tarifs.
 
@@ -218,7 +218,7 @@ J'ai déjà construit ce type de système. [Helpdot](/projects?project=helpdot),
 
 ## Ce que coûte le développement d'un agent IA
 
-Mon point de départ pour un agent IA ou un chatbot est de 3 000 EUR. Cinq éléments font ensuite varier le prix :
+Mon point de départ pour un agent IA ou un chatbot est de 2 100 EUR. Cinq éléments font ensuite varier le prix :
 
 1. **Les sources.** Dix pages propres, c'est simple. Des années de PDF, de tableurs et d'e-mails dispersés demandent un nettoyage avant que l'assistant puisse s'en servir.
 2. **Les outils.** Un assistant en lecture seule est plus simple qu'un assistant qui réserve, met à jour un CRM ou envoie un message.
@@ -226,7 +226,7 @@ Mon point de départ pour un agent IA ou un chatbot est de 3 000 EUR. Cinq élé
 4. **L'évaluation.** Plus une mauvaise réponse vous coûte cher, plus le cas d'usage mérite de tests.
 5. **L'administration.** Consulter les conversations, combler les lacunes et modifier les contenus demande un petit espace d'administration.
 
-Si l'assistant n'est qu'une fonctionnalité d'un produit plus large, il relève d'un projet de type Produit, à partir de 15 000 EUR (environ 14 250 CHF). Les paliers sont détaillés sur la [page des tarifs](/pricing#packages).
+Si l'assistant n'est qu'une fonctionnalité d'un produit plus large, il relève d'un projet de type Produit, à partir de 10 500 EUR (environ 10 000 CHF). Les paliers sont détaillés sur la [page des tarifs](/pricing#packages).
 
 Vous pouvez aussi dépenser moins. Si vous avez une douzaine de questions fixes, une page FAQ bien écrite ou un widget de chat sans code coûte moins cher et peut suffire. Le développement d'un agent IA sur mesure se justifie quand les réponses doivent venir de vos propres documents, quand il faut plusieurs langues, quand vous voulez garder la maîtrise de vos données, ou quand l'assistant doit se brancher sur vos outils.
 
@@ -243,7 +243,7 @@ La construction est un coût ponctuel. L'exploitation est un coût continu, qui 
 
 Une courte question client traitée à partir de vos pages coûte en général quelques centimes d'utilisation du modèle, pas des euros. Les longues conversations, les gros documents joints et un fort trafic font monter la facture, donc je fixe des limites de longueur de message et de requêtes par visiteur. Je préfère créer le compte du modèle à votre nom, pour que la facture et le contrôle restent chez vous.
 
-Pour l'hébergement, le suivi et les mises à jour, mon forfait Care démarre à 150 EUR par mois (environ 140 CHF ou 230 CAD) et couvre l'hébergement, les mises à jour, les sauvegardes, la surveillance et 2 heures de modifications. Le [guide sur le prix de la maintenance](/blogs/maintenance-site-internet-prix) explique ce qu'il faut attendre de n'importe quel contrat de maintenance.
+Pour l'hébergement, le suivi et les mises à jour, mon forfait Care démarre à 105 EUR par mois (environ 100 CHF ou 160 CAD) et couvre l'hébergement, les mises à jour, les sauvegardes, la surveillance et 2 heures de modifications. Le [guide sur le prix de la maintenance](/blogs/maintenance-site-internet-prix) explique ce qu'il faut attendre de n'importe quel contrat de maintenance.
 
 ## Les risques, et comment les maîtriser
 
@@ -278,7 +278,7 @@ Si vous connaissez déjà votre premier processus, envoyez-moi trois vraies ques
       {
         question: "Quel est le prix d'un agent IA pour une entreprise ?",
         answer:
-          "Cela dépend du périmètre. Mes projets d'agent IA ou de chatbot démarrent à 3 000 EUR pour un processus ciblé, et les agents qui couvrent plusieurs processus démarrent à 30 000 EUR. Côté agences, les devis pour un agent sur un seul processus tournent couramment autour de 15 000 à 40 000 dollars.",
+          "Cela dépend du périmètre. Mes projets d'agent IA ou de chatbot démarrent à 2 100 EUR pour un processus ciblé, et les agents qui couvrent plusieurs processus démarrent à 21 000 EUR. Côté agences, les devis pour un agent sur un seul processus tournent couramment autour de 15 000 à 40 000 dollars.",
       },
       {
         question: "Comment mettre en place un agent IA dans mon entreprise ?",

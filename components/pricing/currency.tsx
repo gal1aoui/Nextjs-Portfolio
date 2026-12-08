@@ -16,6 +16,7 @@ import {
   formatPrice,
   guessCurrency,
   isCurrency,
+  priceLocale,
   type Currency,
 } from "@/config/pricing";
 import { useTranslation } from "@/i18n/client";
@@ -89,7 +90,7 @@ export function useCurrency() {
 export function usePriceFormatter() {
   const { currency } = useCurrency();
   const params = useParams<{ lng?: string }>();
-  const locale = params?.lng === "fr" ? "fr-FR" : "en-US";
+  const locale = priceLocale(params?.lng ?? "en", currency);
 
   return useCallback(
     (amountEur: number) => formatPrice(amountEur, currency, locale),
