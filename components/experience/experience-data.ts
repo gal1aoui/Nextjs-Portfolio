@@ -116,7 +116,7 @@ const experienceContentByLanguage: Record<
     founder: {
       title: "Founder & CTO",
       location: "Remote",
-      period: "Aug 2025 - Present",
+      period: "Aug 2025 to Present",
       story:
         "I now build and run my own products end to end: Octopora, MenuMate and 9hiwa.tn, from prototyping and UI/UX design through development, testing and production. I work directly with users and stakeholders to shape each product: a B2B workspace backed by REST APIs and async workers, a restaurant platform with QR menus and online ordering, and a real-time multiplayer platform handling live game state at scale. Alongside them I deliver full-cycle freelance work, from design and development to hosting, SEO and analytics.",
       learned: [
@@ -130,7 +130,7 @@ const experienceContentByLanguage: Record<
     kpit: {
       title: "Software Engineer",
       location: "Sfax, Tunisia",
-      period: "Feb 2023 - Aug 2025",
+      period: "Feb 2023 to Aug 2025",
       story:
         "I joined while the company still traded as Primatec Engineering, for a six-month engineering internship where I integrated Unity 3D builds into a WinForms desktop application over WebSockets - bridging a game engine and enterprise software, and proving that the best solutions often come from combining unexpected technologies. I came back full-time for two years, shipping features across the stack in React, Angular, TypeScript and Node.js and improving delivery speed and runtime performance on enterprise modules. I carried out technical analysis for new developments and proposed design decisions with the team, took part in tech RUNs covering bug fixing, maintenance and tech-debt management, and kept quality high through code reviews and testing. I also configured and maintained our GitLab CI/CD pipelines and mentored interns and junior developers.",
       learned: [
@@ -145,7 +145,7 @@ const experienceContentByLanguage: Record<
     gwm: {
       title: "Fullstack Developer",
       location: "Ariana, Tunisia",
-      period: "Jun 2021 - Jun 2023",
+      period: "Jun 2021 to Jun 2023",
       story:
         "While pursuing my Master's, I built and modernized ERP and business platforms in PHP, Laravel, MySQL and Tailwind CSS, improving usability for the people who used them daily. I worked directly with stakeholders to define and prioritize features, managing tasks, bugs and feedback through Jira in Agile teams, and I automated testing workflows with unit and functional tests that cut manual QA effort.",
       learned: [
@@ -158,7 +158,7 @@ const experienceContentByLanguage: Record<
     meducol: {
       title: "Game Developer",
       location: "Remote",
-      period: "Feb 2022 - May 2022",
+      period: "Feb 2022 to May 2022",
       story:
         "Building a serious game for medical students was both challenging and rewarding. I implemented multiplayer functionality using Photon PUN 2 and Firebase, learning that real-time synchronization is an art form. This project showed me how technology can make learning engaging.",
       learned: [
@@ -171,7 +171,7 @@ const experienceContentByLanguage: Record<
     des: {
       title: "Web Development Intern",
       location: "Monastir, Tunisia",
-      period: "Feb 2021 - Jul 2021",
+      period: "Feb 2021 to Jul 2021",
       story:
         "My breakthrough moment. I built a freelance platform from scratch and achieved a 40% performance improvement using Symfony UX Turbo and real-time data processing with Mercure. This internship transformed me from a student into a developer who understands performance at a deep level.",
       learned: [
@@ -184,7 +184,7 @@ const experienceContentByLanguage: Record<
     freelance: {
       title: "Freelance Developer",
       location: "Remote",
-      period: "Jul 2021 - Aug 2021",
+      period: "Jul 2021 to Aug 2021",
       story:
         "Taking the leap into freelancing taught me client communication and project ownership. I built a complete school management system and learned Docker for deployment - skills that proved invaluable in my later roles.",
       learned: [
@@ -197,7 +197,7 @@ const experienceContentByLanguage: Record<
     "unity-self": {
       title: "Unity 3D Developer",
       location: "Tunisia",
-      period: "Mar 2020 - May 2020",
+      period: "Mar 2020 to May 2020",
       story:
         "During lockdown, I channeled my energy into game development. Building a race game from scratch taught me 3D mathematics, physics simulation, and the importance of user experience in interactive applications.",
       learned: [
@@ -209,7 +209,7 @@ const experienceContentByLanguage: Record<
     tada: {
       title: "Processing.js Developer Intern",
       location: "Monastir, Tunisia",
-      period: "Jun 2019 - Aug 2019",
+      period: "Jun 2019 to Aug 2019",
       story:
         "Where it all began. Creating visual art through code using mathematical algorithms sparked my passion for programming. I discovered that code isn't just functional - it can be creative and beautiful.",
       learned: [
@@ -223,7 +223,7 @@ const experienceContentByLanguage: Record<
     founder: {
       title: "Fondateur & CTO",
       location: "Remote",
-      period: "Août 2025 - Aujourd'hui",
+      period: "Août 2025 à aujourd'hui",
       story:
         "Je construis et je fais vivre désormais mes propres produits de bout en bout : Octopora, MenuMate et 9hiwa.tn, du prototypage et du design UI/UX jusqu'au développement, aux tests et à la production. Je travaille directement avec les utilisateurs et les parties prenantes pour façonner chaque produit : un espace de travail B2B appuyé sur des APIs REST et des workers asynchrones, une plateforme de restauration avec menus QR et commande en ligne, et une plateforme multijoueur temps réel qui gère l'état de jeu en direct à l'échelle. En parallèle, je livre des missions freelance complètes, du design à l'hébergement, au SEO et à l'analytics.",
       learned: [
@@ -237,7 +237,7 @@ const experienceContentByLanguage: Record<
     kpit: {
       title: "Ingénieur Logiciel",
       location: "Sfax, Tunisie",
-      period: "Fév 2023 - Août 2025",
+      period: "Fév 2023 à août 2025",
       story:
         "Je suis arrivé alors que l'entreprise s'appelait encore Primatec Engineering, pour un stage d'ingénieur de six mois où j'ai intégré des builds Unity 3D dans une application desktop WinForms via WebSockets : un pont entre moteur de jeu et logiciel d'entreprise, et la preuve que les meilleures solutions naissent souvent du croisement de technologies inattendues. Je suis revenu en CDI pour deux ans, à livrer des fonctionnalités sur toute la stack (React, Angular, TypeScript et Node.js) en améliorant la vitesse de livraison et les performances de modules d'entreprise. J'ai mené des analyses techniques pour les nouveaux développements et proposé des décisions de conception avec l'équipe, puis participé aux RUNs techniques : correction de bugs, maintenance et gestion de la dette technique, avec des revues de code et des tests pour garantir la qualité. J'ai aussi configuré et maintenu nos pipelines GitLab CI/CD et accompagné stagiaires et développeurs juniors.",
       learned: [
@@ -252,7 +252,7 @@ const experienceContentByLanguage: Record<
     gwm: {
       title: "Développeur Fullstack",
       location: "Ariana, Tunisie",
-      period: "Juin 2021 - Juin 2023",
+      period: "Juin 2021 à juin 2023",
       story:
         "Pendant mon master, j'ai construit et modernisé des plateformes ERP et métiers en PHP, Laravel, MySQL et Tailwind CSS, en améliorant l'usage quotidien pour les équipes. J'ai travaillé directement avec les parties prenantes pour définir et prioriser les fonctionnalités, avec la gestion des tâches, bugs et retours via Jira en équipe Agile, et j'ai automatisé les tests avec des tests unitaires et fonctionnels qui ont réduit la QA manuelle.",
       learned: [
@@ -265,7 +265,7 @@ const experienceContentByLanguage: Record<
     meducol: {
       title: "Développeur de Jeux",
       location: "Remote",
-      period: "Fév 2022 - Mai 2022",
+      period: "Fév 2022 à mai 2022",
       story:
         "Construire un serious game pour des étudiants en médecine était à la fois stimulant et gratifiant. J'y ai implémenté du multijoueur avec Photon PUN 2 et Firebase, en apprenant que la synchronisation temps réel est un vrai savoir-faire. Ce projet m'a montré comment la technologie peut rendre l'apprentissage plus engageant.",
       learned: [
@@ -278,7 +278,7 @@ const experienceContentByLanguage: Record<
     des: {
       title: "Stagiaire en Développement Web",
       location: "Monastir, Tunisie",
-      period: "Fév 2021 - Juil 2021",
+      period: "Fév 2021 à juil 2021",
       story:
         "Mon vrai moment de bascule. J'ai construit une plateforme freelance from scratch et obtenu un gain de performance de 40 % grâce à Symfony UX Turbo et au temps réel avec Mercure. Ce stage m'a fait passer du statut d'étudiant à celui de développeur qui comprend vraiment les performances.",
       learned: [
@@ -291,7 +291,7 @@ const experienceContentByLanguage: Record<
     freelance: {
       title: "Développeur Freelance",
       location: "Remote",
-      period: "Juil 2021 - Août 2021",
+      period: "Juil 2021 à août 2021",
       story:
         "Me lancer en freelance m'a appris la communication client et la responsabilité de bout en bout. J'ai construit un système complet de gestion scolaire et appris Docker pour le déploiement, des compétences qui m'ont servi dans tous les rôles suivants.",
       learned: [
@@ -304,7 +304,7 @@ const experienceContentByLanguage: Record<
     "unity-self": {
       title: "Développeur Unity 3D",
       location: "Tunisie",
-      period: "Mars 2020 - Mai 2020",
+      period: "Mars 2020 à mai 2020",
       story:
         "Pendant le confinement, j'ai canalisé mon énergie dans le développement de jeux. Construire un jeu de course from scratch m'a appris les mathématiques 3D, la physique et l'importance de l'expérience utilisateur dans les applications interactives.",
       learned: [
@@ -316,7 +316,7 @@ const experienceContentByLanguage: Record<
     tada: {
       title: "Stagiaire Processing.js",
       location: "Monastir, Tunisie",
-      period: "Juin 2019 - Août 2019",
+      period: "Juin 2019 à août 2019",
       story:
         "C'est là que tout a commencé. Créer de l'art visuel avec du code et des algorithmes mathématiques a déclenché ma passion pour la programmation. J'y ai compris que le code n'est pas seulement fonctionnel : il peut aussi être créatif et beau.",
       learned: [
