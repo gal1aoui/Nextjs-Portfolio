@@ -268,15 +268,13 @@ export const trackContactFormStep = (step: string, completed: boolean) => {
   });
 };
 
-export const trackEmailSent = (
-  success: boolean,
-  recipient: string,
-  submissionTime?: number,
-) => {
+// No visitor email in the label: analytics must not receive personal data
+// (GA4 terms, GDPR). The inquiry itself already carries the address.
+export const trackEmailSent = (success: boolean, submissionTime?: number) => {
   trackAnalyticsEvent({
     category: "contact",
     action: "email_sent",
-    label: `${success ? "success" : "failed"} - ${recipient} - ${submissionTime ? `time_${submissionTime}ms` : ""}`,
+    label: `${success ? "success" : "failed"}${submissionTime ? ` - time_${submissionTime}ms` : ""}`,
     value: success ? 1 : 0,
   });
 };
@@ -507,5 +505,40 @@ export const trackExperiencePageViewed = () => {
     category: "experience",
     action: "page_viewed",
     value: 1,
+  });
+};
+
+// ============================================
+// SERVICES & PRICING EVENTS
+// ============================================
+
+/** A "start a project" / "get a quote" button opened the contact form. */
+export const trackProjectInquiryStarted = (source: string) => {
+  trackAnalyticsEvent({
+    category: "pricing",
+    action: "inquiry_started",
+    label: source,
+  });
+};
+
+export const trackPricingCurrencyChanged = (currency: string) => {
+  trackAnalyticsEvent({
+    category: "pricing",
+    action: "currency_changed",
+    label: currency,
+  });
+};
+
+/** The visitor sent their estimator result to the contact form. */
+export const trackEstimateSent = (
+  kind: string,
+  scope: string,
+  lowEur: number,
+) => {
+  trackAnalyticsEvent({
+    category: "pricing",
+    action: "estimate_sent",
+    label: `${kind}:${scope}`,
+    value: Math.round(lowEur),
   });
 };

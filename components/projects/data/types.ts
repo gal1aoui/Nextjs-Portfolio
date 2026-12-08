@@ -3,6 +3,9 @@ import type { ChipProps } from "@heroui/chip";
 export const projectIds = [
   "ticket-management",
   "9hiwa",
+  "9hiwa-coffee",
+  "acta",
+  "helpdot",
   "solarix-pro",
   "ngs-partners",
   "assistromande",
@@ -29,15 +32,31 @@ export type ProjectCategory =
 
 export type ProjectStatus = "live" | "in-progress" | "archived";
 
-export type ProjectType = "client" | "personal" | "open-source";
+export type ProjectType = "client" | "personal" | "partnership" | "open-source";
 
 export interface ProjectImages {
-  /** Public path, e.g. "/projects/<id>/cover.webp" (1200x630). */
+  /** Public path, e.g. "/projects/<id>/cover.webp" (1280x720). */
   cover?: string;
+  /**
+   * Live desktop capture shown in the laptop mockup, e.g.
+   * "/projects/<id>/desktop.webp" (1280x800).
+   */
+  desktop?: string;
+  /**
+   * Live phone capture shown in the phone mockup, e.g.
+   * "/projects/<id>/mobile.webp" (540x1169).
+   */
+  mobile?: string;
   /** Public path, e.g. "/projects/<id>/logo.webp". */
   logo?: string;
   /** Public paths, e.g. "/projects/<id>/screen-1.webp". */
   screenshots?: string[];
+}
+
+/** Someone credited on a project that was built together. */
+export interface ProjectCollaborator {
+  name: string;
+  url?: string;
 }
 
 /** Language-invariant project data. */
@@ -60,6 +79,8 @@ export interface ProjectDefinition {
    */
   gradient: string;
   images?: ProjectImages;
+  /** Co-builders credited in the project drawer. */
+  collaborators?: ProjectCollaborator[];
 }
 
 /** Localized project content. */

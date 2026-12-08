@@ -11,7 +11,14 @@ import { createContext, useContext, type ReactNode } from "react";
  * Deliberately GSAP-free: this file is imported by the classic bundle, and
  * only `components/modern/` may pull in GSAP.
  */
-export const QA_SECTIONS = ["contact", "projects", "blogs", "skills"] as const;
+export const QA_SECTIONS = [
+  "contact",
+  "services",
+  "pricing",
+  "projects",
+  "blogs",
+  "skills",
+] as const;
 
 export type QaSection = (typeof QA_SECTIONS)[number];
 

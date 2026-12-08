@@ -2,10 +2,10 @@
   "intro": {
     "greeting": "Bonjour, je suis",
     "name": "Achref Gallaoui",
-    "contactTooltip": "Me contacter",
-    "contact": "Contact",
-    "resumeTooltip": "Voir mon CV",
-    "resume": "CV",
+    "contactTooltip": "Parlez-moi de votre projet",
+    "contact": "Démarrer un projet",
+    "estimateTooltip": "Une fourchette de prix et un délai en deux minutes",
+    "estimate": "Estimer mon projet",
     "social": {
       "linkedin": "LinkedIn",
       "github": "GitHub",
@@ -13,22 +13,22 @@
     }
   },
   "roles": [
-    "Ingénieur logiciel",
-    "Développeur Full Stack",
-    "Spécialiste Frontend"
+    "Développeur full-stack freelance",
+    "Applications web, mobiles et IA",
+    "Du MVP à la maintenance"
   ],
   "bio": {
-    "highlightRole": "Développeur Full Stack",
-    "beforeSpecialization": "avec une",
-    "specialization": "spécialisation frontend",
-    "beforeExperience": "et",
-    "experience": "plus de 5 ans",
-    "beforePerformance": "d'expérience dans la conception et la livraison de solutions complètes Solide sur les frameworks frontend modernes,",
-    "performance": "l'optimisation des performances",
-    "beforeMaintainable": ", avec un vrai souci du",
-    "maintainable": "code propre et maintenable",
-    "beforeBackend": ", ainsi qu'une",
-    "backend": "base backend solide",
-    "afterBackend": "sur plusieurs projets."
+    "highlightRole": "Développeur full-stack freelance",
+    "beforeSpecialization": "qui aide les startups et les entreprises à lancer leurs",
+    "specialization": "produits web, mobiles et IA",
+    "beforeExperience": "avec",
+    "experience": "plus de {{years}} ans",
+    "beforePerformance": "d'expérience en production. J'accompagne vos produits",
+    "performance": "de l'idée au lancement",
+    "beforeMaintainable": ", avec le design, le déploiement et le",
+    "maintainable": "SEO",
+    "beforeBackend": ", puis j'en assure",
+    "backend": "la maintenance",
+    "afterBackend": "et le support."
   }
 }

@@ -1,39 +1,73 @@
 {
-  "siteTitle": "Achref Gallaoui | Fullstack Software Engineer",
-  "siteDescription": "Fullstack software engineer with 5+ years shipping products in Node.js, React and TypeScript. Founder of Octopora, MenuMate and 9hiwa.tn, and available for freelance work.",
+  "siteTitle": "Achref Gallaoui | Freelance Web, Mobile & AI Developer",
+  "siteDescription": "Freelance full-stack developer building web apps, React Native mobile apps and AI agents for startups and businesses in Europe, the US and Canada. From MVP to maintenance.",
   "keywords": [
     "Achref Gallaoui",
-    "Fullstack Software Engineer",
-    "Full-Stack Developer",
-    "Node.js",
-    "React",
-    "TypeScript",
-    "Next.js",
-    "Angular",
-    "Supabase",
-    "PostgreSQL",
-    "Freelance Developer",
-    "Web Developer",
-    "Portfolio",
-    "Octopora",
-    "MenuMate"
+    "freelance web developer",
+    "freelance full stack developer",
+    "hire full stack developer",
+    "mvp development",
+    "ai mvp development",
+    "saas development",
+    "custom web application development",
+    "next.js developer",
+    "react native app development",
+    "mobile app development cost",
+    "ai agent development",
+    "ai chatbot development services",
+    "llm integration services",
+    "desktop app development",
+    "devops consulting",
+    "website maintenance services",
+    "software development agency"
   ],
   "pages": {
-    "skills": {
-      "title": "Skills",
-      "description": "The technologies Achref Gallaoui works with, from frontend and backend to databases, DevOps, testing and API design."
+    "services": {
+      "title": "Web, Mobile & AI Development Services",
+      "description": "Freelance web app, SaaS, React Native, desktop and AI agent development, plus DevOps, SEO, AI video and maintenance. One senior developer, fixed quotes, prices online.",
+      "keywords": [
+        "freelance web developer",
+        "hire full stack developer",
+        "custom web application development",
+        "saas development agency",
+        "react native app development",
+        "ai chatbot development services",
+        "ai agent development",
+        "llm integration services",
+        "devops consulting",
+        "website maintenance services",
+        "software development agency"
+      ]
+    },
+    "pricing": {
+      "title": "Pricing & Project Cost Estimator",
+      "description": "Starting prices for websites, MVPs, mobile apps and AI agents, monthly maintenance plans, and a free estimator that turns your project into a price range and timeline.",
+      "keywords": [
+        "mvp development cost",
+        "app development cost calculator",
+        "website cost calculator",
+        "mobile app development cost",
+        "software development cost estimate",
+        "website development cost uk",
+        "how much does it cost to build a saas",
+        "website maintenance cost"
+      ]
+    },
+    "projects": {
+      "title": "Projects & Client Work",
+      "description": "SaaS platforms, real-time games, café management, client websites and co-built AI tools by Achref Gallaoui, each with a live preview on desktop and mobile."
+    },
+    "blogs": {
+      "title": "Blog: Pricing Guides & Build Notes",
+      "description": "What MVPs, websites, mobile apps, AI agents and maintenance really cost, with real price ranges and timelines, from a freelance full-stack developer."
     },
     "experience": {
       "title": "Experience",
-      "description": "Achref Gallaoui's journey as a fullstack software engineer, from first internships to founding his own products."
+      "description": "Achref Gallaoui's path from internships and agency work to building and running his own products, and the work he takes on for clients today."
     },
-    "projects": {
-      "title": "Projects",
-      "description": "Products, client work and open source by Achref Gallaoui: SaaS platforms, real-time apps, npm packages and more."
-    },
-    "blogs": {
-      "title": "Blogs",
-      "description": "Articles and stories about software development, written by Achref Gallaoui."
+    "skills": {
+      "title": "Skills & Tech Stack",
+      "description": "The stack behind every project: Next.js, React, React Native, Node.js, NestJS, PostgreSQL, AI and LLM tooling, Docker, CI/CD and testing."
     }
   }
 }

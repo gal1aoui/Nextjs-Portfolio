@@ -1,5 +1,7 @@
 "use client";
 
+import type { BlogSummary } from "./blogs-data";
+
 import { motion } from "framer-motion";
 import { Card, CardBody, CardFooter } from "@heroui/card";
 import { Chip } from "@heroui/chip";
@@ -10,10 +12,8 @@ import { localizePath } from "@/i18n/routing";
 import { fallbackLng, isLanguage } from "@/i18n/settings";
 import { trackBlogArticleOpened } from "@/lib/analytics";
 
-import { Blog } from "./types";
-
 interface BlogCardProps {
-  blog: Blog;
+  blog: BlogSummary;
   index: number;
 }
 
@@ -32,7 +32,7 @@ export default function BlogCard({ blog, index }: BlogCardProps) {
       transition={{ duration: 0.4, delay: index * 0.1 }}
     >
       <Link
-        href={localizePath(lng, `/blogs/${blog.id}`)}
+        href={localizePath(lng, `/blogs/${blog.slug}`)}
         onClick={() => trackBlogArticleOpened(blog.id, blog.title)}
       >
         <Card
@@ -60,9 +60,11 @@ export default function BlogCard({ blog, index }: BlogCardProps) {
               </p>
             </div>
 
-            <p className="text-default-400 text-sm line-clamp-3">
-              {blog.content.substring(0, 150)}...
-            </p>
+            {blog.description && blog.description !== blog.subtitle ? (
+              <p className="text-default-400 text-sm line-clamp-3">
+                {blog.description}
+              </p>
+            ) : null}
           </CardBody>
 
           <CardFooter className="px-6 pb-6 pt-0 flex items-center justify-between">
@@ -81,6 +83,7 @@ export default function BlogCard({ blog, index }: BlogCardProps) {
                   month: "short",
                   day: "numeric",
                   year: "numeric",
+                  timeZone: "UTC",
                 })}
               </span>
             )}

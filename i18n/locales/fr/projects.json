@@ -1,6 +1,6 @@
 {
-  "title": "Mes projets personnels",
-  "description": "Une sélection de projets personnels qui mettent en avant mes compétences en développement full stack, DevOps et open source.",
+  "title": "Réalisations",
+  "description": "Les produits que je développe et exploite, des sites et plateformes pour des clients, et des outils open source, avec un aperçu en ligne sur ordinateur et sur mobile.",
   "sections": {
     "about": "À propos",
     "features": "Fonctionnalités clés",
@@ -29,9 +29,23 @@
   "types": {
     "client": "Projet client",
     "personal": "Produit personnel",
+    "partnership": "Produit co-construit",
     "open-source": "Open source"
   },
   "filters": {
     "all": "Tous"
+  },
+  "preview": {
+    "desktopAlt": "{{title}} sur un ordinateur portable",
+    "mobileAlt": "{{title}} sur un téléphone"
+  },
+  "credits": {
+    "builtWith": "Réalisé en partenariat avec"
+  },
+  "cta": {
+    "title": "Un projet comme ceux-ci ?",
+    "description": "Obtenez une fourchette de prix et un délai en deux minutes, ou parlez-moi directement de votre projet.",
+    "estimate": "Estimer mon projet",
+    "contact": "Démarrer un projet"
   }
 }

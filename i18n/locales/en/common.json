@@ -7,7 +7,11 @@
     "projects": "Projects",
     "blogs": "Blogs",
     "themeToggle": "Toggle theme",
-    "languageSwitch": "Switch language"
+    "languageSwitch": "Switch language",
+    "services": "Services",
+    "pricing": "Pricing",
+    "mainNavigation": "Main navigation",
+    "openMenu": "Open menu"
   },
   "language": {
     "en": "EN",
@@ -18,20 +22,20 @@
     }
   },
   "contact": {
+    "title": "Start a project",
     "copyEmail": "Copy email",
     "copied": "Copied!",
-    "calendarLabel": "Meeting date",
-    "timeLabel": "Meeting time",
-    "companyPlaceholder": "Enter your company name",
+    "calendarLabel": "Preferred call date",
+    "timeLabel": "Preferred call time",
+    "companyPlaceholder": "Company (optional)",
     "namePlaceholder": "Enter your full name",
     "emailPlaceholder": "Enter your email",
-    "subjectPlaceholder": "Enter your subject",
+    "subjectPlaceholder": "What is your project about?",
     "errors": {
       "nameRequired": "Name is required",
       "emailRequired": "Email is required",
       "emailInvalid": "Please enter a valid email",
-      "subjectRequired": "Subject is required",
-      "companyRequired": "Company name is required"
+      "subjectRequired": "Subject is required"
     },
     "emailBodyTitle": "Email body message",
     "editInformationTitle": "Edit your information",
@@ -42,14 +46,16 @@
     "sendError": "Failed to send email.",
     "sendSuccess": "Thank you for reaching out. I will get back to you soon.",
     "template": {
-      "greeting": "Dear Achref,",
-      "intro": "I'm <b>{{name}}</b> from <u>{{company}}</u>, we are pleased to invite you to an interview as part of our recruitment process.",
-      "interviewDetails": "Interview details:",
-      "date": "Date {{date}}",
-      "time": "Time {{time}}",
-      "interviewType": "The interview will be conducted <u>[interviewType]</u>.",
-      "availability": "Please confirm your availability by replying to this email.",
-      "closing": "We look forward to speaking with you."
+      "greeting": "Hello Achref,",
+      "intro": "I'm <b>{{name}}</b> from <u>{{company}}</u>, and I would like to talk about a project with you.",
+      "introNoCompany": "I'm <b>{{name}}</b>, and I would like to talk about a project with you.",
+      "estimate": "My estimate from your website:",
+      "projectDetails": "About the project:",
+      "projectPrompt": "[What you want to build, who it is for, your budget range and any deadline]",
+      "callDetails": "Preferred time for a first call:",
+      "date": "Date: {{date}}",
+      "time": "Time: {{time}} ({{timeZone}})",
+      "closing": "Looking forward to hearing from you."
     }
   },
   "notFound": {
@@ -68,16 +74,16 @@
     "loading": "Loading..."
   },
   "qa": {
-    "tooltip": "Get some Q&A about me",
+    "tooltip": "Quick answers about my services",
     "button": "Quick answers",
     "loading": "Loading...",
     "title": "Achref Gallaoui",
-    "subtitle": "I'm here to answer common recruiter questions",
+    "subtitle": "I'm here to answer common questions about my services, prices and how I work",
     "empty": "Ask me any question from the list below and I'll answer as clearly as possible.",
     "thinking": "Thinking...",
     "close": "Close",
     "allAnswered": "All questions answered.",
-    "placeholder": "Ask me anything about Achref…",
+    "placeholder": "Ask about services, pricing or projects…",
     "send": "Send",
     "stop": "Stop",
     "retry": "Retry",
@@ -89,7 +95,9 @@
     "inputLabel": "Your question",
     "resumeDownload": "Download my resume",
     "quickLinks": {
-      "contact": "Contact me",
+      "contact": "Start a project",
+      "services": "See my services",
+      "pricing": "Estimate my project",
       "projects": "See my projects",
       "blogs": "Read my posts",
       "skills": "See my skills",

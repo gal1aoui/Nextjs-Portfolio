@@ -1,0 +1,458 @@
+{
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "pricing": "Pricing"
+  },
+  "common": {
+    "from": "from",
+    "perMonth": "/ month",
+    "weeks": "{{min}} to {{max}} weeks",
+    "customQuote": "Custom quote",
+    "currency": "Currency",
+    "seeWork": "See the work",
+    "learnMore": "Details",
+    "between": "{{low}} to {{high}}"
+  },
+  "hero": {
+    "eyebrow": "Freelance product development",
+    "title": "Web, mobile and AI development, from first idea to long-term maintenance",
+    "subtitle": "I design, build, launch and maintain web apps, mobile and desktop apps, AI agents and websites for startups and small businesses in Europe, the US and Canada. You work with one accountable developer, from the first call to the years after launch.",
+    "primaryCta": "Estimate my project",
+    "secondaryCta": "Start a project",
+    "badges": [
+      "{{years}}+ years shipping to production",
+      "English and French",
+      "UTC+1: full overlap with Europe, mornings with North America"
+    ]
+  },
+  "list": {
+    "title": "What I can take off your plate",
+    "subtitle": "Each service works on its own, and together they cover a product from conception to maintenance."
+  },
+  "items": {
+    "web": {
+      "title": "Web apps & SaaS",
+      "summary": "Custom web applications, SaaS platforms and internal tools, built to grow from an MVP into a complete product.",
+      "points": [
+        "Product scoping and technical architecture",
+        "Accounts, roles, payments and subscriptions",
+        "Dashboards, admin panels and real-time features",
+        "Next.js, React, Node.js, NestJS, Laravel, PostgreSQL"
+      ]
+    },
+    "mobile": {
+      "title": "Mobile apps",
+      "summary": "iOS and Android apps from one React Native codebase, with the backend, the admin side and the store releases handled.",
+      "points": [
+        "React Native with Expo, one codebase for both stores",
+        "Push notifications, offline-friendly flows and deep links",
+        "App Store and Google Play publishing",
+        "Companion apps for an existing web product"
+      ]
+    },
+    "desktop": {
+      "title": "Desktop apps",
+      "summary": "Cross-platform desktop apps for Windows, macOS and Linux when a browser tab is not enough.",
+      "points": [
+        "Tauri or Electron, sharing code with your web app",
+        "File system access, tray, notifications and offline use",
+        "Auto-updates and signed installers",
+        "Sync with your cloud backend"
+      ]
+    },
+    "ai": {
+      "title": "AI agents & LLM integration",
+      "summary": "Assistants that answer from your own documents, agents that take actions in your tools, and AI features inside your product.",
+      "points": [
+        "Chat assistants and website chatbots grounded in your content",
+        "Retrieval over your files, with cited sources",
+        "Agents that draft, sort and update records with human approval",
+        "Voice, transcription, translation and document workflows"
+      ]
+    },
+    "devops": {
+      "title": "DevOps, hosting & domains",
+      "summary": "Deployment, servers, domains and email set up properly once, in accounts you own.",
+      "points": [
+        "Docker, CI/CD pipelines and safe deployments",
+        "VPS or cloud hosting, SSL, backups and monitoring",
+        "Domains, DNS and business email",
+        "Moves off expensive or fragile hosting"
+      ]
+    },
+    "seo": {
+      "title": "SEO & growth",
+      "summary": "Technical SEO, keyword research and content that bring the right visitors, in every language you sell in.",
+      "points": [
+        "Keyword research per market: US, UK, Canada, France, Switzerland, Belgium",
+        "Technical SEO, structured data and Core Web Vitals",
+        "Multilingual sites with hreflang and local pages",
+        "Search Console, analytics and conversion tracking"
+      ]
+    },
+    "video": {
+      "title": "AI video & content",
+      "summary": "Short promo films, explainers and social reels made with AI-assisted pipelines, plus the copy that goes with them.",
+      "points": [
+        "Product demos and explainer videos",
+        "Social reels and ads cut for each platform",
+        "AI voice-over and subtitles in several languages",
+        "Landing page and blog copy"
+      ]
+    },
+    "design": {
+      "title": "Product & UI/UX design",
+      "summary": "Interfaces designed around the job your users came to do, ready for development from day one.",
+      "points": [
+        "User flows, wireframes and clickable prototypes",
+        "Design systems and component libraries",
+        "Accessible, responsive interfaces",
+        "Brand-consistent marketing pages"
+      ]
+    },
+    "maintenance": {
+      "title": "Maintenance & support",
+      "summary": "Updates, backups, monitoring and steady improvements every month, so the product keeps working after launch.",
+      "points": [
+        "Security and dependency updates",
+        "Uptime and error monitoring with alerts",
+        "Monthly hours for fixes and improvements",
+        "Clear reporting and no lock-in"
+      ]
+    }
+  },
+  "process": {
+    "title": "How a project runs",
+    "subtitle": "The same five steps whether you need a landing page or a platform.",
+    "steps": [
+      {
+        "title": "Discovery call",
+        "text": "We go through the goal, the users, the constraints and the budget. You leave with a first range and my honest opinion on the plan."
+      },
+      {
+        "title": "Scope & quote",
+        "text": "A written scope with milestones, a fixed price per milestone and a timeline, before any work starts."
+      },
+      {
+        "title": "Design & build",
+        "text": "Regular demos on a live staging link, so you follow real progress and can change course early."
+      },
+      {
+        "title": "Launch",
+        "text": "Deployment, domain, analytics, SEO basics and store releases, set up in accounts you own."
+      },
+      {
+        "title": "Grow & maintain",
+        "text": "A care plan for updates, monitoring, improvements, content and SEO once real users arrive."
+      }
+    ]
+  },
+  "why": {
+    "title": "Why clients work with me",
+    "points": [
+      {
+        "title": "One accountable person",
+        "text": "You talk to the person who designs, writes and deploys the code. No account managers and no hand-offs."
+      },
+      {
+        "title": "Products I run myself",
+        "text": "I build and operate my own products, such as Octopora, 9hiwa and 9hiwa Coffee, so I design for what happens after launch."
+      },
+      {
+        "title": "Everything in your name",
+        "text": "Code, hosting, domains and third-party accounts are yours, so you are never locked in."
+      },
+      {
+        "title": "Prices you can plan with",
+        "text": "Published starting prices and an estimator, then a written fixed quote before work starts."
+      }
+    ]
+  },
+  "proof": {
+    "title": "Recent work",
+    "cta": "All projects"
+  },
+  "faq": {
+    "title": "Questions before we start",
+    "items": [
+      {
+        "question": "Do you work with clients outside Tunisia?",
+        "answer": "Yes. I work remotely with clients in Europe, the US and Canada. My working day (UTC+1) overlaps fully with European business hours and with mornings in North America."
+      },
+      {
+        "question": "Do you work alone or with a team?",
+        "answer": "You work directly with me, from the first call to maintenance. When a project needs a specialist I do not cover, I say so upfront."
+      },
+      {
+        "question": "Who owns the code and the accounts?",
+        "answer": "You do. The repository, hosting, domains and third-party accounts are created in your name or transferred to you at handover, and you can take the code to another developer at any time."
+      },
+      {
+        "question": "Can you take over an existing project?",
+        "answer": "Yes. I start with an audit of the code, the hosting and the open issues, then propose fixes, a maintenance plan or a rebuild only where it is worth it."
+      },
+      {
+        "question": "How do payments work?",
+        "answer": "Fixed-price projects are paid by milestone, on a schedule agreed in the quote before work starts. Care plans are billed monthly, and I can invoice in EUR, USD, GBP, CHF or CAD."
+      },
+      {
+        "question": "Which languages do you work in?",
+        "answer": "English and French for calls, documents and the product itself. I also speak Arabic, and I build multilingual products and websites."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Ready to talk about your project?",
+    "subtitle": "Send a short brief or ask for a call. I usually reply within one business day.",
+    "primary": "Start a project",
+    "secondary": "Estimate my project"
+  },
+  "pricing": {
+    "eyebrow": "Pricing",
+    "title": "Clear prices for web, mobile and AI projects",
+    "subtitle": "Starting prices for every package, monthly care plans, and an estimator that turns your project into a price range and a timeline in two minutes. Every project gets a written fixed quote before work starts.",
+    "packagesTitle": "Packages, from MVP to complete product",
+    "packagesSubtitle": "Most projects fit one of these. Prices are starting points for the smallest version; your quote follows your scope.",
+    "popular": "Most popular",
+    "forLabel": "For",
+    "includes": "Includes",
+    "choose": "Get a quote",
+    "careTitle": "Care plans after launch",
+    "careSubtitle": "Keep the product safe, fast and improving. Month to month, billed monthly.",
+    "servicesTitle": "Starting prices by service",
+    "servicesSubtitle": "For a single piece of work, or to add to a package.",
+    "dayRate": "Day rate",
+    "hourlyRate": "Hourly rate",
+    "thirdParty": "Prices exclude third-party costs that stay on your own accounts: hosting, domains, app store fees, paid APIs and AI model usage. VAT may apply depending on your country.",
+    "disclaimer": "Amounts in currencies other than EUR are converted with indicative rates and rounded.",
+    "quoteSubject": "Quote request: {{name}} package",
+    "planSubject": "Care plan: {{name}}"
+  },
+  "packages": {
+    "launch": {
+      "name": "Launch",
+      "tagline": "A website that wins clients",
+      "for": "Small businesses, consultants, landing pages and small stores",
+      "includes": [
+        "Up to 8 pages with a custom design",
+        "Two languages, mobile-first",
+        "Technical SEO, Search Console and analytics",
+        "Domain, hosting and business email setup",
+        "Contact or booking forms",
+        "30 days of fixes after launch"
+      ]
+    },
+    "mvp": {
+      "name": "MVP",
+      "tagline": "Test the idea with real users",
+      "for": "Founders validating a product",
+      "includes": [
+        "Scoping workshop and written scope",
+        "UX and UI for the core flows",
+        "Web app with accounts and 3 to 5 core features",
+        "Admin panel and basic analytics",
+        "Payments when the test needs them",
+        "Deployment, monitoring and 30 days of support"
+      ]
+    },
+    "product": {
+      "name": "Product",
+      "tagline": "A complete product, ready to grow",
+      "for": "Teams moving from an MVP to a full product",
+      "includes": [
+        "Everything in MVP",
+        "Mobile app (iOS and Android) or desktop app",
+        "Roles, permissions and integrations",
+        "AI features grounded in your data",
+        "Multilingual product and marketing site",
+        "CI/CD, staging and 60 days of support"
+      ]
+    },
+    "scale": {
+      "name": "Scale",
+      "tagline": "Platforms and AI across your operations",
+      "for": "Established businesses with complex needs",
+      "includes": [
+        "Multi-platform products and platforms",
+        "AI agents across several workflows",
+        "Complex integrations and data migrations",
+        "Performance, security and reliability work",
+        "Roadmap planning and ongoing delivery"
+      ]
+    }
+  },
+  "care": {
+    "care": {
+      "name": "Care",
+      "tagline": "Keep it safe and online",
+      "includes": [
+        "Hosting, domain and SSL management",
+        "Security and dependency updates",
+        "Daily backups and uptime monitoring",
+        "2 hours of changes each month",
+        "Reply within 2 business days"
+      ]
+    },
+    "growth": {
+      "name": "Growth",
+      "tagline": "Keep it improving",
+      "includes": [
+        "Everything in Care",
+        "6 hours of development each month",
+        "Monthly SEO fixes and report",
+        "One new page or blog post each month",
+        "Reply within 1 business day"
+      ]
+    },
+    "partner": {
+      "name": "Partner",
+      "tagline": "Your product team of one",
+      "includes": [
+        "Everything in Growth",
+        "20 hours of development each month",
+        "Same-day priority support",
+        "Quarterly roadmap and security review",
+        "One short marketing video each month"
+      ]
+    }
+  },
+  "estimator": {
+    "eyebrow": "Estimator",
+    "title": "What will your project cost?",
+    "subtitle": "Answer five questions and get an indicative price range and timeline. It takes about two minutes.",
+    "steps": {
+      "kind": "What are you building?",
+      "scope": "How big is the first version?",
+      "features": "What does it need?",
+      "extras": "What else should I handle?",
+      "timeline": "How fast?"
+    },
+    "kinds": {
+      "website": {
+        "label": "Website",
+        "hint": "Business site, landing page, multilingual site"
+      },
+      "ecommerce": {
+        "label": "Online store",
+        "hint": "Products, cart, checkout and payments"
+      },
+      "webapp": {
+        "label": "Web app or SaaS",
+        "hint": "Accounts, dashboards, internal tools"
+      },
+      "mobile": {
+        "label": "Mobile app",
+        "hint": "iOS and Android from one codebase"
+      },
+      "desktop": {
+        "label": "Desktop app",
+        "hint": "Windows, macOS and Linux"
+      },
+      "ai": {
+        "label": "AI agent or chatbot",
+        "hint": "Answers from your docs, actions in your tools"
+      }
+    },
+    "scopes": {
+      "small": {
+        "label": "Small",
+        "hint": "One core workflow, a few screens"
+      },
+      "medium": {
+        "label": "Medium",
+        "hint": "Several workflows and user types"
+      },
+      "large": {
+        "label": "Large",
+        "hint": "Many modules, roles and integrations"
+      }
+    },
+    "features": {
+      "auth": "User accounts and roles",
+      "payments": "Payments or subscriptions",
+      "admin": "Admin dashboard",
+      "ai": "AI features",
+      "realtime": "Real-time: chat, live updates, notifications",
+      "integrations": "Integrations: CRM, ERP, APIs",
+      "cms": "Blog or content management",
+      "migration": "Data import or migration"
+    },
+    "extras": {
+      "design": "Custom UI/UX design",
+      "seo": "SEO and content setup",
+      "video": "Launch video",
+      "devops": "Advanced DevOps: staging, CI/CD, monitoring"
+    },
+    "languages": "Interface languages",
+    "languagesValue_one": "{{count}} language",
+    "languagesValue_other": "{{count}} languages",
+    "companions": {
+      "title": "Companion apps",
+      "mobile": "Add a mobile app (iOS and Android)",
+      "desktop": "Add a desktop app"
+    },
+    "timeline": {
+      "standard": {
+        "label": "Standard",
+        "hint": "The usual pace"
+      },
+      "rush": {
+        "label": "Fast-track",
+        "hint": "About 30% sooner, +25%"
+      }
+    },
+    "result": {
+      "title": "Your estimate",
+      "range": "Indicative range",
+      "timeline": "Timeline",
+      "package": "Closest package",
+      "noPackage": "A focused project, below the packages",
+      "carePlan": "Care plan after launch",
+      "note": "Indicative only, based on my day rate of {{rate}} and similar projects. You get a written fixed quote after a short call.",
+      "send": "Send me this estimate",
+      "reset": "Start over"
+    },
+    "summary": {
+      "subject": "Project estimate: {{kind}} ({{scope}})",
+      "kind": "Project",
+      "features": "Needs",
+      "extras": "Extras",
+      "languages": "Languages",
+      "companions": "Companion apps",
+      "timeline": "Timeline",
+      "estimate": "Estimate",
+      "none": "none",
+      "line": "{{label}}: {{value}}"
+    }
+  },
+  "pricingFaq": {
+    "title": "Pricing questions",
+    "items": [
+      {
+        "question": "How accurate is the estimate?",
+        "answer": "It shows the range most projects of that shape fall into, based on my day rate and past work. The final price is a fixed quote written after a short call, once the scope is clear."
+      },
+      {
+        "question": "Why are your prices lower than agency quotes?",
+        "answer": "You pay for one senior developer without account managers or office overheads, and I work from Tunisia with a lower cost base than London, Paris or New York. The stack, the standards and the care are the same."
+      },
+      {
+        "question": "Fixed price or hourly?",
+        "answer": "Most projects are fixed-price per milestone, agreed in writing before work starts. Ongoing work runs on a monthly care plan or by the hour, from EUR 45 an hour."
+      },
+      {
+        "question": "What is not included in the price?",
+        "answer": "Third-party costs stay on your own accounts: hosting, domains, app store fees, paid APIs and AI model usage. I list them in the quote with realistic monthly amounts so nothing comes as a surprise."
+      },
+      {
+        "question": "Can I start small and grow later?",
+        "answer": "Yes, that is what the packages are for. Most projects start with a Launch site or an MVP, then move to Product once real users confirm the direction."
+      },
+      {
+        "question": "Do I need a care plan?",
+        "answer": "Not always. A simple site can run for months without changes, but domains, certificates, dependencies and backups still need someone watching. A care plan covers that for a fixed monthly price."
+      }
+    ]
+  }
+}

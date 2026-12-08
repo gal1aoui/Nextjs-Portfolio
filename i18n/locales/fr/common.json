@@ -7,7 +7,11 @@
     "projects": "Projets",
     "blogs": "Blogs",
     "themeToggle": "Changer le thème",
-    "languageSwitch": "Changer la langue"
+    "languageSwitch": "Changer la langue",
+    "services": "Services",
+    "pricing": "Tarifs",
+    "mainNavigation": "Navigation principale",
+    "openMenu": "Ouvrir le menu"
   },
   "language": {
     "en": "EN",
@@ -18,20 +22,20 @@
     }
   },
   "contact": {
+    "title": "Démarrer un projet",
     "copyEmail": "Copier l'email",
-    "copied": "Copie !",
-    "calendarLabel": "Date de l'entretien",
-    "timeLabel": "Heure de l'entretien",
-    "companyPlaceholder": "Saisissez le nom de votre entreprise",
+    "copied": "Copié !",
+    "calendarLabel": "Date souhaitée pour l'appel",
+    "timeLabel": "Heure souhaitée pour l'appel",
+    "companyPlaceholder": "Entreprise (facultatif)",
     "namePlaceholder": "Saisissez votre nom complet",
     "emailPlaceholder": "Saisissez votre e-mail",
-    "subjectPlaceholder": "Saisissez votre sujet",
+    "subjectPlaceholder": "De quoi parle votre projet ?",
     "errors": {
       "nameRequired": "Le nom est requis",
       "emailRequired": "L'e-mail est requis",
       "emailInvalid": "Veuillez saisir un e-mail valide",
-      "subjectRequired": "Le sujet est requis",
-      "companyRequired": "Le nom de l'entreprise est requis"
+      "subjectRequired": "Le sujet est requis"
     },
     "emailBodyTitle": "Contenu du message e-mail",
     "editInformationTitle": "Modifier vos informations",
@@ -43,12 +47,14 @@
     "sendSuccess": "Merci pour votre message. Je vous répondrai rapidement.",
     "template": {
       "greeting": "Bonjour Achref,",
-      "intro": "Je suis <b>{{name}}</b> de <u>{{company}}</u>, nous avons le plaisir de vous inviter à un entretien dans le cadre de notre processus de recrutement.",
-      "interviewDetails": "Détails de l'entretien :",
-      "date": "Date {{date}}",
-      "time": "Heure {{time}}",
-      "interviewType": "L'entretien se déroulera <u>[typeEntretien]</u>.",
-      "availability": "Merci de confirmer votre disponibilité en répondant à cet e-mail.",
+      "intro": "Je suis <b>{{name}}</b> de <u>{{company}}</u>, et j'aimerais vous parler d'un projet.",
+      "introNoCompany": "Je suis <b>{{name}}</b>, et j'aimerais vous parler d'un projet.",
+      "estimate": "Mon estimation faite sur votre site :",
+      "projectDetails": "À propos du projet :",
+      "projectPrompt": "[Ce que vous voulez créer, pour qui, votre budget indicatif et vos délais]",
+      "callDetails": "Créneau souhaité pour un premier appel :",
+      "date": "Date : {{date}}",
+      "time": "Heure : {{time}} ({{timeZone}})",
       "closing": "Au plaisir d'échanger avec vous."
     }
   },
@@ -68,16 +74,16 @@
     "loading": "Chargement..."
   },
   "qa": {
-    "tooltip": "Voir quelques réponses rapides sur mon profil",
+    "tooltip": "Réponses rapides sur mes services",
     "button": "Réponses rapides",
     "loading": "Chargement...",
     "title": "Achref Gallaoui",
-    "subtitle": "Je suis là pour répondre aux questions courantes des recruteurs",
+    "subtitle": "Je réponds aux questions courantes sur mes services, mes tarifs et ma façon de travailler",
     "empty": "Choisissez une question dans la liste ci-dessous et j'y répondrai aussi clairement que possible.",
     "thinking": "Je réfléchis...",
     "close": "Fermer",
     "allAnswered": "Toutes les questions ont une réponse.",
-    "placeholder": "Posez-moi une question sur Achref…",
+    "placeholder": "Posez une question sur mes services, tarifs ou projets…",
     "send": "Envoyer",
     "stop": "Arrêter",
     "retry": "Réessayer",
@@ -89,7 +95,9 @@
     "inputLabel": "Votre question",
     "resumeDownload": "Télécharger mon CV",
     "quickLinks": {
-      "contact": "Me contacter",
+      "contact": "Démarrer un projet",
+      "services": "Voir mes services",
+      "pricing": "Estimer mon projet",
       "projects": "Voir mes projets",
       "blogs": "Lire mes articles",
       "skills": "Voir mes compétences",

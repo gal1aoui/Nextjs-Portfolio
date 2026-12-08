@@ -12,5 +12,11 @@ export default defineConfig({
       "providers/**/*.{ts,tsx}",
     ],
     output: "i18n/locales/{{language}}/{{namespace}}.json",
+    // Server components get `t` from getTranslator(lng, ns): the namespace is
+    // the second argument, so unprefixed keys resolve to the right file.
+    useTranslationNames: [
+      "useTranslation",
+      { name: "getTranslator", nsArg: 1, keyPrefixArg: 2 },
+    ],
   },
 });

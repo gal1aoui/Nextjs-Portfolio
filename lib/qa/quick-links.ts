@@ -16,6 +16,20 @@ const RULES: {
   patterns: Record<AppLanguage, RegExp>;
 }[] = [
   {
+    token: "[[pricing]]",
+    patterns: {
+      en: /\b(price\w*|pricing|cost\w*|budget\w*|quote\w*|estimat\w*|rates?|fees?|how much|packages?|plans?|pay\w*)\b/i,
+      fr: /\b(prix|tarif\w*|co[uû]t\w*|budget\w*|devis|estim\w*|combien|formules?|forfait\w*|pa(?:ie|y)\w*|factur\w*)/i,
+    },
+  },
+  {
+    token: "[[services]]",
+    patterns: {
+      en: /\b(services?|offer\w*|do you do|can you (?:build|make|help|do)|maintenance|maintain|seo|devops|hosting|mobile apps?|desktop apps?|ai agents?|chatbots?|design)\b/i,
+      fr: /\b(services?|propos\w*|offre\w*|maintenance|maintenir|seo|r[ée]f[ée]rencement|devops|h[ée]bergement|applications? mobiles?|applications? desktop|agents? ia|chatbots?|design)/i,
+    },
+  },
+  {
     token: "[[resume]]",
     patterns: {
       en: /\b(resume|cv|curriculum)\b/i,
@@ -46,8 +60,8 @@ const RULES: {
   {
     token: "[[contact]]",
     patterns: {
-      en: /\b(contact|reach|hire|hiring|recruit\w*|email|e-mail|get in touch|available|availability|role|position|opportunity|interview)\b/i,
-      fr: /\b(contact\w*|joindre|recrut\w*|embauch\w*|e-?mail|courriel|disponib\w*|poste|entretien|opportunit[ée]s?)\b/i,
+      en: /\b(contact|reach|hire|hiring|email|e-mail|get in touch|available|availability|start|call|meeting|work with you)\b/i,
+      fr: /\b(contact\w*|joindre|e-?mail|courriel|disponib\w*|commencer|d[ée]marrer|appel|rendez-vous|travailler avec vous)/i,
     },
   },
 ];
@@ -56,7 +70,7 @@ const MAX_TOKENS = 2;
 
 /** Tokens the model may emit; stripped from its output before ours are added. */
 export const QUICK_LINK_TOKEN_PATTERN =
-  /\[\[(?:resume|linkedin|contact|projects|blogs|skills)\]\]/g;
+  /\[\[(?:resume|linkedin|contact|services|pricing|projects|blogs|skills)\]\]/g;
 
 /**
  * Up to two tokens for a question. "contact" always brings LinkedIn with it,

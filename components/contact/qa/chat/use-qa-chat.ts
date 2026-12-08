@@ -40,7 +40,7 @@ function bumpSessionCount() {
 }
 
 /**
- * Headless hybrid chat core: canned recruiter Q&A chips answered instantly,
+ * Headless hybrid chat core: canned Q&A chips answered instantly,
  * free text streamed from /api/qa. Shared by the classic drawer and the
  * modern experience's dock — no layout chrome in here.
  */

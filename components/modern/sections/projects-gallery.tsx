@@ -4,7 +4,7 @@ import NextLink from "next/link";
 import { useMemo, useRef } from "react";
 import { Chip } from "@heroui/chip";
 
-import ProjectCover from "@/components/projects/project-cover";
+import DeviceMockup from "@/components/projects/device-mockup";
 import { getProjects, type Project } from "@/components/projects/data";
 import { useTranslation } from "@/i18n/client";
 import { localizePath } from "@/i18n/routing";
@@ -38,11 +38,9 @@ export default function ProjectsGallery({
   const trackRef = useRef<HTMLUListElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
 
+  // Definitions are kept in curated order, so the first ones are featured.
   const featured = useMemo(
-    () =>
-      [...getProjects(lng)]
-        .sort((a, b) => b.year - a.year)
-        .slice(0, FEATURED_COUNT),
+    () => getProjects(lng).slice(0, FEATURED_COUNT),
     [lng],
   );
 
@@ -177,10 +175,13 @@ export default function ProjectsGallery({
                   type="button"
                   onClick={() => onSelect(project)}
                 >
-                  <ProjectCover
+                  <DeviceMockup
                     className="rounded-3xl shadow-2xl transition-transform duration-300 group-hover:scale-[1.015] motion-reduce:transition-none"
                     project={project}
-                    sizes="(max-width: 1023px) 88vw, 60vw"
+                    sizes={{
+                      desktop: "(max-width: 1023px) 62vw, 42vw",
+                      mobile: "(max-width: 1023px) 19vw, 13vw",
+                    }}
                   />
 
                   <div className="mt-6 flex items-baseline justify-between gap-4">

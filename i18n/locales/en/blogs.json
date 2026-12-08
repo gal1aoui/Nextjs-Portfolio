@@ -1,6 +1,6 @@
 {
-  "title": "Blog & Insights",
-  "description": "Stories, experiences, and lessons learned throughout my journey in software development and project management.",
+  "title": "Blog: pricing guides and build notes",
+  "description": "Practical guides on what web apps, mobile apps, AI agents and websites cost to build and run, plus notes from the products I ship.",
   "empty": "No blog posts yet. Stay tuned!",
   "breadcrumb": "Blogs",
   "backToAllPosts": "Back to All Posts",
@@ -9,5 +9,17 @@
     "resume": "Resume",
     "listen": "Listen to story",
     "stop": "Stop"
+  },
+  "breadcrumbLabel": "Breadcrumb",
+  "home": "Home",
+  "toc": "On this page",
+  "faqTitle": "Frequently asked questions",
+  "related": "More articles",
+  "updated": "Updated",
+  "cta": {
+    "title": "Planning a project?",
+    "description": "Get an indicative price range and timeline in two minutes, then book a call if it fits.",
+    "estimate": "Estimate my project",
+    "services": "See my services"
   }
 }

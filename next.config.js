@@ -40,6 +40,12 @@ const nextConfig = {
                 destination: "/Achref_Gallaoui_Resume.pdf",
                 permanent: true,
             },
+            // Posts moved from numeric ids to slugs; the first post was /blogs/1.
+            {
+                source: "/:lng(en|fr)/blogs/1",
+                destination: "/:lng/blogs/no-matter-the-stack-im-ready-for-it",
+                permanent: true,
+            },
         ];
     },
     async headers() {

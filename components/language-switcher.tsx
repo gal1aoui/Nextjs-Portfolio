@@ -12,6 +12,22 @@ import { useTranslation } from "@/i18n/client";
 import { cookieName, type AppLanguage } from "@/i18n/settings";
 import { trackLanguageChange } from "@/lib/analytics";
 
+/**
+ * Pages whose URL differs per language (blog slugs) declare it in their
+ * hreflang alternates; prefer that over swapping the language prefix.
+ */
+function getAlternatePath(language: AppLanguage) {
+  const link = document.querySelector<HTMLLinkElement>(
+    `link[rel="alternate"][hreflang="${language}"]`,
+  );
+
+  if (!link?.href) return null;
+
+  const url = new URL(link.href);
+
+  return `${url.pathname}${window.location.search}${window.location.hash}`;
+}
+
 export default function LanguageSwitcher() {
   const pathname = usePathname();
   const router = useRouter();
@@ -23,7 +39,9 @@ export default function LanguageSwitcher() {
   const handleLanguageChange = (nextLanguage: AppLanguage) => {
     trackLanguageChange(nextLanguage);
     document.cookie = `${cookieName}=${nextLanguage}; path=/; max-age=31536000; samesite=lax`;
-    router.replace(localizePath(nextLanguage, currentPath));
+    router.replace(
+      getAlternatePath(nextLanguage) ?? localizePath(nextLanguage, currentPath),
+    );
   };
 
   return (

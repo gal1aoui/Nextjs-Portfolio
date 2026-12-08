@@ -14,7 +14,7 @@ import { isQaSection } from "../qa-navigation";
 // The assistant marks a quick action with a token instead of a raw URL, so the
 // answer renders a real button in the bubble.
 const TOKEN_PATTERN =
-  /\[\[(resume|linkedin|contact|projects|blogs|skills)\]\]/g;
+  /\[\[(resume|linkedin|contact|services|pricing|projects|blogs|skills)\]\]/g;
 
 /**
  * Hides a half-streamed token so "[[res" never flashes in the bubble before

@@ -11,7 +11,7 @@ import { trackProjectCardClick, trackProjectCardHover } from "@/lib/analytics";
 import { ExternalLinkIcon, GithubIcon, ProjectsIcon } from "../icons";
 
 import { Project, categoryColors, statusColors } from "./data";
-import ProjectCover from "./project-cover";
+import DeviceMockup from "./device-mockup";
 
 interface ProjectCardProps {
   project: Project;
@@ -76,7 +76,7 @@ const ProjectCard = forwardRef<HTMLDivElement, ProjectCardProps>(
           onMouseMove={handleMouseMove}
           onPress={handleCardClick}
         >
-          <ProjectCover project={project} />
+          <DeviceMockup project={project} />
 
           <motion.div
             className="pointer-events-none absolute inset-0 z-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"

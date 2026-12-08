@@ -1,5 +1,7 @@
 "use client";
 
+import type { BlogSummary } from "./blogs-data";
+
 import { useEffect } from "react";
 import { motion } from "framer-motion";
 
@@ -8,9 +10,8 @@ import { useTranslation } from "@/i18n/client";
 import { trackBlogPageViewed } from "@/lib/analytics";
 
 import BlogCard from "./blog-card";
-import { Blog } from "./types";
 
-export default function BlogsPage({ blogs }: { blogs: Blog[] }) {
+export default function BlogsPage({ blogs }: { blogs: BlogSummary[] }) {
   const { t } = useTranslation("blogs");
 
   useEffect(() => {

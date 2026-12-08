@@ -5,6 +5,7 @@ import homeEn from "./locales/en/home.json";
 import modernEn from "./locales/en/modern.json";
 import projectsEn from "./locales/en/projects.json";
 import seoEn from "./locales/en/seo.json";
+import servicesEn from "./locales/en/services.json";
 import skillsEn from "./locales/en/skills.json";
 import blogsFr from "./locales/fr/blogs.json";
 import commonFr from "./locales/fr/common.json";
@@ -13,6 +14,7 @@ import homeFr from "./locales/fr/home.json";
 import modernFr from "./locales/fr/modern.json";
 import projectsFr from "./locales/fr/projects.json";
 import seoFr from "./locales/fr/seo.json";
+import servicesFr from "./locales/fr/services.json";
 import skillsFr from "./locales/fr/skills.json";
 
 export const resources = {
@@ -24,6 +26,7 @@ export const resources = {
     modern: modernEn,
     projects: projectsEn,
     seo: seoEn,
+    services: servicesEn,
     skills: skillsEn,
   },
   fr: {
@@ -34,6 +37,7 @@ export const resources = {
     modern: modernFr,
     projects: projectsFr,
     seo: seoFr,
+    services: servicesFr,
     skills: skillsFr,
   },
 } as const;

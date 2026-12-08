@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { getBlogSummaries } from "@/components/blogs/blogs-data";
 import ModernExperience from "@/components/modern/modern-experience";
 import { buildLanguageAlternates } from "@/i18n/routing";
 import { getTranslator } from "@/i18n/server";
@@ -38,5 +39,11 @@ export default async function ModernRoute({
   }
 
   // Keyed by language so GSAP SplitText re-splits translated copy on switch.
-  return <ModernExperience key={lng} lng={lng} />;
+  return (
+    <ModernExperience
+      key={lng}
+      latestBlog={getBlogSummaries(lng)[0]}
+      lng={lng}
+    />
+  );
 }

@@ -1,0 +1,459 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "services": "Services",
+    "pricing": "Tarifs"
+  },
+  "common": {
+    "from": "à partir de",
+    "perMonth": "/ mois",
+    "weeks": "{{min}} à {{max}} semaines",
+    "customQuote": "Sur devis",
+    "currency": "Devise",
+    "seeWork": "Voir la réalisation",
+    "learnMore": "Détails",
+    "between": "{{low}} à {{high}}"
+  },
+  "hero": {
+    "eyebrow": "Développement de produits en freelance",
+    "title": "Développement web, mobile et IA, de la première idée à la maintenance",
+    "subtitle": "Je conçois, développe, mets en ligne et maintiens des applications web, mobiles et desktop, des agents IA et des sites internet pour les startups et les PME en Europe, aux États-Unis et au Canada. Vous travaillez avec un seul développeur responsable, du premier appel aux années qui suivent le lancement.",
+    "primaryCta": "Estimer mon projet",
+    "secondaryCta": "Démarrer un projet",
+    "badges": [
+      "Plus de {{years}} ans de mises en production",
+      "Français et anglais",
+      "UTC+1 : mêmes horaires que l'Europe, matinées communes avec l'Amérique du Nord"
+    ]
+  },
+  "list": {
+    "title": "Ce que je peux prendre en charge",
+    "subtitle": "Chaque service fonctionne seul, et ensemble ils couvrent un produit de la conception à la maintenance."
+  },
+  "items": {
+    "web": {
+      "title": "Applications web et SaaS",
+      "summary": "Applications web sur mesure, plateformes SaaS et outils internes, pensés pour évoluer d'un MVP vers un produit complet.",
+      "points": [
+        "Cadrage produit et architecture technique",
+        "Comptes, rôles, paiements et abonnements",
+        "Tableaux de bord, back-office et temps réel",
+        "Next.js, React, Node.js, NestJS, Laravel, PostgreSQL"
+      ]
+    },
+    "mobile": {
+      "title": "Applications mobiles",
+      "summary": "Applications iOS et Android à partir d'une seule base de code React Native, avec le backend, l'administration et la publication sur les stores.",
+      "points": [
+        "React Native avec Expo, une base de code pour les deux stores",
+        "Notifications push, usage hors ligne et liens profonds",
+        "Publication sur l'App Store et Google Play",
+        "Application compagnon pour un produit web existant"
+      ]
+    },
+    "desktop": {
+      "title": "Applications desktop",
+      "summary": "Applications desktop pour Windows, macOS et Linux, quand un onglet de navigateur ne suffit plus.",
+      "points": [
+        "Tauri ou Electron, avec du code partagé avec votre application web",
+        "Accès aux fichiers, barre système, notifications et mode hors ligne",
+        "Mises à jour automatiques et installeurs signés",
+        "Synchronisation avec votre backend cloud"
+      ]
+    },
+    "ai": {
+      "title": "Agents IA et intégration de LLM",
+      "summary": "Des assistants qui répondent à partir de vos documents, des agents qui agissent dans vos outils, et des fonctions IA dans votre produit.",
+      "points": [
+        "Assistants et chatbots de site basés sur votre contenu",
+        "Recherche dans vos fichiers, avec les sources citées",
+        "Agents qui rédigent, trient et mettent à jour vos données avec validation humaine",
+        "Voix, transcription, traduction et traitement de documents"
+      ]
+    },
+    "devops": {
+      "title": "DevOps, hébergement et domaines",
+      "summary": "Déploiement, serveurs, domaines et e-mails configurés correctement une fois pour toutes, sur des comptes à votre nom.",
+      "points": [
+        "Docker, pipelines CI/CD et déploiements sûrs",
+        "Hébergement VPS ou cloud, SSL, sauvegardes et supervision",
+        "Noms de domaine, DNS et e-mail professionnel",
+        "Migration depuis un hébergement coûteux ou fragile"
+      ]
+    },
+    "seo": {
+      "title": "SEO et croissance",
+      "summary": "SEO technique, recherche de mots-clés et contenus qui attirent les bons visiteurs, dans chaque langue où vous vendez.",
+      "points": [
+        "Recherche de mots-clés par marché : France, Suisse, Belgique, Québec, Royaume-Uni, États-Unis",
+        "SEO technique, données structurées et Core Web Vitals",
+        "Sites multilingues avec hreflang et pages locales",
+        "Search Console, analytics et suivi des conversions"
+      ]
+    },
+    "video": {
+      "title": "Vidéo IA et contenus",
+      "summary": "Films promotionnels courts, vidéos explicatives et reels produits avec des outils d'IA, ainsi que les textes qui les accompagnent.",
+      "points": [
+        "Démos produit et vidéos explicatives",
+        "Reels et publicités adaptés à chaque réseau",
+        "Voix off IA et sous-titres en plusieurs langues",
+        "Textes de landing pages et articles de blog"
+      ]
+    },
+    "design": {
+      "title": "Design produit et UI/UX",
+      "summary": "Des interfaces pensées autour de ce que vos utilisateurs viennent faire, prêtes à être développées dès le premier jour.",
+      "points": [
+        "Parcours utilisateurs, wireframes et prototypes cliquables",
+        "Design systems et bibliothèques de composants",
+        "Interfaces accessibles et responsives",
+        "Pages marketing fidèles à votre marque"
+      ]
+    },
+    "maintenance": {
+      "title": "Maintenance et support",
+      "summary": "Mises à jour, sauvegardes, supervision et améliorations régulières chaque mois, pour que le produit continue de fonctionner après le lancement.",
+      "points": [
+        "Mises à jour de sécurité et des dépendances",
+        "Supervision de la disponibilité et des erreurs, avec alertes",
+        "Heures mensuelles pour corrections et améliorations",
+        "Rapports clairs et aucune dépendance imposée"
+      ]
+    }
+  },
+  "process": {
+    "title": "Le déroulement d'un projet",
+    "subtitle": "Les mêmes cinq étapes, pour une landing page comme pour une plateforme.",
+    "steps": [
+      {
+        "title": "Appel découverte",
+        "text": "Nous passons en revue l'objectif, les utilisateurs, les contraintes et le budget. Vous repartez avec une première fourchette et mon avis franc sur le plan."
+      },
+      {
+        "title": "Cadrage et devis",
+        "text": "Un périmètre écrit avec des jalons, un prix fixe par jalon et un calendrier, avant tout démarrage."
+      },
+      {
+        "title": "Design et développement",
+        "text": "Des démos régulières sur un lien de préproduction, pour suivre l'avancement réel et ajuster tôt."
+      },
+      {
+        "title": "Mise en ligne",
+        "text": "Déploiement, domaine, analytics, bases du SEO et publication sur les stores, sur des comptes à votre nom."
+      },
+      {
+        "title": "Croissance et maintenance",
+        "text": "Un contrat de maintenance pour les mises à jour, la supervision, les améliorations, les contenus et le SEO dès l'arrivée des utilisateurs."
+      }
+    ]
+  },
+  "why": {
+    "title": "Pourquoi mes clients travaillent avec moi",
+    "points": [
+      {
+        "title": "Un seul interlocuteur responsable",
+        "text": "Vous parlez à la personne qui conçoit, écrit et déploie le code. Pas de chef de compte, pas de relais."
+      },
+      {
+        "title": "Des produits que j'exploite moi-même",
+        "text": "Je développe et fais tourner mes propres produits, comme Octopora, 9hiwa et 9hiwa Coffee : je conçois en pensant à l'après-lancement."
+      },
+      {
+        "title": "Tout est à votre nom",
+        "text": "Code, hébergement, domaines et comptes tiers vous appartiennent : vous n'êtes jamais captif."
+      },
+      {
+        "title": "Des prix pour planifier",
+        "text": "Des prix de départ publics et un simulateur, puis un devis écrit à prix fixe avant tout démarrage."
+      }
+    ]
+  },
+  "proof": {
+    "title": "Réalisations récentes",
+    "cta": "Tous les projets"
+  },
+  "faq": {
+    "title": "Questions avant de commencer",
+    "items": [
+      {
+        "question": "Travaillez-vous avec des clients hors de Tunisie ?",
+        "answer": "Oui. Je travaille à distance avec des clients en France, en Suisse, en Belgique, au Canada et aux États-Unis. Ma journée de travail (UTC+1) correspond aux horaires européens et recoupe les matinées nord-américaines."
+      },
+      {
+        "question": "Travaillez-vous seul ou en équipe ?",
+        "answer": "Vous travaillez directement avec moi, du premier appel à la maintenance. Quand un projet demande une expertise que je ne couvre pas, je vous le dis dès le départ."
+      },
+      {
+        "question": "À qui appartiennent le code et les comptes ?",
+        "answer": "À vous. Le dépôt de code, l'hébergement, les domaines et les comptes tiers sont créés à votre nom ou vous sont transférés à la livraison, et vous pouvez confier le code à un autre développeur à tout moment."
+      },
+      {
+        "question": "Pouvez-vous reprendre un projet existant ?",
+        "answer": "Oui. Je commence par un audit du code, de l'hébergement et des problèmes en cours, puis je propose des corrections, un contrat de maintenance ou une refonte uniquement là où elle se justifie."
+      },
+      {
+        "question": "Comment se passent les paiements ?",
+        "answer": "Les projets à prix fixe sont payés par jalon, selon un échéancier défini dans le devis avant le démarrage. Les contrats de maintenance sont facturés chaque mois, en EUR, USD, GBP, CHF ou CAD."
+      },
+      {
+        "question": "Dans quelles langues travaillez-vous ?",
+        "answer": "En français et en anglais pour les échanges, les documents et le produit lui-même. Je parle aussi arabe et je développe des produits et des sites multilingues."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Prêt à parler de votre projet ?",
+    "subtitle": "Envoyez un court descriptif ou demandez un appel. Je réponds en général sous un jour ouvré.",
+    "primary": "Démarrer un projet",
+    "secondary": "Estimer mon projet"
+  },
+  "pricing": {
+    "eyebrow": "Tarifs",
+    "title": "Des prix clairs pour vos projets web, mobiles et IA",
+    "subtitle": "Des prix de départ pour chaque formule, des contrats de maintenance mensuels et un simulateur qui transforme votre projet en fourchette de prix et en délai en deux minutes. Chaque projet fait l'objet d'un devis écrit à prix fixe avant le démarrage.",
+    "packagesTitle": "Les formules, du MVP au produit complet",
+    "packagesSubtitle": "La plupart des projets entrent dans l'une d'elles. Les prix correspondent à la version la plus simple ; votre devis suit votre périmètre.",
+    "popular": "La plus choisie",
+    "forLabel": "Pour",
+    "includes": "Inclus",
+    "choose": "Demander un devis",
+    "careTitle": "Contrats de maintenance après le lancement",
+    "careSubtitle": "Un produit sûr, rapide et qui progresse. Sans engagement de durée, facturé au mois.",
+    "servicesTitle": "Prix de départ par service",
+    "servicesSubtitle": "Pour une mission ponctuelle, ou en complément d'une formule.",
+    "dayRate": "TJM",
+    "hourlyRate": "Taux horaire",
+    "thirdParty": "Les prix n'incluent pas les frais tiers, qui restent sur vos propres comptes : hébergement, domaines, frais des stores, API payantes et usage des modèles d'IA. La TVA peut s'appliquer selon votre pays.",
+    "disclaimer": "Les montants dans une autre devise que l'euro sont convertis avec des taux indicatifs, puis arrondis.",
+    "quoteSubject": "Demande de devis : formule {{name}}",
+    "planSubject": "Contrat de maintenance : {{name}}"
+  },
+  "packages": {
+    "launch": {
+      "name": "Lancement",
+      "tagline": "Un site qui vous amène des clients",
+      "for": "PME, indépendants, landing pages et petites boutiques",
+      "includes": [
+        "Jusqu'à 8 pages au design sur mesure",
+        "Deux langues, pensé mobile d'abord",
+        "SEO technique, Search Console et analytics",
+        "Configuration du domaine, de l'hébergement et de l'e-mail pro",
+        "Formulaires de contact ou de réservation",
+        "30 jours de corrections après la mise en ligne"
+      ]
+    },
+    "mvp": {
+      "name": "MVP",
+      "tagline": "Testez l'idée avec de vrais utilisateurs",
+      "for": "Fondateurs qui valident un produit",
+      "includes": [
+        "Atelier de cadrage et périmètre écrit",
+        "UX et UI des parcours principaux",
+        "Application web avec comptes et 3 à 5 fonctionnalités clés",
+        "Back-office et statistiques de base",
+        "Paiements si le test en a besoin",
+        "Déploiement, supervision et 30 jours de support"
+      ]
+    },
+    "product": {
+      "name": "Produit",
+      "tagline": "Un produit complet, prêt à grandir",
+      "for": "Équipes qui passent du MVP au produit complet",
+      "includes": [
+        "Tout le contenu du MVP",
+        "Application mobile (iOS et Android) ou desktop",
+        "Rôles, permissions et intégrations",
+        "Fonctions IA basées sur vos données",
+        "Produit et site vitrine multilingues",
+        "CI/CD, préproduction et 60 jours de support"
+      ]
+    },
+    "scale": {
+      "name": "Croissance",
+      "tagline": "Plateformes et IA au cœur de vos opérations",
+      "for": "Entreprises établies aux besoins complexes",
+      "includes": [
+        "Produits et plateformes multi-supports",
+        "Agents IA sur plusieurs processus",
+        "Intégrations complexes et migrations de données",
+        "Performance, sécurité et fiabilité",
+        "Feuille de route et livraisons continues"
+      ]
+    }
+  },
+  "care": {
+    "care": {
+      "name": "Essentiel",
+      "tagline": "En ligne et en sécurité",
+      "includes": [
+        "Gestion de l'hébergement, du domaine et du SSL",
+        "Mises à jour de sécurité et des dépendances",
+        "Sauvegardes quotidiennes et supervision",
+        "2 heures de modifications par mois",
+        "Réponse sous 2 jours ouvrés"
+      ]
+    },
+    "growth": {
+      "name": "Évolution",
+      "tagline": "Un produit qui progresse",
+      "includes": [
+        "Tout le contenu d'Essentiel",
+        "6 heures de développement par mois",
+        "Corrections SEO et rapport mensuels",
+        "Une nouvelle page ou un article par mois",
+        "Réponse sous 1 jour ouvré"
+      ]
+    },
+    "partner": {
+      "name": "Partenaire",
+      "tagline": "Votre équipe produit à une personne",
+      "includes": [
+        "Tout le contenu d'Évolution",
+        "20 heures de développement par mois",
+        "Support prioritaire le jour même",
+        "Feuille de route et revue de sécurité trimestrielles",
+        "Une courte vidéo marketing par mois"
+      ]
+    }
+  },
+  "estimator": {
+    "eyebrow": "Simulateur",
+    "title": "Combien coûtera votre projet ?",
+    "subtitle": "Répondez à cinq questions pour obtenir une fourchette de prix et un délai indicatifs. Cela prend environ deux minutes.",
+    "steps": {
+      "kind": "Que voulez-vous créer ?",
+      "scope": "Quelle taille pour la première version ?",
+      "features": "De quoi a-t-il besoin ?",
+      "extras": "Que dois-je prendre en charge en plus ?",
+      "timeline": "Dans quels délais ?"
+    },
+    "kinds": {
+      "website": {
+        "label": "Site internet",
+        "hint": "Site vitrine, landing page, site multilingue"
+      },
+      "ecommerce": {
+        "label": "Boutique en ligne",
+        "hint": "Produits, panier, commande et paiement"
+      },
+      "webapp": {
+        "label": "Application web ou SaaS",
+        "hint": "Comptes, tableaux de bord, outils internes"
+      },
+      "mobile": {
+        "label": "Application mobile",
+        "hint": "iOS et Android avec une seule base de code"
+      },
+      "desktop": {
+        "label": "Application desktop",
+        "hint": "Windows, macOS et Linux"
+      },
+      "ai": {
+        "label": "Agent IA ou chatbot",
+        "hint": "Réponses à partir de vos documents, actions dans vos outils"
+      }
+    },
+    "scopes": {
+      "small": {
+        "label": "Petit",
+        "hint": "Un parcours principal, quelques écrans"
+      },
+      "medium": {
+        "label": "Moyen",
+        "hint": "Plusieurs parcours et types d'utilisateurs"
+      },
+      "large": {
+        "label": "Grand",
+        "hint": "Nombreux modules, rôles et intégrations"
+      }
+    },
+    "features": {
+      "auth": "Comptes utilisateurs et rôles",
+      "payments": "Paiements ou abonnements",
+      "admin": "Back-office",
+      "ai": "Fonctions IA",
+      "realtime": "Temps réel : chat, mises à jour en direct, notifications",
+      "integrations": "Intégrations : CRM, ERP, API",
+      "cms": "Blog ou gestion de contenu",
+      "migration": "Import ou migration de données"
+    },
+    "extras": {
+      "design": "Design UI/UX sur mesure",
+      "seo": "SEO et mise en place des contenus",
+      "video": "Vidéo de lancement",
+      "devops": "DevOps avancé : préproduction, CI/CD, supervision"
+    },
+    "languages": "Langues de l'interface",
+    "languagesValue_one": "{{count}} langue",
+    "languagesValue_many": "{{count}} langues",
+    "languagesValue_other": "{{count}} langues",
+    "companions": {
+      "title": "Applications compagnons",
+      "mobile": "Ajouter une application mobile (iOS et Android)",
+      "desktop": "Ajouter une application desktop"
+    },
+    "timeline": {
+      "standard": {
+        "label": "Standard",
+        "hint": "Le rythme habituel"
+      },
+      "rush": {
+        "label": "Accéléré",
+        "hint": "Environ 30 % plus tôt, +25 %"
+      }
+    },
+    "result": {
+      "title": "Votre estimation",
+      "range": "Fourchette indicative",
+      "timeline": "Délai",
+      "package": "Formule la plus proche",
+      "noPackage": "Un projet ciblé, sous les formules",
+      "carePlan": "Maintenance après le lancement",
+      "note": "Purement indicatif, basé sur mon TJM de {{rate}} et des projets comparables. Vous recevez un devis écrit à prix fixe après un court appel.",
+      "send": "M'envoyer cette estimation",
+      "reset": "Recommencer"
+    },
+    "summary": {
+      "subject": "Estimation de projet : {{kind}} ({{scope}})",
+      "kind": "Projet",
+      "features": "Besoins",
+      "extras": "Options",
+      "languages": "Langues",
+      "companions": "Applications compagnons",
+      "timeline": "Délai",
+      "estimate": "Estimation",
+      "none": "aucune",
+      "line": "{{label}} : {{value}}"
+    }
+  },
+  "pricingFaq": {
+    "title": "Questions sur les tarifs",
+    "items": [
+      {
+        "question": "L'estimation est-elle fiable ?",
+        "answer": "Elle donne la fourchette dans laquelle tombent la plupart des projets de ce type, d'après mon TJM et mes projets passés. Le prix final est un devis à prix fixe rédigé après un court appel, une fois le périmètre clarifié."
+      },
+      {
+        "question": "Pourquoi vos prix sont-ils plus bas que ceux d'une agence ?",
+        "answer": "Vous payez un développeur senior, sans chef de projet commercial ni frais de bureaux, et je travaille depuis la Tunisie avec des coûts inférieurs à ceux de Paris, Genève ou Montréal. La stack, les standards et le soin restent les mêmes."
+      },
+      {
+        "question": "Prix fixe ou facturation à l'heure ?",
+        "answer": "La plupart des projets sont au forfait, par jalon, validés par écrit avant le démarrage. Le travail continu passe par un contrat de maintenance mensuel ou à l'heure, à partir de 45 euros de l'heure."
+      },
+      {
+        "question": "Qu'est-ce qui n'est pas inclus dans le prix ?",
+        "answer": "Les frais tiers restent sur vos propres comptes : hébergement, domaines, frais des stores, API payantes et usage des modèles d'IA. Je les liste dans le devis avec des montants mensuels réalistes, pour éviter toute surprise."
+      },
+      {
+        "question": "Puis-je commencer petit et évoluer ensuite ?",
+        "answer": "Oui, c'est le rôle des formules. La plupart des projets commencent par un site Lancement ou un MVP, puis passent à la formule Produit quand les premiers utilisateurs confirment la direction."
+      },
+      {
+        "question": "Ai-je besoin d'un contrat de maintenance ?",
+        "answer": "Pas toujours. Un site simple peut tourner des mois sans modification, mais les domaines, les certificats, les dépendances et les sauvegardes demandent quand même une surveillance. Un contrat de maintenance s'en charge pour un prix mensuel fixe."
+      }
+    ]
+  }
+}

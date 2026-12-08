@@ -1,6 +1,6 @@
 {
-  "title": "Blog et réflexions",
-  "description": "Histoires, expériences et leçons apprises tout au long de mon parcours en développement logiciel et en gestion de projet.",
+  "title": "Blog : guides des prix et retours terrain",
+  "description": "Des guides concrets sur le coût d'une application web ou mobile, d'un agent IA ou d'un site internet, et des retours sur les produits que je développe.",
   "empty": "Aucun article pour le moment. Revenez bientôt !",
   "breadcrumb": "Blogs",
   "backToAllPosts": "Retour à tous les articles",
@@ -9,5 +9,17 @@
     "resume": "Reprendre",
     "listen": "Ecouter l'histoire",
     "stop": "Arrêter"
+  },
+  "breadcrumbLabel": "Fil d'Ariane",
+  "home": "Accueil",
+  "toc": "Sur cette page",
+  "faqTitle": "Questions fréquentes",
+  "related": "Autres articles",
+  "updated": "Mis à jour",
+  "cta": {
+    "title": "Un projet en tête ?",
+    "description": "Obtenez une fourchette de prix et un délai indicatifs en deux minutes, puis réservez un appel si cela vous convient.",
+    "estimate": "Estimer mon projet",
+    "services": "Voir mes services"
   }
 }
