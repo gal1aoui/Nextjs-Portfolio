@@ -16,13 +16,19 @@ import {
   useGSAP,
 } from "../gsap/gsap-config";
 
-const BIO_KEYS = [
+// The bio is a headline sentence plus a shorter follow-up on scope, set
+// smaller so the section does not open on a wall of display type. Every locale
+// ends the first sentence with bio.beforePerformance, so it splits there.
+const BIO_LEAD_KEYS = [
   "bio.highlightRole",
   "bio.beforeSpecialization",
   "bio.specialization",
   "bio.beforeExperience",
   "bio.experience",
   "bio.beforePerformance",
+] as const;
+
+const BIO_DETAIL_KEYS = [
   "bio.performance",
   "bio.beforeMaintainable",
   "bio.maintainable",
@@ -36,13 +42,17 @@ export default function AboutStats({ lng }: { lng: AppLanguage }) {
   const { t: tModern } = useTranslation("modern");
   const sectionRef = useRef<HTMLElement>(null);
   const bioRef = useRef<HTMLParagraphElement>(null);
+  const bioDetailRef = useRef<HTMLParagraphElement>(null);
   const statsRef = useRef<HTMLDivElement>(null);
 
-  const bio = BIO_KEYS.map((key) =>
-    t(key, { years: siteConfig.yearsOfExperience }),
-  )
-    .join(" ")
-    .replace(/\s+,/g, ",");
+  const joinBio = (keys: readonly string[]) =>
+    keys
+      .map((key) => t(key, { years: siteConfig.yearsOfExperience }))
+      .join(" ")
+      .replace(/\s+,/g, ",");
+
+  const bioLead = joinBio(BIO_LEAD_KEYS);
+  const bioDetail = joinBio(BIO_DETAIL_KEYS);
 
   const experiences = getExperiences(lng);
   const companies = new Set(experiences.map((item) => item.company)).size;
@@ -98,6 +108,20 @@ export default function AboutStats({ lng }: { lng: AppLanguage }) {
           });
         }
 
+        if (bioDetailRef.current) {
+          gsap.from(bioDetailRef.current, {
+            y: 16,
+            opacity: 0,
+            duration: 0.7,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: bioDetailRef.current,
+              start: "top 85%",
+              once: true,
+            },
+          });
+        }
+
         // Counters animate up to the value already present in the markup, so
         // no-JS and reduced-motion visitors always see the final numbers.
         const counters =
@@ -145,7 +169,13 @@ export default function AboutStats({ lng }: { lng: AppLanguage }) {
           ref={bioRef}
           className="font-display text-2xl font-medium leading-snug sm:text-4xl"
         >
-          {bio}
+          {bioLead}
+        </p>
+        <p
+          ref={bioDetailRef}
+          className="mt-6 max-w-3xl text-pretty text-lg leading-relaxed text-default-500 sm:text-xl"
+        >
+          {bioDetail}
         </p>
 
         <div

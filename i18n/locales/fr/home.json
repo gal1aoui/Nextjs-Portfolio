@@ -19,15 +19,15 @@
   ],
   "bio": {
     "highlightRole": "Développeur full-stack freelance",
-    "beforeSpecialization": "qui aide les startups et les entreprises à lancer leurs",
+    "beforeSpecialization": "qui crée des",
     "specialization": "produits web, mobiles et IA",
     "beforeExperience": "avec",
     "experience": "plus de {{years}} ans",
-    "beforePerformance": "d'expérience en production. J'accompagne vos produits",
-    "performance": "de l'idée au lancement",
-    "beforeMaintainable": ", avec le design, le déploiement et le",
-    "maintainable": "SEO",
-    "beforeBackend": ", puis j'en assure",
+    "beforePerformance": "d'expérience en production.",
+    "performance": "De l'idée au lancement",
+    "beforeMaintainable": ",",
+    "maintainable": "SEO compris",
+    "beforeBackend": ", puis",
     "backend": "la maintenance",
     "afterBackend": "et le support."
   }
