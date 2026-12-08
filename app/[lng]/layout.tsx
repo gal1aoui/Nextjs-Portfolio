@@ -4,9 +4,15 @@ import { ToastProvider } from "@heroui/toast";
 import { ReactNode } from "react";
 
 import { Providers } from "@/app/providers";
+import JsonLd from "@/components/json-ld";
 import { siteConfig } from "@/config/site";
 import { getTranslator } from "@/i18n/server";
 import { isLanguage, languages } from "@/i18n/settings";
+import {
+  businessJsonLd,
+  personJsonLd,
+  websiteJsonLd,
+} from "@/lib/seo/structured-data";
 import { ModalProvider } from "@/providers/modal-provider";
 
 type LocaleLayoutProps = {
@@ -40,7 +46,7 @@ export async function generateMetadata({
     metadataBase: new URL(siteConfig.url),
     title: {
       default: title,
-      template: `%s - ${title}`,
+      template: `%s | ${siteConfig.author}`,
     },
     description,
     keywords,
@@ -101,49 +107,16 @@ export default async function LocaleLayout({
     notFound();
   }
 
-  const personJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: siteConfig.author,
-    url: siteConfig.url,
-    image: `${siteConfig.url}/avatar-profile.webp`,
-    jobTitle:
-      lng === "fr"
-        ? "Ingénieur Logiciel Fullstack"
-        : "Fullstack Software Engineer",
-    sameAs: [
-      siteConfig.links.linkedin,
-      siteConfig.links.github,
-      siteConfig.links.medium,
-    ],
-    knowsAbout: [
-      "Node.js",
-      "React",
-      "TypeScript",
-      "Next.js",
-      "Angular",
-      "PostgreSQL",
-      "Supabase",
-      "Docker",
-    ],
-  };
-
-  const websiteJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: siteConfig.author,
-    url: siteConfig.url,
-    inLanguage: lng === "fr" ? "fr-FR" : "en-US",
-  };
+  const { t } = await getTranslator(lng, "seo");
+  const structuredData = [
+    personJsonLd(lng),
+    businessJsonLd(lng, t("seo:siteDescription") as string),
+    websiteJsonLd(lng),
+  ];
 
   return (
     <>
-      <script
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify([personJsonLd, websiteJsonLd]),
-        }}
-        type="application/ld+json"
-      />
+      <JsonLd data={structuredData} />
       <Providers themeProps={{ attribute: "class", defaultTheme: "dark" }}>
         <ModalProvider>{children}</ModalProvider>
         <ToastProvider />

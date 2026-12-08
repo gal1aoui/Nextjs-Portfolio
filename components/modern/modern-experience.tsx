@@ -1,13 +1,16 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { QaNavigationProvider } from "@/components/contact/qa/qa-navigation";
+import type { BlogSummary } from "@/components/blogs/blogs-data";
 import ProjectDrawer from "@/components/projects/project-drawer";
 import type { Project } from "@/components/projects/data";
 import { fontDisplay } from "@/config/fonts";
 import { useTranslation } from "@/i18n/client";
+import { localizePath } from "@/i18n/routing";
 import type { AppLanguage } from "@/i18n/settings";
 import {
   trackModernContactCtaClick,
@@ -48,8 +51,15 @@ const SECTION_IDS = [
 
 const PRELOADER_SEEN_KEY = "modern-preloader-seen";
 
-function ModernExperienceInner({ lng }: { lng: AppLanguage }) {
+function ModernExperienceInner({
+  lng,
+  latestBlog,
+}: {
+  lng: AppLanguage;
+  latestBlog?: BlogSummary;
+}) {
   const { t: tModern } = useTranslation("modern");
+  const router = useRouter();
   const [showPreloader, setShowPreloader] = useState(false);
   // Hero entrance waits for the preloader curtain (or plays immediately when
   // the preloader is skipped) so the intro never runs hidden behind it.
@@ -149,7 +159,7 @@ function ModernExperienceInner({ lng }: { lng: AppLanguage }) {
         <SkillsStack />
         <ExperienceTimeline lng={lng} />
         <ProjectsGallery lng={lng} onSelect={handleSelectProject} />
-        <BlogTeaser lng={lng} />
+        <BlogTeaser blog={latestBlog} lng={lng} />
         <ContactCta
           onAskAi={() => {
             trackModernContactCtaClick("ai");
@@ -167,10 +177,23 @@ function ModernExperienceInner({ lng }: { lng: AppLanguage }) {
       />
 
       {/* The whole site is one page here, so a quick link closes the dock and
-          scrolls. "blogs" is the section id "blog". */}
+          scrolls. "blogs" is the section id "blog". Services and pricing have
+          no section here: they open their own (classic) pages. */}
       <QaNavigationProvider
         navigate={(section) => {
           setIsQaOpen(false);
+
+          if (section === "services" || section === "pricing") {
+            router.push(
+              localizePath(
+                lng,
+                section === "pricing" ? "/pricing#estimator" : "/services",
+              ),
+            );
+
+            return;
+          }
+
           scrollToSection(section === "blogs" ? "blog" : section);
         }}
       >
@@ -180,10 +203,16 @@ function ModernExperienceInner({ lng }: { lng: AppLanguage }) {
   );
 }
 
-export default function ModernExperience({ lng }: { lng: AppLanguage }) {
+export default function ModernExperience({
+  lng,
+  latestBlog,
+}: {
+  lng: AppLanguage;
+  latestBlog?: BlogSummary;
+}) {
   return (
     <LenisProvider>
-      <ModernExperienceInner lng={lng} />
+      <ModernExperienceInner latestBlog={latestBlog} lng={lng} />
     </LenisProvider>
   );
 }

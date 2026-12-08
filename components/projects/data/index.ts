@@ -53,6 +53,7 @@ export {
   type LocalizedProjectContent,
   type Project,
   type ProjectCategory,
+  type ProjectCollaborator,
   type ProjectDefinition,
   type ProjectId,
   type ProjectImages,

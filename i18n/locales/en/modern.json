@@ -35,8 +35,8 @@
     }
   },
   "hero": {
-    "eyebrow": "Fullstack Software Engineer",
-    "tagline": "No matter the stack, I'm ready to adapt, learn quickly, and deliver real value.",
+    "eyebrow": "Freelance product development",
+    "tagline": "I design, build and maintain web, mobile and AI products, from the first idea to the years after launch.",
     "scrollHint": "Scroll"
   },
   "about": {
@@ -68,8 +68,8 @@
   },
   "contact": {
     "heading": "Let's talk",
-    "subheading": "Have a project, a role, or just a question?",
-    "cta": "Send a message",
+    "subheading": "Have a project in mind, a role to fill, or just a question?",
+    "cta": "Start a project",
     "or": "or",
     "askAi": "Ask my AI assistant",
     "resume": "View my resume"
@@ -80,6 +80,6 @@
   },
   "seo": {
     "title": "Modern Experience",
-    "description": "A one-page, scroll-driven tour of Achref Gallaoui's work: projects, skills, experience and writing, all in one cinematic page."
+    "description": "A one-page, scroll-driven tour of the work of Achref Gallaoui, freelance full-stack developer: projects, skills, experience and writing."
   }
 }

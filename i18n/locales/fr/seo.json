@@ -1,39 +1,68 @@
 {
-  "siteTitle": "Achref Gallaoui | Ingénieur Logiciel Fullstack",
-  "siteDescription": "Ingénieur logiciel fullstack avec plus de 5 ans d'expérience, spécialisé en Node.js, React et TypeScript. Fondateur d'Octopora, MenuMate et 9hiwa.tn, disponible pour des missions freelance.",
+  "siteTitle": "Achref Gallaoui | Développeur freelance web, mobile et IA",
+  "siteDescription": "Développeur web freelance : applications web et SaaS, apps mobiles React Native et agents IA pour startups et PME en France, en Suisse, en Belgique et au Québec.",
   "keywords": [
     "Achref Gallaoui",
-    "Ingénieur Logiciel Fullstack",
-    "Développeur Full Stack",
-    "Node.js",
-    "React",
-    "TypeScript",
-    "Next.js",
-    "Angular",
-    "Supabase",
-    "PostgreSQL",
-    "Développeur Freelance",
-    "Développeur Web",
-    "Portfolio",
-    "Octopora",
-    "MenuMate"
+    "développeur web freelance",
+    "développeur freelance",
+    "développeur full stack freelance",
+    "agence développement web",
+    "création application web",
+    "développement mvp",
+    "création application mobile",
+    "prix application mobile",
+    "agent ia entreprise",
+    "intégration ia",
+    "développeur next.js",
+    "création site internet sur mesure",
+    "devis site internet",
+    "maintenance site internet"
   ],
   "pages": {
-    "skills": {
-      "title": "Compétences",
-      "description": "Les technologies avec lesquelles Achref Gallaoui travaille, du frontend au backend, en passant par les bases de données, le DevOps, les tests et la conception d'API."
+    "services": {
+      "title": "Services de développement web, mobile et IA",
+      "description": "Applications web, SaaS, mobiles React Native, desktop et agents IA, plus DevOps, SEO, vidéo IA et maintenance. Un développeur senior, des devis au forfait.",
+      "keywords": [
+        "développeur web freelance",
+        "agence développement web",
+        "création application web",
+        "création application mobile",
+        "développement mvp",
+        "agent ia entreprise",
+        "intégration ia",
+        "création site internet sur mesure",
+        "maintenance site internet"
+      ]
+    },
+    "pricing": {
+      "title": "Tarifs et simulateur de prix de projet",
+      "description": "Prix de départ pour un site, un MVP, une application mobile ou un agent IA, contrats de maintenance et simulateur gratuit : votre fourchette de prix en deux minutes.",
+      "keywords": [
+        "devis site internet",
+        "simulateur prix site web",
+        "coût création application",
+        "prix application mobile",
+        "devis création site internet",
+        "prix site internet",
+        "coût développement mvp",
+        "tarif développeur freelance"
+      ]
+    },
+    "projects": {
+      "title": "Projets et réalisations clients",
+      "description": "Plateformes SaaS, jeux en temps réel, gestion de cafés, sites clients et outils d'IA co-construits par Achref Gallaoui, avec un aperçu sur ordinateur et mobile."
+    },
+    "blogs": {
+      "title": "Blog : guides de prix et retours d'expérience",
+      "description": "Ce que coûtent vraiment un MVP, un site internet, une application mobile, un agent IA ou la maintenance, avec des fourchettes de prix et des délais réels."
     },
     "experience": {
       "title": "Expérience",
-      "description": "Le parcours d'Achref Gallaoui comme ingénieur logiciel fullstack, des premiers stages à la création de ses propres produits."
+      "description": "Le parcours d'Achref Gallaoui, des premiers stages au travail en agence, jusqu'à la création de ses propres produits et aux projets qu'il mène aujourd'hui pour ses clients."
     },
-    "projects": {
-      "title": "Projets",
-      "description": "Produits, projets clients et open source d'Achref Gallaoui : plateformes SaaS, applications temps réel, packages npm et plus encore."
-    },
-    "blogs": {
-      "title": "Blogs",
-      "description": "Articles et récits autour du développement logiciel, écrits par Achref Gallaoui."
+    "skills": {
+      "title": "Compétences et stack technique",
+      "description": "La stack derrière chaque projet : Next.js, React, React Native, Node.js, NestJS, PostgreSQL, outils d'IA et de LLM, Docker, CI/CD et tests."
     }
   }
 }

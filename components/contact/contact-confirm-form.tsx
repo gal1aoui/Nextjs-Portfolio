@@ -35,6 +35,9 @@ import ExampleTheme from "./editor/configs/theme";
 import ContactTextEditor from "./components/contact-text-editor";
 import { EditorActionIcon } from "./editor/icons";
 
+const escapeHtml = (text: string) =>
+  text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
 const removeStylesExportDOM = (
   editor: LexicalEditor,
   target: LexicalNode,
@@ -142,23 +145,25 @@ export default function ContactConfirmForm({
   const { i18n, t } = useTranslation("common");
   const dateLocale = i18n.resolvedLanguage === "fr" ? "fr-FR" : "en-US";
 
-  const formatInterviewDate = () => {
+  const formatCallDate = () => {
     if (!form.date) {
       return null;
     }
 
-    const interviewDate = new Date(
+    const callDate = new Date(
       Date.UTC(form.date.year, form.date.month - 1, form.date.day),
     );
 
     return new Intl.DateTimeFormat(dateLocale, {
+      weekday: "long",
       day: "numeric",
       month: "long",
       year: form.date.year === new Date().getFullYear() ? undefined : "numeric",
-    }).format(interviewDate);
+      timeZone: "UTC",
+    }).format(callDate);
   };
 
-  const formatInterviewTime = () => {
+  const formatCallTime = () => {
     if (!form.time) {
       return null;
     }
@@ -168,48 +173,54 @@ export default function ContactConfirmForm({
     ).padStart(2, "0")}`;
   };
 
+  const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const callDate = formatCallDate();
+  const callTime = formatCallTime();
+  // Visitor input goes into HTML: escape it so "<" or "&" survive as text.
+  const name = escapeHtml(form.name);
+  const email = escapeHtml(form.email);
+  const company = escapeHtml(form.company.trim());
+
   const detailLines = [
-    formatInterviewDate()
-      ? t("contact.template.date", {
-          date: formatInterviewDate(),
-        })
-      : null,
-    formatInterviewTime()
-      ? t("contact.template.time", {
-          time: formatInterviewTime(),
-        })
-      : null,
+    callDate ? t("contact.template.date", { date: callDate }) : null,
+    callTime ? t("contact.template.time", { time: callTime, timeZone }) : null,
   ]
     .filter(Boolean)
     .join("<br />");
 
-  const autofill = `<b>${t("contact.template.greeting")}</b>
+  const briefLines = form.brief
+    ? form.brief.split("\n").map(escapeHtml).join("<br />")
+    : "";
+
+  // Every line sits inside a <p>: loose inline markup and <br /> between
+  // blocks import into the editor as extra empty paragraphs.
+  const autofill = `<p><b>${t("contact.template.greeting")}</b></p>
+    <p>
+    ${
+      company
+        ? t("contact.template.intro", { company, name })
+        : t("contact.template.introNoCompany", { name })
+    }
+    </p>
+    ${
+      briefLines
+        ? `<p><b>${t("contact.template.estimate")}</b><br />${briefLines}</p>`
+        : ""
+    }
+    <p>
+    <b>${t("contact.template.projectDetails")}</b>
     <br />
-    <p>
-    ${t("contact.template.intro", {
-      company: form.company,
-      name: form.name,
-    })}
+    ${t("contact.template.projectPrompt")}
     </p>
-    <p>
-    <b>${t("contact.template.interviewDetails")}</b>
-    <br />
-    ${detailLines}
-    </p>
-    <p>
-    ${t("contact.template.interviewType")}
-    </p>
-    <p>
-    ${t("contact.template.availability")}
-    </p>
+    ${
+      detailLines
+        ? `<p><b>${t("contact.template.callDetails")}</b><br />${detailLines}</p>`
+        : ""
+    }
     <p>
     ${t("contact.template.closing")}
     </p>
-    <b>${form.name}</b>
-    <br />
-    ${form.email}
-    <br />
-    <u>${form.company}</u>
+    <p><b>${name}</b><br />${email}${company ? `<br /><u>${company}</u>` : ""}</p>
   `;
   const [description, setDescription] = useState<string>("");
 
@@ -263,19 +274,22 @@ export default function ContactConfirmForm({
 
   const handleSendEmail = async () => {
     const startTime = performance.now();
-    const result = await sendEmail(form, description);
+    const result = await sendEmail(
+      { name: form.name, email: form.email, subject: form.subject },
+      description,
+    );
     const endTime = performance.now();
     const submissionTime = endTime - startTime;
 
     if (result.error) {
-      trackEmailSent(false, form.email, submissionTime);
+      trackEmailSent(false, submissionTime);
       addToast({
         title: t("contact.sendError"),
         color: "danger",
         variant: "bordered",
       });
     } else {
-      trackEmailSent(true, form.email, submissionTime);
+      trackEmailSent(true, submissionTime);
       closeModal();
       addToast({
         title: t("contact.sendSuccess"),

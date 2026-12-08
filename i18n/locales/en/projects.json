@@ -1,6 +1,6 @@
 {
-  "title": "My Personal Projects",
-  "description": "A collection of personal projects showcasing my skills in full-stack development, DevOps, and open-source contributions.",
+  "title": "Selected work",
+  "description": "Products I built and run, websites and platforms for clients, and open-source tools, with live previews on desktop and mobile.",
   "sections": {
     "about": "About",
     "features": "Key Features",
@@ -29,9 +29,23 @@
   "types": {
     "client": "Client work",
     "personal": "Personal product",
+    "partnership": "Co-built product",
     "open-source": "Open source"
   },
   "filters": {
     "all": "All"
+  },
+  "preview": {
+    "desktopAlt": "{{title}} on a laptop",
+    "mobileAlt": "{{title}} on a phone"
+  },
+  "credits": {
+    "builtWith": "Built in partnership with"
+  },
+  "cta": {
+    "title": "Have a project like these?",
+    "description": "Get a price range and timeline in two minutes, or tell me about it directly.",
+    "estimate": "Estimate my project",
+    "contact": "Start a project"
   }
 }

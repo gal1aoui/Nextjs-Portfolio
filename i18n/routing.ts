@@ -39,6 +39,8 @@ export function getNavbarSelectedKey(pathname: string) {
   if (localizedPath.startsWith("/experience")) return "/experience";
   if (localizedPath.startsWith("/projects")) return "/projects";
   if (localizedPath.startsWith("/blogs")) return "/blogs";
+  if (localizedPath.startsWith("/services")) return "/services";
+  if (localizedPath.startsWith("/pricing")) return "/pricing";
 
   return localizedPath;
 }

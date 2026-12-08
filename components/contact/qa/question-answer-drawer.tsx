@@ -21,7 +21,7 @@ import { trackContactFormOpened, trackQADrawerOpened } from "@/lib/analytics";
 import ChatInput from "./chat/chat-input";
 import ChatMessages from "./chat/chat-messages";
 import { useQaChat } from "./chat/use-qa-chat";
-import { QaNavigationProvider } from "./qa-navigation";
+import { QaNavigationProvider, type QaSection } from "./qa-navigation";
 import RecruiterQuestions from "./recruiter-questions";
 
 const DynamicContactForm = dynamic(
@@ -67,7 +67,7 @@ export default function QuestionAnswerDrawer({
 
   // Classic is multi-page: sections are routes, and contact is a modal that
   // can be opened from anywhere. Either way the drawer closes first.
-  const navigate = (section: "contact" | "projects" | "blogs" | "skills") => {
+  const navigate = (section: QaSection) => {
     onOpenChange(false);
 
     if (section === "contact") {
@@ -80,7 +80,11 @@ export default function QuestionAnswerDrawer({
       return;
     }
 
-    router.push(`/${language}/${section}`);
+    router.push(
+      section === "pricing"
+        ? `/${language}/pricing#estimator`
+        : `/${language}/${section}`,
+    );
   };
 
   return (

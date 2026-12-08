@@ -35,8 +35,8 @@
     }
   },
   "hero": {
-    "eyebrow": "Ingénieur Logiciel Fullstack",
-    "tagline": "Peu importe la stack, je suis prêt à m'adapter, à apprendre vite et à apporter une vraie valeur.",
+    "eyebrow": "Développement de produits en freelance",
+    "tagline": "Je conçois, développe et maintiens des produits web, mobiles et IA, de la première idée aux années qui suivent le lancement.",
     "scrollHint": "Défiler"
   },
   "about": {
@@ -68,8 +68,8 @@
   },
   "contact": {
     "heading": "Discutons",
-    "subheading": "Un projet, un poste ou simplement une question ?",
-    "cta": "Envoyer un message",
+    "subheading": "Un projet en tête, un poste à pourvoir ou simplement une question ?",
+    "cta": "Démarrer un projet",
     "or": "ou",
     "askAi": "Demander à mon assistant IA",
     "resume": "Voir mon CV"
@@ -80,6 +80,6 @@
   },
   "seo": {
     "title": "Expérience moderne",
-    "description": "Une visite en une seule page, au fil du scroll, du travail d'Achref Gallaoui : projets, compétences, parcours et écriture."
+    "description": "Une visite en une seule page, au fil du scroll, du travail d'Achref Gallaoui, développeur full-stack freelance : projets, compétences, parcours et écriture."
   }
 }

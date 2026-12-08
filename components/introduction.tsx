@@ -2,31 +2,32 @@
 
 import { Tooltip } from "@heroui/tooltip";
 import dynamic from "next/dynamic";
+import NextLink from "next/link";
 import { Link } from "@heroui/link";
+import { useParams } from "next/navigation";
 
 import { useTranslation } from "@/i18n/client";
+import { localizePath } from "@/i18n/routing";
+import { fallbackLng, isLanguage } from "@/i18n/settings";
 import { useModal } from "@/providers/modal-provider";
-import { trackSocialLinkClicked } from "@/lib/analytics";
+import {
+  trackProjectInquiryStarted,
+  trackSocialLinkClicked,
+} from "@/lib/analytics";
 import { siteConfig } from "@/config/site";
 
 import {
   GithubIcon,
   LinkedInIcon,
   MediumIcon,
+  PricingIcon,
   RelatedContactIcon,
-  RelatedResumeIcon,
 } from "./icons";
 import { Button } from "./ui/button";
-import PdfRendererSkeleton from "./pdf-renderer-skeleton";
 import ContactFormSkeleton from "./contact/contact-form-skeleton";
 import { RandomizedTextEffect } from "./randomized-text";
 import Roles from "./roles";
 import Bio from "./bio";
-
-const DynamicPDFViewer = dynamic(() => import("./pdf-renderer"), {
-  loading: () => <PdfRendererSkeleton />,
-  ssr: false,
-});
 
 const DynamicContactForm = dynamic(() => import("./contact/contact-form"), {
   loading: () => <ContactFormSkeleton />,
@@ -36,6 +37,8 @@ const DynamicContactForm = dynamic(() => import("./contact/contact-form"), {
 export default function Introduction() {
   const { openModal } = useModal();
   const { t } = useTranslation("home");
+  const params = useParams<{ lng?: string }>();
+  const lng = params?.lng && isLanguage(params.lng) ? params.lng : fallbackLng;
 
   return (
     <div className="flex flex-col w-fit text-center md:text-start p-4">
@@ -53,27 +56,25 @@ export default function Introduction() {
               endContent={<RelatedContactIcon size={18} />}
               radius="full"
               size="md"
-              onClick={() =>
+              onClick={() => {
+                trackProjectInquiryStarted("home_hero");
                 openModal({
                   title: t("intro.contact"),
                   render: () => <DynamicContactForm />,
-                })
-              }
+                });
+              }}
             >
               {t("intro.contact")}
             </Button>
           </Tooltip>
-          <Tooltip closeDelay={2000} content={t("intro.resumeTooltip")}>
+          <Tooltip closeDelay={2000} content={t("intro.estimateTooltip")}>
             <Button
-              endContent={<RelatedResumeIcon size={18} />}
+              as={NextLink}
+              endContent={<PricingIcon size={18} />}
+              href={localizePath(lng, "/pricing#estimator")}
               size="md"
-              onClick={() =>
-                openModal({
-                  render: () => <DynamicPDFViewer />,
-                })
-              }
             >
-              {t("intro.resume")}
+              {t("intro.estimate")}
             </Button>
           </Tooltip>
         </div>

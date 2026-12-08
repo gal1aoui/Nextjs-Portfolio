@@ -2,10 +2,10 @@
   "intro": {
     "greeting": "Hi there, I am",
     "name": "Achref Gallaoui",
-    "contactTooltip": "Contact me",
-    "contact": "Contact",
-    "resumeTooltip": "See my resume",
-    "resume": "Resume",
+    "contactTooltip": "Tell me about your project",
+    "contact": "Start a project",
+    "estimateTooltip": "A price range and timeline in two minutes",
+    "estimate": "Estimate my project",
     "social": {
       "linkedin": "LinkedIn",
       "github": "GitHub",
@@ -13,22 +13,22 @@
     }
   },
   "roles": [
-    "Software Engineer",
-    "Full-Stack Developer",
-    "Frontend Specialist"
+    "Freelance full-stack developer",
+    "Web, mobile and AI apps",
+    "From MVP to maintenance"
   ],
   "bio": {
-    "highlightRole": "Full-Stack Developer",
-    "beforeSpecialization": "with a",
-    "specialization": "frontend specialization",
-    "beforeExperience": "and",
-    "experience": "5+ years",
-    "beforePerformance": "of experience building and delivering complete solutions. Strong in modern frontend frameworks,",
-    "performance": "performance optimization",
-    "beforeMaintainable": ", and a focus on",
-    "maintainable": "clean, maintainable code",
-    "beforeBackend": ", with",
-    "backend": "solid backend",
-    "afterBackend": "experience across multiple projects."
+    "highlightRole": "Freelance full-stack developer",
+    "beforeSpecialization": "helping startups and businesses ship",
+    "specialization": "web, mobile and AI products",
+    "beforeExperience": "with",
+    "experience": "{{years}}+ years",
+    "beforePerformance": "of production experience. I take products from",
+    "performance": "first idea to launch",
+    "beforeMaintainable": ", including design, deployment and",
+    "maintainable": "SEO",
+    "beforeBackend": ", then keep them healthy with",
+    "backend": "maintenance",
+    "afterBackend": "and support."
   }
 }

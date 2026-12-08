@@ -43,18 +43,31 @@ const DynamicContactConfirmForm = dynamic(
 );
 
 export type ContactFormType = {
+  /** Preferred date and time for a first call. */
   date: DateValue | undefined;
   time: Time | null;
   name: string;
   email: string;
   subject: string;
+  /** Optional: many clients are founders or individuals. */
   company: string;
+  /** Plain-text lines (e.g. an estimator summary) added to the email body. */
+  brief?: string;
 };
+
+/** What a "Start a project" / "Get a quote" button can pre-fill. */
+export type ContactPrefill = Partial<
+  Pick<ContactFormType, "subject" | "brief">
+>;
+
+type ContactFormErrors = Partial<Record<"name" | "email" | "subject", string>>;
 
 export default function ContactForm({
   formFill,
+  prefill,
 }: {
   formFill?: ContactFormType;
+  prefill?: ContactPrefill;
 }) {
   const { openModal } = useModal();
   const { t } = useTranslation("common");
@@ -81,17 +94,13 @@ export default function ContactForm({
       time: new Time(15, 0),
       name: "",
       email: "",
-      subject: "",
+      subject: prefill?.subject ?? "",
       company: "",
+      brief: prefill?.brief,
     },
   );
 
-  const [errors, setErrors] = useState<Partial<ContactFormType>>({
-    name: undefined,
-    email: undefined,
-    subject: undefined,
-    company: undefined,
-  });
+  const [errors, setErrors] = useState<ContactFormErrors>({});
 
   // Track form opened on mount
   useEffect(() => {
@@ -99,7 +108,7 @@ export default function ContactForm({
   }, []);
 
   const validateForm = () => {
-    const newErrors: Partial<ContactFormType> = {};
+    const newErrors: ContactFormErrors = {};
     let isValid = true;
 
     if (!form.name.trim()) {
@@ -120,11 +129,6 @@ export default function ContactForm({
       isValid = false;
     }
 
-    if (!form.company.trim()) {
-      newErrors.company = t("contact.errors.companyRequired");
-      isValid = false;
-    }
-
     setErrors(newErrors);
 
     return isValid;
@@ -135,9 +139,7 @@ export default function ContactForm({
       <div className="flex flex-col gap-4 items-center">
         <CopyInput />
         <ContactInput
-          errorMessage={errors.company as string}
           icon={<CompanyIcon />}
-          isInvalid={!!errors.company}
           placeholder={t("contact.companyPlaceholder")}
           setValue={(e) =>
             setForm((prev) => {
@@ -187,7 +189,7 @@ export default function ContactForm({
               }
             />
             <ContactInput
-              errorMessage={errors.name as string}
+              errorMessage={errors.name}
               icon={<UserIcon />}
               isInvalid={!!errors.name}
               placeholder={t("contact.namePlaceholder")}
@@ -203,7 +205,7 @@ export default function ContactForm({
               value={form?.name}
             />
             <ContactInput
-              errorMessage={errors.email as string}
+              errorMessage={errors.email}
               icon={<RelatedContactIcon />}
               isInvalid={!!errors.email}
               placeholder={t("contact.emailPlaceholder")}
@@ -219,7 +221,7 @@ export default function ContactForm({
               value={form?.email}
             />
             <ContactInput
-              errorMessage={errors.subject as string}
+              errorMessage={errors.subject}
               icon={<SubjectIcon />}
               isInvalid={!!errors.subject}
               placeholder={t("contact.subjectPlaceholder")}

@@ -13,6 +13,7 @@ export const namespaces = [
   "blogs",
   "seo",
   "modern",
+  "services",
 ] as const;
 
 export const cookieName = "i18next";

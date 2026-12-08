@@ -71,7 +71,7 @@ export default function ExperienceModeToggle({
       >
         <span aria-hidden>✦</span>
         <span
-          className={placement === "navbar" ? "hidden lg:inline" : undefined}
+          className={placement === "navbar" ? "hidden 2xl:inline" : undefined}
         >
           {label}
         </span>

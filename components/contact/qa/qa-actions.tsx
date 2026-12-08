@@ -62,7 +62,8 @@ export function QaLinkedInLink() {
 }
 
 /**
- * `[[contact]]`, `[[projects]]`, `[[blogs]]`, `[[skills]]` — jumps to the
+ * `[[contact]]`, `[[services]]`, `[[pricing]]`, `[[projects]]`, `[[blogs]]`,
+ * `[[skills]]`: jumps to the
  * section, however the surrounding experience gets there.
  */
 export function QaSectionLink({ section }: { section: QaSection }) {

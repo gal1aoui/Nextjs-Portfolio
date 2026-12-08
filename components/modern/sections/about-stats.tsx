@@ -38,7 +38,9 @@ export default function AboutStats({ lng }: { lng: AppLanguage }) {
   const bioRef = useRef<HTMLParagraphElement>(null);
   const statsRef = useRef<HTMLDivElement>(null);
 
-  const bio = BIO_KEYS.map((key) => t(key))
+  const bio = BIO_KEYS.map((key) =>
+    t(key, { years: siteConfig.yearsOfExperience }),
+  )
     .join(" ")
     .replace(/\s+,/g, ",");
 

@@ -1,9 +1,14 @@
 /**
- * Optimizes project cover images: converts any image dropped into
- * public/projects/<id>/ (image.png, cover.png, cover.jpg, ...) into a
- * 1280px-wide cover.webp (q80) and removes the source file. Re-compresses an
- * oversized cover.webp in place. Uses the sharp that ships with Next — no
- * extra dependency.
+ * Optimizes project images in public/projects/<id>/ and removes the sources:
+ *
+ * - desktop.png|jpg  -> desktop.webp (1280px wide, laptop mockup screen) and a
+ *                       fresh cover.webp (1280x720, top-anchored crop)
+ * - mobile.png|jpg   -> mobile.webp (540px wide, phone mockup screen)
+ * - image.png|jpg|webp, cover.png|jpg -> cover.webp (1280px wide), for
+ *                       projects that only have a single cover image
+ *
+ * An oversized cover.webp is re-compressed in place. Uses the sharp that ships
+ * with Next, so no extra dependency.
  *
  * Usage: npm run covers:optimize
  */
@@ -13,8 +18,11 @@ import path from "node:path";
 import sharp from "sharp";
 
 const root = path.resolve("public/projects");
-const MAX_WIDTH = 1280;
-const SOURCE_NAMES = [
+const COVER_WIDTH = 1280;
+const COVER_HEIGHT = 720;
+const DESKTOP_WIDTH = 1280;
+const MOBILE_WIDTH = 540;
+const COVER_SOURCES = [
   "image.png",
   "image.jpg",
   "image.webp",
@@ -22,62 +30,105 @@ const SOURCE_NAMES = [
   "cover.jpg",
 ];
 
+const exists = (file) =>
+  stat(file).then(
+    () => true,
+    () => false,
+  );
+
+async function firstExisting(dir, names) {
+  for (const name of names) {
+    const candidate = path.join(dir, name);
+
+    if (await exists(candidate)) return candidate;
+  }
+
+  return null;
+}
+
+/** Writes through a temp file so a failed encode never clobbers the target. */
+async function writeWebp(pipeline, target) {
+  const tmp = `${target}.tmp.webp`;
+
+  await pipeline.webp({ quality: 80 }).toFile(tmp);
+  if (await exists(target)) await unlink(target);
+  await rename(tmp, target);
+
+  return (await stat(target)).size;
+}
+
+const kb = (bytes) => `${Math.round(bytes / 1024)}KB`;
+
 for (const entry of await readdir(root, { withFileTypes: true })) {
   if (!entry.isDirectory()) continue;
 
   const dir = path.join(root, entry.name);
-  const target = path.join(dir, "cover.webp");
+  const cover = path.join(dir, "cover.webp");
+  const desktopSource = await firstExisting(dir, ["desktop.png", "desktop.jpg"]);
+  const mobileSource = await firstExisting(dir, ["mobile.png", "mobile.jpg"]);
 
-  const exists = (file) =>
-    stat(file).then(
-      () => true,
-      () => false,
+  if (desktopSource) {
+    const desktopSize = await writeWebp(
+      sharp(desktopSource).resize({
+        width: DESKTOP_WIDTH,
+        withoutEnlargement: true,
+      }),
+      path.join(dir, "desktop.webp"),
+    );
+    const coverSize = await writeWebp(
+      sharp(desktopSource)
+        .resize(COVER_WIDTH, COVER_HEIGHT, { fit: "cover", position: "top" })
+        .flatten({ background: "#ffffff" }),
+      cover,
     );
 
-  let source = null;
-
-  for (const name of SOURCE_NAMES) {
-    const candidate = path.join(dir, name);
-
-    if (await exists(candidate)) {
-      source = candidate;
-      break;
-    }
+    await unlink(desktopSource);
+    console.log(
+      `${entry.name}: desktop.webp ${kb(desktopSize)}, cover.webp ${kb(coverSize)}`,
+    );
   }
 
-  const hasTarget = await exists(target);
+  if (mobileSource) {
+    const mobileSize = await writeWebp(
+      sharp(mobileSource).resize({
+        width: MOBILE_WIDTH,
+        withoutEnlargement: true,
+      }),
+      path.join(dir, "mobile.webp"),
+    );
 
-  if (!source && !hasTarget) continue;
+    await unlink(mobileSource);
+    console.log(`${entry.name}: mobile.webp ${kb(mobileSize)}`);
+  }
+
+  if (desktopSource) continue;
+
+  let source = await firstExisting(dir, COVER_SOURCES);
+  const hasCover = await exists(cover);
+
+  if (!source && !hasCover) continue;
 
   if (!source) {
     // Only cover.webp present: re-compress it if it looks unoptimized.
-    const metadata = await sharp(target).metadata();
-    const { size } = await stat(target);
+    const metadata = await sharp(cover).metadata();
+    const { size } = await stat(cover);
 
-    if ((metadata.width ?? 0) <= MAX_WIDTH && size < 250 * 1024) {
-      console.log(`${entry.name}: already optimized, skipped`);
+    if ((metadata.width ?? 0) <= COVER_WIDTH && size < 250 * 1024) {
+      if (!mobileSource) console.log(`${entry.name}: already optimized`);
       continue;
     }
-    source = target;
+    source = cover;
   }
 
   const { size: before } = await stat(source);
-  const tmp = path.join(dir, "cover.tmp.webp");
-
-  await sharp(source)
-    .resize({ width: MAX_WIDTH, withoutEnlargement: true })
-    .flatten({ background: "#ffffff" })
-    .webp({ quality: 80 })
-    .toFile(tmp);
-
-  if (source !== target) await unlink(source);
-  if (hasTarget && source !== target) await unlink(target);
-  await rename(tmp, target);
-
-  const { size: after } = await stat(target);
-
-  console.log(
-    `${entry.name}: ${Math.round(before / 1024)}KB -> ${Math.round(after / 1024)}KB webp`,
+  const after = await writeWebp(
+    sharp(source)
+      .resize({ width: COVER_WIDTH, withoutEnlargement: true })
+      .flatten({ background: "#ffffff" }),
+    cover,
   );
+
+  if (source !== cover) await unlink(source);
+  console.log(`${entry.name}: ${kb(before)} -> ${kb(after)} cover.webp`);
 }
 console.log("Done.");

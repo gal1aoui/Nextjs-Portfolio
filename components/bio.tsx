@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { RoughNotation, RoughNotationGroup } from "react-rough-notation";
 import { motion } from "framer-motion";
 
+import { siteConfig } from "@/config/site";
 import { useTranslation } from "@/i18n/client";
 import useWindowWidth from "@/hooks/useWindowWidth";
 
@@ -21,6 +22,9 @@ export default function Bio() {
   }, [windowWidth]);
 
   const notationDelay = 0.7;
+  // Box, circle, highlight and brackets wrap the bounding rect of their text:
+  // a phrase that broke across two lines would get one shape around both.
+  const oneLine = "whitespace-nowrap";
 
   return (
     <motion.h2
@@ -32,7 +36,7 @@ export default function Bio() {
     >
       <RoughNotationGroup show={roughNotationStarted}>
         <RoughNotation color="#FFD41D" strokeWidth={2} type="highlight">
-          {t("bio.highlightRole")}
+          <span className={oneLine}>{t("bio.highlightRole")}</span>
         </RoughNotation>{" "}
         {t("bio.beforeSpecialization")}{" "}
         <RoughNotation
@@ -41,7 +45,7 @@ export default function Bio() {
           strokeWidth={8}
           type="box"
         >
-          {t("bio.specialization")}
+          <span className={oneLine}>{t("bio.specialization")}</span>
         </RoughNotation>{" "}
         {t("bio.beforeExperience")}{" "}
         <RoughNotation
@@ -52,7 +56,9 @@ export default function Bio() {
           strokeWidth={4}
           type="bracket"
         >
-          {t("bio.experience")}
+          <span className={oneLine}>
+            {t("bio.experience", { years: siteConfig.yearsOfExperience })}
+          </span>
         </RoughNotation>{" "}
         {t("bio.beforePerformance")}{" "}
         <RoughNotation
@@ -82,7 +88,7 @@ export default function Bio() {
           strokeWidth={4}
           type="circle"
         >
-          {t("bio.backend")}
+          <span className={oneLine}>{t("bio.backend")}</span>
         </RoughNotation>{" "}
         {t("bio.afterBackend")}
       </RoughNotationGroup>

@@ -4,7 +4,7 @@ import NextLink from "next/link";
 import { useRef } from "react";
 import { Chip } from "@heroui/chip";
 
-import { getBlogs } from "@/components/blogs/blogs-data";
+import type { BlogSummary } from "@/components/blogs/blogs-data";
 import { useTranslation } from "@/i18n/client";
 import { localizePath } from "@/i18n/routing";
 import type { AppLanguage } from "@/i18n/settings";
@@ -12,12 +12,16 @@ import { trackModernBlogTeaserClick } from "@/lib/analytics";
 
 import { ANY_MOTION_MEDIA, gsap, useGSAP } from "../gsap/gsap-config";
 
-export default function BlogTeaser({ lng }: { lng: AppLanguage }) {
+export default function BlogTeaser({
+  lng,
+  blog,
+}: {
+  lng: AppLanguage;
+  blog?: BlogSummary;
+}) {
   const { t: tModern } = useTranslation("modern");
   const sectionRef = useRef<HTMLElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
-
-  const [blog] = getBlogs(lng);
 
   useGSAP(
     () => {
@@ -83,7 +87,7 @@ export default function BlogTeaser({ lng }: { lng: AppLanguage }) {
           <NextLink
             className="mt-8 inline-flex items-center gap-2 rounded-full border border-default-300 px-5 py-2.5 text-sm font-medium transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
             data-cursor="hover"
-            href={localizePath(lng, `/blogs/${blog.id}`)}
+            href={localizePath(lng, `/blogs/${blog.slug}`)}
             onClick={() => trackModernBlogTeaserClick(blog.id)}
           >
             {tModern("blog.readPost")}

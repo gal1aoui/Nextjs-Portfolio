@@ -22,7 +22,7 @@ import {
 import { ExternalLinkIcon, GithubIcon, ProjectsIcon } from "../icons";
 
 import { Project, categoryColors, statusColors } from "./data";
-import ProjectCover from "./project-cover";
+import DeviceMockup from "./device-mockup";
 
 interface ProjectDrawerProps {
   project: Project | null;
@@ -68,10 +68,13 @@ export default function ProjectDrawer({
                 initial={{ opacity: 0, scale: 0.97 }}
                 transition={{ delay: 0.05 }}
               >
-                <ProjectCover
+                <DeviceMockup
                   className="rounded-2xl"
                   project={project}
-                  sizes="(max-width: 640px) 100vw, 512px"
+                  sizes={{
+                    desktop: "(max-width: 640px) 70vw, 360px",
+                    mobile: "(max-width: 640px) 22vw, 110px",
+                  }}
                 />
               </motion.div>
 
@@ -107,6 +110,28 @@ export default function ProjectDrawer({
                   >
                     {project.role}
                   </motion.p>
+                  {project.collaborators?.length ? (
+                    <p className="mb-2 text-sm text-default-500">
+                      {t("credits.builtWith")}{" "}
+                      {project.collaborators.map((person, i) => (
+                        <span key={person.name}>
+                          {i > 0 ? ", " : null}
+                          {person.url ? (
+                            <Link
+                              isExternal
+                              className="text-sm"
+                              href={person.url}
+                              underline="hover"
+                            >
+                              {person.name}
+                            </Link>
+                          ) : (
+                            person.name
+                          )}
+                        </span>
+                      ))}
+                    </p>
+                  ) : null}
                   <motion.div
                     animate={{ y: 0, opacity: 1 }}
                     className="flex flex-wrap gap-1.5"

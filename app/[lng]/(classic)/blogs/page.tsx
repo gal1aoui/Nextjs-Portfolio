@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import BlogsPage from "@/components/blogs/blogs-page";
-import { getBlogs } from "@/components/blogs/blogs-data";
+import { getBlogSummaries } from "@/components/blogs/blogs-data";
 import { buildLanguageAlternates } from "@/i18n/routing";
 import { getTranslator } from "@/i18n/server";
 import { isLanguage } from "@/i18n/settings";
@@ -38,5 +38,5 @@ export default async function BlogsRoute({
     notFound();
   }
 
-  return <BlogsPage blogs={getBlogs(lng)} />;
+  return <BlogsPage blogs={getBlogSummaries(lng)} />;
 }
