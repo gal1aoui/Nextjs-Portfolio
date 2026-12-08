@@ -49,6 +49,18 @@ html.custom-cursor * {
     cursor: none !important;
 }
 
+/* Each estimator question slides in as the previous one leaves. */
+@keyframes estimator-step-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 /* Progress line of the classic/modern transition. */
 @keyframes mode-progress {
     from {

@@ -50,7 +50,9 @@ export default function Introduction() {
       <Roles />
       <Bio />
       <div className="flex flex-col md:flex-row mx-auto md:mx-0 gap-12 my-6 justify-between">
-        <div className="flex gap-12">
+        {/* Wraps on phones: side by side with gap-12 the two buttons are
+            wider than a 390px screen and pushed the whole page sideways. */}
+        <div className="flex flex-wrap justify-center gap-3 sm:gap-12">
           <Tooltip closeDelay={2000} content={t("intro.contactTooltip")}>
             <Button
               endContent={<RelatedContactIcon size={18} />}

@@ -11,7 +11,7 @@ export const mvpDevelopmentCostPost: BlogPost = {
     subtitle:
       "Real price ranges by approach, what drives the budget, how long it takes and how to cut scope without ruining the test.",
     description:
-      "How much does an MVP cost? From EUR 6,000 with a freelancer to $25,000 to $90,000 with an agency. Price ranges, timelines and the costs people forget.",
+      "How much does an MVP cost? From EUR 4,200 with a freelancer to $25,000 to $90,000 with an agency. Price ranges, timelines and the costs people forget.",
     readingTime: "9 min read",
     keywords: [
       "mvp development cost",
@@ -21,7 +21,7 @@ export const mvpDevelopmentCostPost: BlogPost = {
       "ai mvp development",
       "how long does it take to build an mvp",
     ],
-    content: `An MVP usually costs from about EUR 6,000 (about $6,600) when a freelance developer builds it, and from $25,000 to $90,000 when an agency does. Clickable prototypes and no-code tests can come in under $10,000, while AI-heavy or regulated products often pass $100,000. So "how much does an MVP cost" has no single answer: the price follows the scope, not the label.
+    content: `An MVP usually costs from about EUR 4,200 (about $4,600) when a freelance developer builds it, and from $25,000 to $90,000 when an agency does. Clickable prototypes and no-code tests can come in under $10,000, while AI-heavy or regulated products often pass $100,000. So "how much does an MVP cost" has no single answer: the price follows the scope, not the label.
 
 This guide breaks down MVP development cost by approach, shows what pushes the number up, how long the build takes and which costs people forget. I am Achref Gallaoui, a freelance full-stack developer, so I will also tell you plainly when a cheaper route is the better one.
 
@@ -42,7 +42,7 @@ MVP development services come in four shapes, and the budgets are far apart. The
 | Approach | Budget | Typical timeline | Best for |
 |---|---|---|---|
 | No-code or clickable prototype | Under $10,000 to $20,000 | 1 to 4 weeks | Testing one assumption |
-| Lean freelancer MVP | From EUR 6,000 (about $6,600) | 4 to 8 weeks | One core workflow with real users |
+| Lean freelancer MVP | From EUR 4,200 (about $4,600) | 4 to 8 weeks | One core workflow with real users |
 | Agency MVP | $25,000 to $90,000 | 3 to 6 months | Funded teams that want a studio |
 | Complex AI or regulated MVP | $80,000 to $250,000+ | 6 months or more | Health, finance, heavy AI, many integrations |
 
@@ -96,7 +96,7 @@ AI MVP development usually means a chat assistant, answers drawn from your own d
 
 The extra work is mostly invisible: preparing your data, making answers point to their source, testing against real questions, adding guardrails for wrong or risky answers and paying for usage that grows with every request. That usage cost is a running expense, not a one-time one.
 
-My advice is simple. If AI is the reason people will pay, build the MVP around it. If it is a nice extra, ship the workflow first and add AI once users show you where it helps. A standalone AI agent or chatbot starts at EUR 3,000 with me, see [AI services](/services#ai).
+My advice is simple. If AI is the reason people will pay, build the MVP around it. If it is a nice extra, ship the workflow first and add AI once users show you where it helps. A standalone AI agent or chatbot starts at EUR 2,100 with me, see [AI services](/services#ai).
 
 ## Costs people forget
 
@@ -108,13 +108,13 @@ The build is not the whole budget. Plan for these as well:
 - **Analytics and error monitoring:** without them you cannot tell whether the test worked.
 - **App store fees (if mobile):** Apple Developer Program is 99 USD a year and Google Play is a one-time 25 USD registration.
 - **AI usage fees:** charged per request, so they grow with your users.
-- **Maintenance:** security updates, backups and fixes. My [Care plan](/pricing#care-plans) is EUR 150 a month.
+- **Maintenance:** security updates, backups and fixes. My [Care plan](/pricing#care-plans) is EUR 105 a month.
 
 Keep a reserve as well. The first real users will always ask for something you did not plan, and a small part of the budget left unspent until they have tried the product is a sound habit. It is better to fix what users actually hit than to guess before launch.
 
 ## What my MVP package includes
 
-My MVP package starts at EUR 6,000 (about $6,600) and takes 4 to 8 weeks. It is a web app with user accounts and the core features of one workflow. You work with me directly, from the first call to launch.
+My MVP package starts at EUR 4,200 (about $4,600) and takes 4 to 8 weeks. It is a web app with user accounts and the core features of one workflow. You work with me directly, from the first call to launch.
 
 In practice that covers:
 
@@ -137,7 +137,7 @@ If the range fits your budget, book a call and bring your one-sentence workflow.
       {
         question: "How much does an MVP cost?",
         answer:
-          "A freelance-built MVP starts around EUR 6,000 (about $6,600) for one core workflow with real accounts. Agency quotes commonly run from $25,000 to $90,000, and complex AI or regulated MVPs can pass $100,000. The scope, integrations and payments decide where you land.",
+          "A freelance-built MVP starts around EUR 4,200 (about $4,600) for one core workflow with real accounts. Agency quotes commonly run from $25,000 to $90,000, and complex AI or regulated MVPs can pass $100,000. The scope, integrations and payments decide where you land.",
       },
       {
         question: "How long should it take to build an MVP?",
@@ -152,7 +152,7 @@ If the range fits your budget, book a call and bring your one-sentence workflow.
       {
         question: "Can I build an MVP for under $10,000?",
         answer:
-          "Yes, if you keep the scope tight. A no-code build or a clickable prototype can stay under $10,000, and a lean custom build starts at EUR 6,000 (about $6,600) with me. Payments, many integrations and compliance quickly push the price above that.",
+          "Yes, if you keep the scope tight. A no-code build or a clickable prototype can stay under $10,000, and a lean custom build starts at EUR 4,200 (about $4,600) with me. Payments, many integrations and compliance quickly push the price above that.",
       },
       {
         question: "How do I build an MVP with AI?",
@@ -168,7 +168,7 @@ If the range fits your budget, book a call and bring your one-sentence workflow.
     subtitle:
       "Les prix réels selon l'approche, ce qui fait varier le budget, les délais et comment réduire le périmètre sans fausser le test.",
     description:
-      "Combien coûte un MVP ? À partir de 6 000 € avec un freelance, 25 000 à 90 000 $ en agence. Coût de développement d'un MVP, délais et frais à ne pas oublier.",
+      "Combien coûte un MVP ? À partir de 4 200 € avec un freelance, 25 000 à 90 000 $ en agence. Coût de développement d'un MVP, délais et frais à ne pas oublier.",
     readingTime: "9 min de lecture",
     keywords: [
       "coût développement MVP",
@@ -177,7 +177,7 @@ If the range fits your budget, book a call and bring your one-sentence workflow.
       "création mvp",
       "prix mvp application",
     ],
-    content: `Un MVP coûte en général à partir de 6 000 € (environ 5 700 CHF ou 9 300 CAD) avec un développeur freelance, et de 25 000 à 90 000 dollars en agence. Un prototype cliquable ou un test sans code peut rester sous 10 000 dollars, alors qu'un produit réglementé ou très chargé en IA dépasse souvent 100 000 dollars. Pour savoir **combien coûte un MVP**, il faut donc regarder le périmètre, pas l'étiquette.
+    content: `Un MVP coûte en général à partir de 4 200 € (environ 4 000 CHF ou 6 500 CAD) avec un développeur freelance, et de 25 000 à 90 000 dollars en agence. Un prototype cliquable ou un test sans code peut rester sous 10 000 dollars, alors qu'un produit réglementé ou très chargé en IA dépasse souvent 100 000 dollars. Pour savoir **combien coûte un MVP**, il faut donc regarder le périmètre, pas l'étiquette.
 
 Ce guide détaille le coût du développement d'un MVP selon l'approche, ce qui fait monter le prix, les délais et les frais oubliés. Je suis Achref Gallaoui, développeur full-stack freelance : je vous dis aussi quand une solution moins chère est le meilleur choix.
 
@@ -198,7 +198,7 @@ Le développement d'un MVP peut se faire de quatre façons, avec des budgets tr�
 | Approche | Budget | Délai habituel | Idéal pour |
 |---|---|---|---|
 | Prototype cliquable ou sans code | Moins de 10 000 à 20 000 $ | 1 à 4 semaines | Tester une hypothèse |
-| MVP freelance allégé | À partir de 6 000 € | 4 à 8 semaines | Un parcours essentiel avec de vrais utilisateurs |
+| MVP freelance allégé | À partir de 4 200 € | 4 à 8 semaines | Un parcours essentiel avec de vrais utilisateurs |
 | MVP en agence | 25 000 à 90 000 $ | 3 à 6 mois | Équipes financées qui veulent un studio |
 | MVP complexe, IA ou réglementé | 80 000 à 250 000 $ et plus | 6 mois ou plus | Santé, finance, IA lourde, nombreuses intégrations |
 
@@ -254,7 +254,7 @@ Un MVP avec de l'IA, c'est le plus souvent un assistant conversationnel, des ré
 
 Le travail supplémentaire est surtout invisible : préparer vos données, faire pointer chaque réponse vers sa source, tester sur de vraies questions, poser des garde-fous contre les réponses fausses, et payer une consommation qui augmente à chaque requête. Ce coût d'usage est récurrent, pas ponctuel.
 
-Mon conseil est simple. Si l'IA est la raison pour laquelle on vous paiera, construisez le MVP autour d'elle. Si c'est un plus, lancez d'abord le parcours principal et ajoutez l'IA quand vos utilisateurs vous montrent où elle aide. Un agent IA ou un chatbot seul démarre à 3 000 € chez moi, voir les [services IA](/services#ai).
+Mon conseil est simple. Si l'IA est la raison pour laquelle on vous paiera, construisez le MVP autour d'elle. Si c'est un plus, lancez d'abord le parcours principal et ajoutez l'IA quand vos utilisateurs vous montrent où elle aide. Un agent IA ou un chatbot seul démarre à 2 100 € chez moi, voir les [services IA](/services#ai).
 
 ## Les coûts qu'on oublie
 
@@ -266,13 +266,13 @@ Le développement n'est pas tout le budget. Prévoyez aussi :
 - **Les statistiques et la surveillance des erreurs :** sans elles, impossible de savoir si le test a fonctionné.
 - **Les frais de boutiques d'applications (si mobile) :** le programme Apple Developer coûte 99 USD par an et Google Play demande une inscription unique de 25 USD.
 - **La consommation d'IA :** facturée à la requête, donc elle augmente avec vos utilisateurs.
-- **La maintenance :** mises à jour de sécurité, sauvegardes et corrections. Mon [forfait Care](/pricing#care-plans) est à 150 € par mois.
+- **La maintenance :** mises à jour de sécurité, sauvegardes et corrections. Mon [forfait Care](/pricing#care-plans) est à 105 € par mois.
 
 Gardez aussi une réserve. Les premiers vrais utilisateurs demandent toujours quelque chose que vous n'aviez pas prévu, et laisser une petite part du budget de côté jusqu'à ce qu'ils aient essayé le produit est une bonne habitude.
 
 ## Ce que comprend mon offre MVP
 
-Mon offre MVP démarre à 6 000 € (environ 5 700 CHF) et dure de 4 à 8 semaines. C'est une application web avec des comptes utilisateurs et les fonctionnalités essentielles d'un seul parcours. Vous travaillez directement avec moi, du premier appel au lancement.
+Mon offre MVP démarre à 4 200 € (environ 4 000 CHF) et dure de 4 à 8 semaines. C'est une application web avec des comptes utilisateurs et les fonctionnalités essentielles d'un seul parcours. Vous travaillez directement avec moi, du premier appel au lancement.
 
 Concrètement, cela couvre :
 
@@ -295,7 +295,7 @@ Si la fourchette correspond à votre budget, réservez un appel et venez avec vo
       {
         question: "Combien coûte un MVP ?",
         answer:
-          "Un MVP réalisé par un freelance démarre autour de 6 000 € pour un parcours essentiel avec de vrais comptes. Les devis d'agence tournent couramment entre 25 000 et 90 000 dollars, et un MVP complexe, avec IA ou réglementé, peut dépasser 100 000 dollars. Le périmètre, les intégrations et les paiements décident du montant final.",
+          "Un MVP réalisé par un freelance démarre autour de 4 200 € pour un parcours essentiel avec de vrais comptes. Les devis d'agence tournent couramment entre 25 000 et 90 000 dollars, et un MVP complexe, avec IA ou réglementé, peut dépasser 100 000 dollars. Le périmètre, les intégrations et les paiements décident du montant final.",
       },
       {
         question: "Combien de temps faut-il pour créer un MVP ?",
@@ -310,7 +310,7 @@ Si la fourchette correspond à votre budget, réservez un appel et venez avec vo
       {
         question: "Peut-on créer un MVP pour moins de 10 000 dollars ?",
         answer:
-          "Oui, si le périmètre reste serré. Une version sans code ou un prototype cliquable peut rester sous 10 000 dollars, et un développement sur mesure allégé démarre à 6 000 € chez moi. Les paiements, les nombreuses intégrations et la conformité font vite dépasser ce montant.",
+          "Oui, si le périmètre reste serré. Une version sans code ou un prototype cliquable peut rester sous 10 000 dollars, et un développement sur mesure allégé démarre à 4 200 € chez moi. Les paiements, les nombreuses intégrations et la conformité font vite dépasser ce montant.",
       },
       {
         question: "Peut-on créer un MVP avec l'IA ?",

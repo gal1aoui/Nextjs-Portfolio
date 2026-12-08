@@ -6,8 +6,10 @@ import {
   carePlans,
   DAY_RATE_EUR,
   estimateProject,
+  formatPrice,
   HOURLY_RATE_EUR,
   packages,
+  priceLocale,
   serviceIds,
   serviceStartingPrices,
   type ProjectKind,
@@ -23,6 +25,14 @@ const promptCache = new Map<AppLanguage, string>();
 /** The services and pricing copy, read directly so the prompt stays sync. */
 const servicesCopy = { en: servicesEn, fr: servicesFr };
 
+/** Tunisian dinar prices, already formatted for the answer language. */
+interface LocalPrices {
+  launch: string;
+  mvp: string;
+  care: string;
+  day: string;
+}
+
 interface FactLabels {
   from: string;
   perMonth: string;
@@ -34,7 +44,7 @@ interface FactLabels {
   includes: string;
   rates: (day: string, hour: string) => string;
   estimatorInputs: string;
-  currencies: string;
+  currencies: (local: LocalPrices) => string;
   startProject: string;
 }
 
@@ -57,8 +67,8 @@ const factLabels: Record<AppLanguage, FactLabels> = {
       `Day rate: ${day}. Hourly rate: ${hour}, for ongoing work outside a care plan.`,
     estimatorInputs:
       "The range depends on the type of project, its size, the features, the extras, the number of languages and any companion app.",
-    currencies:
-      "Prices on the site can be shown in EUR, USD, GBP, CHF or CAD. The amounts in these facts are in euros.",
+    currencies: (local) =>
+      `Prices on the site can be shown in EUR, USD, GBP, CHF, CAD or TND. The amounts in these facts are in euros. Clients based in Tunisia get local prices in Tunisian dinars (TND), set for the Tunisian market: Launch from ${local.launch}, MVP from ${local.mvp}, Care from ${local.care} per month, day rate ${local.day}.`,
     startProject: "How to start a project: the project form on the site.",
   },
   fr: {
@@ -75,8 +85,8 @@ const factLabels: Record<AppLanguage, FactLabels> = {
       `TJM : ${day}. Taux horaire : ${hour}, pour le travail continu hors contrat de maintenance.`,
     estimatorInputs:
       "La fourchette dépend du type de projet, de sa taille, des fonctionnalités, des options, du nombre de langues et des applications complémentaires.",
-    currencies:
-      "Les prix du site peuvent s'afficher en EUR, USD, GBP, CHF ou CAD. Les montants de ces faits sont en euros.",
+    currencies: (local) =>
+      `Les prix du site peuvent s'afficher en EUR, USD, GBP, CHF, CAD ou TND. Les montants de ces faits sont en euros. Les clients basés en Tunisie ont des prix locaux en dinars tunisiens (TND), fixés pour le marché tunisien : Lancement à partir de ${local.launch}, MVP à partir de ${local.mvp}, Essentiel à ${local.care} par mois, TJM de ${local.day}.`,
     startProject:
       "Pour démarrer un projet : le formulaire de projet sur le site.",
   },
@@ -94,6 +104,23 @@ function eur(amount: number, language: AppLanguage) {
     currency: "EUR",
     maximumFractionDigits: 0,
   }).format(amount);
+}
+
+function dinars(amount: number, language: AppLanguage) {
+  return formatPrice(amount, "TND", priceLocale(language, "TND"));
+}
+
+function localPrices(language: AppLanguage): LocalPrices {
+  const fromEur = (id: string) =>
+    packages.find((pack) => pack.id === id)?.fromEur ?? 0;
+  const careEur = carePlans.find((plan) => plan.id === "care")?.monthlyEur ?? 0;
+
+  return {
+    launch: dinars(fromEur("launch"), language),
+    mvp: dinars(fromEur("mvp"), language),
+    care: dinars(careEur, language),
+    day: dinars(DAY_RATE_EUR, language),
+  };
 }
 
 function withYears(text: string) {
@@ -201,7 +228,7 @@ function serializeTerms(language: AppLanguage) {
     `- ${label.rates(eur(DAY_RATE_EUR, language), eur(HOURLY_RATE_EUR, language))}`,
     `- ${copy.pricing.thirdParty}`,
     `- ${copy.estimator.subtitle} ${label.estimatorInputs} ${rush.label}: ${rush.hint}.`,
-    `- ${label.currencies}`,
+    `- ${label.currencies(localPrices(language))}`,
   ].join("\n");
 }
 

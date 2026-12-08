@@ -95,7 +95,7 @@ const recruiterQaByLanguage: Record<AppLanguage, RecruiterQuestion[]> = {
       question: "Who are you, and what do you do?",
       answers: [
         `I am Achref Gallaoui, a freelance full-stack developer with ${years}+ years of production experience. I design, build, launch and maintain web apps, mobile and desktop apps, AI agents and websites for startups and small businesses. [[services]]`,
-        "I build web, mobile and AI products for clients in Europe, the US and Canada, and I run products of my own, such as Octopora and 9hiwa. That is why I design for what happens after launch. [[projects]]",
+        "I build web, mobile and AI products for clients in Europe, the US, Canada and Tunisia, and I run products of my own, such as Octopora and 9hiwa. That is why I design for what happens after launch. [[projects]]",
         `You work directly with me, from the first call to maintenance, with no account managers and no hand-offs. I have been shipping software to production for ${years}+ years. [[services]] [[resume]]`,
       ],
     },
@@ -157,8 +157,8 @@ const recruiterQaByLanguage: Record<AppLanguage, RecruiterQuestion[]> = {
       id: "location",
       question: "Where are you based?",
       answers: [
-        "I am based in Tunisia and work remotely with clients in Europe, the US and Canada. My working day (UTC+1) overlaps fully with European business hours and with mornings in North America.",
-        "In Tunisia, on UTC+1. I work in English and French, for calls, documents and the product itself, and I can invoice in EUR, USD, GBP, CHF or CAD. [[contact]]",
+        "I am based in Tunisia, where clients get local prices in dinars, and I work remotely with clients in Europe, the US and Canada. My working day (UTC+1) overlaps fully with European business hours and with mornings in North America.",
+        "In Tunisia, on UTC+1. I work in English and French, for calls, documents and the product itself, and I can invoice in EUR, USD, GBP, CHF, CAD or TND. [[contact]]",
         "I work remotely from Tunisia, with a lower cost base than London, Paris or New York, and the same stack and standards. [[pricing]]",
       ],
     },
@@ -214,7 +214,7 @@ const recruiterQaByLanguage: Record<AppLanguage, RecruiterQuestion[]> = {
       question: "Qui êtes-vous et que faites-vous ?",
       answers: [
         `Je suis Achref Gallaoui, développeur full stack freelance avec plus de ${years} ans d'expérience en production. Je conçois, développe, mets en ligne et maintiens des applications web, mobiles et desktop, des agents IA et des sites pour des startups et des petites entreprises. [[services]]`,
-        "Je développe des produits web, mobiles et IA pour des clients en Europe, aux États-Unis et au Canada, et je gère mes propres produits, comme Octopora et 9hiwa. C'est pourquoi je conçois en pensant à l'après-lancement. [[projects]]",
+        "Je développe des produits web, mobiles et IA pour des clients en Tunisie, en Europe, aux États-Unis et au Canada, et je gère mes propres produits, comme Octopora et 9hiwa. C'est pourquoi je conçois en pensant à l'après-lancement. [[projects]]",
         `Vous travaillez directement avec moi, du premier appel à la maintenance, sans intermédiaire ni passage de relais. Je mets du code en production depuis plus de ${years} ans. [[services]] [[resume]]`,
       ],
     },
@@ -276,8 +276,8 @@ const recruiterQaByLanguage: Record<AppLanguage, RecruiterQuestion[]> = {
       id: "location",
       question: "Où êtes-vous basé ?",
       answers: [
-        "Je suis basé en Tunisie et je travaille à distance avec des clients en France, en Suisse, en Belgique, au Canada et aux États-Unis. Ma journée de travail (UTC+1) correspond aux horaires européens et recoupe les matinées nord-américaines.",
-        "En Tunisie, sur le fuseau UTC+1. Je travaille en français et en anglais, pour les échanges, les documents et le produit lui-même, et je peux facturer en EUR, USD, GBP, CHF ou CAD. [[contact]]",
+        "Je suis basé en Tunisie, où les clients ont des prix locaux en dinars, et je travaille à distance avec des clients en France, en Suisse, en Belgique, au Canada et aux États-Unis. Ma journée de travail (UTC+1) correspond aux horaires européens et recoupe les matinées nord-américaines.",
+        "En Tunisie, sur le fuseau UTC+1. Je travaille en français et en anglais, pour les échanges, les documents et le produit lui-même, et je peux facturer en EUR, USD, GBP, CHF, CAD ou TND. [[contact]]",
         "Je travaille à distance depuis la Tunisie, avec des coûts inférieurs à ceux de Paris, Genève ou Montréal, pour la même stack et les mêmes standards. [[pricing]]",
       ],
     },

@@ -3,15 +3,12 @@ import NextLink from "next/link";
 import StartProjectButton from "@/components/contact/start-project-button";
 import CheckIcon from "@/components/services/check-icon";
 import FaqList, { type FaqEntry } from "@/components/services/faq-list";
-import ServiceIcon from "@/components/services/service-icon";
 import { primaryCta, secondaryCta } from "@/components/ui/cta-classes";
 import {
   DAY_RATE_EUR,
   HOURLY_RATE_EUR,
   carePlans,
   packages,
-  serviceIds,
-  serviceStartingPrices,
 } from "@/config/pricing";
 import { localizePath } from "@/i18n/routing";
 import { getTranslator } from "@/i18n/server";
@@ -37,17 +34,32 @@ export default async function PricingPage({ lng }: { lng: AppLanguage }) {
           <p className="mt-5 text-lg leading-relaxed text-default-600 sm:text-xl">
             {t("pricing.subtitle")}
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a className={primaryCta} href="#estimator">
-              {t("hero.primaryCta")}
-            </a>
-            <CurrencySwitcher />
-          </div>
+          <CurrencySwitcher className="mt-8" />
         </header>
+
+        {/* The questionnaire leads: the Services page already lists what I
+            do with a starting price each, so this page answers "what will
+            mine cost" first, then shows the packages it maps to. */}
+        <section
+          aria-labelledby="estimator-title"
+          className="mt-12 scroll-mt-24 sm:mt-16"
+          id="estimator"
+        >
+          <p className="text-sm font-semibold uppercase tracking-wider text-primary">
+            {t("estimator.eyebrow")}
+          </p>
+          <h2 className="mt-2 text-3xl font-bold" id="estimator-title">
+            {t("estimator.title")}
+          </h2>
+          <p className="mb-8 mt-2 max-w-3xl text-default-600">
+            {t("estimator.subtitle")}
+          </p>
+          <Estimator />
+        </section>
 
         <section
           aria-labelledby="packages-title"
-          className="mt-16 scroll-mt-24 sm:mt-20"
+          className="mt-20 scroll-mt-24"
           id="packages"
         >
           <h2 className="text-3xl font-bold" id="packages-title">
@@ -129,23 +141,6 @@ export default async function PricingPage({ lng }: { lng: AppLanguage }) {
         </section>
 
         <section
-          aria-labelledby="estimator-title"
-          className="mt-20 scroll-mt-24"
-          id="estimator"
-        >
-          <p className="text-sm font-semibold uppercase tracking-wider text-primary">
-            {t("estimator.eyebrow")}
-          </p>
-          <h2 className="mt-2 text-3xl font-bold" id="estimator-title">
-            {t("estimator.title")}
-          </h2>
-          <p className="mb-8 mt-2 max-w-3xl text-default-600">
-            {t("estimator.subtitle")}
-          </p>
-          <Estimator />
-        </section>
-
-        <section
           aria-labelledby="care-title"
           className="mt-20 scroll-mt-24"
           id="care-plans"
@@ -216,44 +211,17 @@ export default async function PricingPage({ lng }: { lng: AppLanguage }) {
         </section>
 
         <section
-          aria-labelledby="service-prices-title"
+          aria-labelledby="rates-title"
           className="mt-20 scroll-mt-24"
-          id="service-prices"
+          id="rates"
         >
-          <h2 className="text-3xl font-bold" id="service-prices-title">
-            {t("pricing.servicesTitle")}
+          <h2 className="text-3xl font-bold" id="rates-title">
+            {t("pricing.ratesTitle")}
           </h2>
           <p className="mt-2 max-w-3xl text-default-600">
-            {t("pricing.servicesSubtitle")}
+            {t("pricing.ratesSubtitle")}
           </p>
-          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {serviceIds.map((id) => (
-              <li key={id}>
-                <NextLink
-                  className="flex items-center gap-3 rounded-2xl border border-default-200 p-4 transition-colors hover:border-primary"
-                  href={localizePath(lng, `/services#${id}`)}
-                >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                    <ServiceIcon className="h-5 w-5" id={id} />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block font-semibold leading-snug">
-                      {t(`items.${id}.title`)}
-                    </span>
-                    <span className="block text-sm text-default-500">
-                      {t("common.from")}{" "}
-                      <Price
-                        className="font-semibold text-foreground"
-                        eur={serviceStartingPrices[id]}
-                      />
-                      {id === "maintenance" ? ` ${t("common.perMonth")}` : null}
-                    </span>
-                  </span>
-                </NextLink>
-              </li>
-            ))}
-          </ul>
-          <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-sm">
+          <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-lg">
             <div className="flex gap-2">
               <dt className="text-default-500">{t("pricing.dayRate")}</dt>
               <dd className="font-semibold">
@@ -267,6 +235,12 @@ export default async function PricingPage({ lng }: { lng: AppLanguage }) {
               </dd>
             </div>
           </dl>
+          <NextLink
+            className="mt-4 inline-flex text-sm font-medium text-primary underline-offset-4 hover:underline"
+            href={localizePath(lng, "/services")}
+          >
+            {t("pricing.servicePrices")}
+          </NextLink>
           <div className="mt-6 flex gap-3 rounded-lg bg-default-100/70 p-4 text-sm text-default-600">
             <span
               aria-hidden

@@ -21,7 +21,7 @@ export const websiteMaintenanceServicesCostPost: BlogPost = {
       "web app maintenance",
       "website support services",
     ],
-    content: `Website maintenance services keep a live site secure, updated, backed up and monitored, so it keeps working, converting and ranking. On the market, website maintenance cost typically runs from about $50 to $500 a month for a small or mid-sized business site, and from $750 to $5,000 or more for large e-commerce or corporate sites. My own plans start at EUR 150 a month (about $165) and include hosting, updates, backups, monitoring and 2 hours of changes.
+    content: `Website maintenance services keep a live site secure, updated, backed up and monitored, so it keeps working, converting and ranking. On the market, website maintenance cost typically runs from about $50 to $500 a month for a small or mid-sized business site, and from $750 to $5,000 or more for large e-commerce or corporate sites. My own plans start at EUR 105 a month (about $120) and include hosting, updates, backups, monitoring and 2 hours of changes.
 
 I build and run sites and apps myself, so I know what happens when nobody looks after them. This guide covers what maintenance includes, what breaks without it, what it costs by site type, the three ways to pay, and what to ask a provider before you sign.
 
@@ -77,8 +77,8 @@ Cost depends less on page count than on how much software sits behind the site a
 
 | Site type | Typical market range | My plan that usually fits |
 |---|---|---|
-| Brochure or small business site | $50 to $500 a month | Care, EUR 150 |
-| E-commerce store | $750 to $5,000+ a month | Growth, EUR 450, plus extra hours |
+| Brochure or small business site | $50 to $500 a month | Care, EUR 105 |
+| E-commerce store | $750 to $5,000+ a month | Growth, EUR 315, plus extra hours |
 | Custom web app or SaaS | Quoted by hours or retainer | Growth or Partner |
 
 A few more reference points. Independent providers often charge $50 to $250 or more an hour for fixes and custom work, and annual contracts for mid-sized sites commonly land between $500 and $5,000 or more a year. Domain renewals are usually $10 to $50 a year, and email hosting is extra.
@@ -97,8 +97,8 @@ You can do it yourself, pay a monthly plan, or pay by the hour when something ne
 | Option | Typical cost | Best for | Main risk |
 |---|---|---|---|
 | DIY | Under $100 a month, plus your time | Simple sites, owners who enjoy it | Updates get skipped, nobody watches |
-| Monthly plan | EUR 150 to EUR 1,200 with me | Sites that bring in leads or sales | Paying for hours you do not use |
-| Hourly retainer | From EUR 45 an hour with me | Stable sites that rarely change | Problems found late, slower response |
+| Monthly plan | EUR 105 to EUR 840 with me | Sites that bring in leads or sales | Paying for hours you do not use |
+| Hourly retainer | From EUR 32 an hour with me | Stable sites that rarely change | Problems found late, slower response |
 
 **DIY is a fine answer sometimes.** If your site lives on a hosted website builder that handles updates and security for you, you do not need a plan. Spend the money on content instead.
 
@@ -112,9 +112,9 @@ My [website care plans](/pricing#care-plans) come in three sizes. You work with 
 
 | Plan | Price | What is included |
 |---|---|---|
-| Care | EUR 150 a month (about $165) | Hosting, updates, backups, monitoring, 2 h of changes |
-| Growth | EUR 450 a month (about $500) | Everything in Care, plus 6 h of development, monthly SEO fixes and a report, one new page or post |
-| Partner | EUR 1,200 a month (about $1,300) | Everything in Growth, plus 20 h of development, same-day priority support, a roadmap, one short marketing video a month |
+| Care | EUR 105 a month (about $120) | Hosting, updates, backups, monitoring, 2 h of changes |
+| Growth | EUR 315 a month (about $350) | Everything in Care, plus 6 h of development, monthly SEO fixes and a report, one new page or post |
+| Partner | EUR 840 a month (about $920) | Everything in Growth, plus 20 h of development, same-day priority support, a roadmap, one short marketing video a month |
 
 Care fits a brochure site that needs to stay safe and online. Growth fits a site that should also improve each month. Partner fits a business whose site or app is part of daily operations. The full detail of the [maintenance service](/services#maintenance) is on its own page.
 
@@ -143,7 +143,7 @@ To see numbers for your own project, open the [price estimator](/pricing#estimat
       {
         question: "How much does website maintenance cost?",
         answer:
-          "For a small or mid-sized business site, market prices typically run from about $50 to $500 a month, while large e-commerce or corporate sites can reach $750 to $5,000 or more. My Care plan starts at EUR 150 a month (about $165). DIY upkeep is cheaper in cash but costs your time and carries more risk.",
+          "For a small or mid-sized business site, market prices typically run from about $50 to $500 a month, while large e-commerce or corporate sites can reach $750 to $5,000 or more. My Care plan starts at EUR 105 a month (about $120). DIY upkeep is cheaper in cash but costs your time and carries more risk.",
       },
       {
         question: "How much should I pay someone to maintain my website?",
@@ -185,7 +185,7 @@ To see numbers for your own project, open the [price estimator](/pricing#estimat
       "maintenance application web",
       "devis maintenance site internet",
     ],
-    content: `La maintenance de site internet consiste à garder votre site à jour, sécurisé, sauvegardé et surveillé, pour qu'il continue de fonctionner, de convertir et de bien se classer. Sur le marché, le prix de la maintenance d'un site de PME se situe en général entre 50 et 450 € par mois, et dépasse 700 € par mois pour une boutique en ligne ou un site complexe. Mes formules démarrent à 150 € par mois (environ 140 CHF ou 230 CAD) et comprennent l'hébergement, les mises à jour, les sauvegardes, la supervision et 2 h de modifications.
+    content: `La maintenance de site internet consiste à garder votre site à jour, sécurisé, sauvegardé et surveillé, pour qu'il continue de fonctionner, de convertir et de bien se classer. Sur le marché, le prix de la maintenance d'un site de PME se situe en général entre 50 et 450 € par mois, et dépasse 700 € par mois pour une boutique en ligne ou un site complexe. Mes formules démarrent à 105 € par mois (environ 100 CHF ou 160 CAD) et comprennent l'hébergement, les mises à jour, les sauvegardes, la supervision et 2 h de modifications.
 
 Je conçois et j'exploite moi-même des sites et des applications, je sais donc ce qui arrive quand personne ne s'en occupe. Ce guide détaille ce que couvre un contrat de maintenance de site web, ce qui casse sans entretien, les tarifs par type de site et les points à vérifier avant de signer.
 
@@ -241,8 +241,8 @@ Le prix dépend moins du nombre de pages que de la quantité de logiciel derriè
 
 | Type de site | Fourchette courante du marché | Ma formule en général |
 |---|---|---|
-| Site vitrine ou site de PME | 50 à 450 € par mois environ | Care, 150 € |
-| Boutique en ligne | 700 à 4 500 € et plus par mois | Growth, 450 €, avec des heures en plus |
+| Site vitrine ou site de PME | 50 à 450 € par mois environ | Care, 105 € |
+| Boutique en ligne | 700 à 4 500 € et plus par mois | Growth, 315 €, avec des heures en plus |
 | Application web sur mesure | Au forfait ou en régie | Growth ou Partner |
 
 Pour comparer un tarif de maintenance de site : les prestataires indépendants facturent souvent de 45 à 230 € de l'heure et plus, et les contrats annuels pour un site de taille moyenne tournent couramment autour de 450 à 4 500 € par an. Le domaine et la messagerie sont à part.
@@ -261,8 +261,8 @@ Vous pouvez tout faire vous-même, payer un forfait mensuel, ou payer à l'heure
 | Option | Coût courant | Convient à | Risque principal |
 |---|---|---|---|
 | Soi-même | Moins de 90 € par mois, plus votre temps | Sites simples, propriétaires à l'aise | Mises à jour oubliées, personne ne surveille |
-| Forfait mensuel | 150 à 1 200 € avec moi | Sites qui rapportent des contacts ou des ventes | Payer des heures non utilisées |
-| Régie à l'heure | À partir de 45 € de l'heure avec moi | Sites stables qui changent peu | Problèmes détectés tard, réaction plus lente |
+| Forfait mensuel | 105 à 840 € avec moi | Sites qui rapportent des contacts ou des ventes | Payer des heures non utilisées |
+| Régie à l'heure | À partir de 32 € de l'heure avec moi | Sites stables qui changent peu | Problèmes détectés tard, réaction plus lente |
 
 **Le faire soi-même est parfois la bonne réponse.** Si votre site tourne sur un outil de création en ligne qui gère les mises à jour et la sécurité à votre place, vous n'avez pas besoin de forfait. Investissez plutôt dans le contenu.
 
@@ -276,9 +276,9 @@ Mes [formules de maintenance](/pricing#care-plans) existent en trois tailles. Vo
 
 | Formule | Prix | Ce qui est inclus |
 |---|---|---|
-| Care | 150 € par mois (environ 140 CHF) | Hébergement, mises à jour, sauvegardes, supervision, 2 h de modifications |
-| Growth | 450 € par mois (environ 430 CHF) | Tout Care, plus 6 h de développement, corrections SEO mensuelles et rapport, une nouvelle page ou un article |
-| Partner | 1 200 € par mois (environ 1 150 CHF) | Tout Growth, plus 20 h de développement, support prioritaire le jour même, feuille de route, une courte vidéo marketing par mois |
+| Care | 105 € par mois (environ 100 CHF) | Hébergement, mises à jour, sauvegardes, supervision, 2 h de modifications |
+| Growth | 315 € par mois (environ 300 CHF) | Tout Care, plus 6 h de développement, corrections SEO mensuelles et rapport, une nouvelle page ou un article |
+| Partner | 840 € par mois (environ 800 CHF) | Tout Growth, plus 20 h de développement, support prioritaire le jour même, feuille de route, une courte vidéo marketing par mois |
 
 Care convient à un site vitrine qui doit rester sûr et en ligne. Growth convient à un site qui doit aussi progresser chaque mois. Partner convient à une entreprise dont le site ou l'application fait partie du quotidien. Voir aussi le [service de maintenance](/services#maintenance).
 
@@ -307,7 +307,7 @@ Pour des chiffres sur votre propre projet, ouvrez le [simulateur de prix](/prici
       {
         question: "Combien coûte la maintenance d'un site internet ?",
         answer:
-          "Pour un site de PME, le marché affiche en général entre 50 et 450 € par mois, et 700 à 4 500 € ou plus pour une grande boutique en ligne ou un site d'entreprise. Ma formule Care démarre à 150 € par mois. Faire la maintenance soi-même coûte moins cher en argent, mais prend du temps et expose à plus de risques.",
+          "Pour un site de PME, le marché affiche en général entre 50 et 450 € par mois, et 700 à 4 500 € ou plus pour une grande boutique en ligne ou un site d'entreprise. Ma formule Care démarre à 105 € par mois. Faire la maintenance soi-même coûte moins cher en argent, mais prend du temps et expose à plus de risques.",
       },
       {
         question: "Quel est le tarif d'une maintenance de site internet ?",

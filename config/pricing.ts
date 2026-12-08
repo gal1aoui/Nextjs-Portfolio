@@ -7,7 +7,7 @@
  * the QA assistant's prompt all read it.
  */
 
-export const currencies = ["EUR", "USD", "GBP", "CHF", "CAD"] as const;
+export const currencies = ["EUR", "USD", "GBP", "CHF", "CAD", "TND"] as const;
 
 export type Currency = (typeof currencies)[number];
 
@@ -18,10 +18,20 @@ export const eurRates: Record<Currency, number> = {
   GBP: 0.85,
   CHF: 0.95,
   CAD: 1.55,
+  TND: 3.4,
 };
 
-export const DAY_RATE_EUR = 350;
-export const HOURLY_RATE_EUR = 45;
+/**
+ * Local price level on top of the exchange rate. Clients in Tunisia get
+ * Tunisian market prices, about half of a straight conversion; every other
+ * currency is a plain conversion of the EUR price.
+ */
+export const localPriceLevel: Partial<Record<Currency, number>> = {
+  TND: 0.5,
+};
+
+export const DAY_RATE_EUR = 245;
+export const HOURLY_RATE_EUR = 32;
 
 export function isCurrency(value: string): value is Currency {
   return (currencies as readonly string[]).includes(value);
@@ -29,6 +39,7 @@ export function isCurrency(value: string): value is Currency {
 
 /** Rounds to a figure that reads like a price, not a conversion. */
 export function roundPrice(amount: number) {
+  if (amount < 100) return Math.round(amount / 5) * 5;
   if (amount < 1000) return Math.round(amount / 10) * 10;
   if (amount < 10000) return Math.round(amount / 100) * 100;
   if (amount < 100000) return Math.round(amount / 500) * 500;
@@ -36,8 +47,23 @@ export function roundPrice(amount: number) {
   return Math.round(amount / 1000) * 1000;
 }
 
+/**
+ * EUR amounts are already the published figures, so they pass through as
+ * they are (rounding them turned the EUR 45 hourly rate into EUR 50).
+ */
 export function convertFromEur(amountEur: number, currency: Currency) {
-  return roundPrice(amountEur * eurRates[currency]);
+  if (currency === "EUR") return amountEur;
+
+  return roundPrice(
+    amountEur * eurRates[currency] * (localPriceLevel[currency] ?? 1),
+  );
+}
+
+/** French pages show dinars as "1 800 DT", the way Tunisian sites write it. */
+export function priceLocale(language: string, currency: Currency) {
+  if (language === "fr") return currency === "TND" ? "fr-TN" : "fr-FR";
+
+  return "en-US";
 }
 
 export function formatPrice(
@@ -45,15 +71,19 @@ export function formatPrice(
   currency: Currency,
   locale: string,
 ) {
+  // TND defaults to 3 decimals: without the minimum, older engines throw
+  // because the maximum would sit below it.
   return new Intl.NumberFormat(locale, {
     style: "currency",
     currency,
+    minimumFractionDigits: 0,
     maximumFractionDigits: 0,
   }).format(convertFromEur(amountEur, currency));
 }
 
 /** Best guess from the visitor's time zone, else from their locale. */
 export function guessCurrency(timeZone: string, locale: string): Currency {
+  if (timeZone === "Africa/Tunis") return "TND";
   if (/^Europe\/(London|Belfast|Guernsey|Isle_of_Man|Jersey)$/.test(timeZone)) {
     return "GBP";
   }
@@ -72,6 +102,7 @@ export function guessCurrency(timeZone: string, locale: string): Currency {
   if (/-(US)$/i.test(locale)) return "USD";
   if (/-(GB)$/i.test(locale)) return "GBP";
   if (/-(CH)$/i.test(locale)) return "CHF";
+  if (/-(TN)$/i.test(locale)) return "TND";
 
   return "EUR";
 }
@@ -93,11 +124,15 @@ export interface PricingPackage {
 }
 
 export const packages: PricingPackage[] = [
-  { id: "launch", fromEur: 1500, weeks: [1, 3] },
-  { id: "mvp", fromEur: 6000, weeks: [4, 8], featured: true },
-  { id: "product", fromEur: 15000, weeks: [8, 16] },
-  { id: "scale", fromEur: 30000, weeks: [12, 24], customQuote: true },
+  { id: "launch", fromEur: 1050, weeks: [1, 3] },
+  { id: "mvp", fromEur: 4200, weeks: [4, 8], featured: true },
+  { id: "product", fromEur: 10500, weeks: [8, 16] },
+  { id: "scale", fromEur: 21000, weeks: [12, 24], customQuote: true },
 ];
+
+const packageFromEur = Object.fromEntries(
+  packages.map((pack) => [pack.id, pack.fromEur]),
+) as Record<PackageId, number>;
 
 // --- Care plans -----------------------------------------------------------
 
@@ -114,9 +149,9 @@ export interface CarePlan {
 }
 
 export const carePlans: CarePlan[] = [
-  { id: "care", monthlyEur: 150, hours: 2 },
-  { id: "growth", monthlyEur: 450, hours: 6, featured: true },
-  { id: "partner", monthlyEur: 1200, hours: 20 },
+  { id: "care", monthlyEur: 105, hours: 2 },
+  { id: "growth", monthlyEur: 315, hours: 6, featured: true },
+  { id: "partner", monthlyEur: 840, hours: 20 },
 ];
 
 // --- Services -------------------------------------------------------------
@@ -137,15 +172,15 @@ export type ServiceId = (typeof serviceIds)[number];
 
 /** Starting price per service line ("from"), EUR. Monthly for maintenance. */
 export const serviceStartingPrices: Record<ServiceId, number> = {
-  web: 6000,
-  mobile: 7000,
-  desktop: 5000,
-  ai: 3000,
-  devops: 900,
-  seo: 800,
-  video: 400,
-  design: 1200,
-  maintenance: 150,
+  web: 4200,
+  mobile: 4900,
+  desktop: 3500,
+  ai: 2100,
+  devops: 630,
+  seo: 560,
+  video: 280,
+  design: 840,
+  maintenance: 105,
 };
 
 // --- Estimator --------------------------------------------------------------
@@ -318,13 +353,13 @@ export function estimateProject(input: EstimateInput): Estimate {
   const highEur = roundPrice(priceEur * RANGE_HIGH);
   const isSite = input.kind === "website" || input.kind === "ecommerce";
   const packageId: PackageId | null =
-    lowEur >= 30000
+    lowEur >= packageFromEur.scale
       ? "scale"
-      : lowEur >= 15000
+      : lowEur >= packageFromEur.product
         ? "product"
         : isSite
           ? "launch"
-          : lowEur >= 6000
+          : lowEur >= packageFromEur.mvp
             ? "mvp"
             : null;
 
