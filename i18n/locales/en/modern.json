@@ -19,6 +19,10 @@
     "toModern": "Modern mode",
     "ariaLabel": "Switch experience mode"
   },
+  "transition": {
+    "toClassic": "Switching to the classic experience",
+    "toModern": "Switching to the modern experience"
+  },
   "preloader": {
     "loading": "Loading"
   },
@@ -30,6 +34,7 @@
       "skills": "Skills",
       "experience": "Journey",
       "projects": "Work",
+      "pricing": "Pricing",
       "blog": "Writing",
       "contact": "Contact"
     }
@@ -62,8 +67,15 @@
     "openProject": "View details",
     "dragHint": "Scroll to explore"
   },
+  "pricing": {
+    "heading": "Pricing",
+    "allPricing": "Packages and care plans"
+  },
   "blog": {
     "heading": "Writing",
+    "subheading": "Pricing guides and build notes",
+    "latest": "Latest",
+    "allPosts": "All articles",
     "readPost": "Read the post"
   },
   "contact": {

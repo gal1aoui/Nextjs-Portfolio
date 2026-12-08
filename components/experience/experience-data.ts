@@ -36,7 +36,6 @@ const experienceDefinitions: ExperienceDefinition[] = [
       "TypeScript",
       "Supabase",
       "PostgreSQL",
-      "WebRTC",
       "Docker",
       "Nginx",
     ],

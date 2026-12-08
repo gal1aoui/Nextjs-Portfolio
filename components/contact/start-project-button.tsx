@@ -3,7 +3,7 @@
 import type { ContactPrefill } from "./contact-form";
 
 import dynamic from "next/dynamic";
-import { type ReactNode } from "react";
+import { useCallback, type ReactNode } from "react";
 
 import { useTranslation } from "@/i18n/client";
 import { trackProjectInquiryStarted } from "@/lib/analytics";
@@ -18,7 +18,28 @@ const DynamicContactForm = dynamic(() => import("./contact-form"), {
 
 /**
  * Opens the contact form in the shared modal, optionally pre-filled with a
- * subject and a brief (e.g. a package name or an estimator summary).
+ * subject and a brief. `source` is the analytics label for where the inquiry
+ * started.
+ */
+export function useOpenProjectForm() {
+  const { openModal } = useModal();
+  const { t } = useTranslation("common");
+
+  return useCallback(
+    (source: string, prefill?: ContactPrefill) => {
+      trackProjectInquiryStarted(source);
+      openModal({
+        title: t("contact.title"),
+        render: () => <DynamicContactForm prefill={prefill} />,
+      });
+    },
+    [openModal, t],
+  );
+}
+
+/**
+ * A button that opens the contact form, optionally pre-filled (e.g. with a
+ * package name or an estimator summary).
  */
 export default function StartProjectButton({
   children,
@@ -34,8 +55,7 @@ export default function StartProjectButton({
   source: string;
   onOpen?: () => void;
 }) {
-  const { openModal } = useModal();
-  const { t } = useTranslation("common");
+  const openProjectForm = useOpenProjectForm();
 
   return (
     <button
@@ -44,12 +64,8 @@ export default function StartProjectButton({
       onClick={() => {
         const resolved = typeof prefill === "function" ? prefill() : prefill;
 
-        trackProjectInquiryStarted(source);
         onOpen?.();
-        openModal({
-          title: t("contact.title"),
-          render: () => <DynamicContactForm prefill={resolved} />,
-        });
+        openProjectForm(source, resolved);
       }}
     >
       {children}

@@ -1,6 +1,6 @@
 "use client";
 
-import { ComponentType, useState } from "react";
+import { useState } from "react";
 import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
 import { Chip } from "@heroui/chip";
@@ -14,25 +14,16 @@ import {
 import { useTranslation } from "@/i18n/client";
 import { trackSkillsCategoryViewed } from "@/lib/analytics";
 
-const skillCategoryPanels: Record<SkillCategoryId, ComponentType> = {
-  frontend: dynamic(() => import("@/components/skills/categories/frontend")),
-  backend: dynamic(() => import("@/components/skills/categories/backend")),
-  databases: dynamic(() => import("@/components/skills/categories/databases")),
-  devops: dynamic(() => import("@/components/skills/categories/devops")),
-  testing: dynamic(() => import("@/components/skills/categories/testing")),
-  api: dynamic(() => import("@/components/skills/categories/api")),
-  collaboration: dynamic(
-    () => import("@/components/skills/categories/collaboration"),
-  ),
-};
+// One panel for every category: the icon set loads once, with the first panel.
+const SkillCategoryPanel = dynamic(
+  () => import("@/components/skills/category-panel"),
+);
 
 export default function SkillsPage() {
   const { t } = useTranslation("skills");
   const [selectedCategory, setSelectedCategory] = useState<SkillCategoryId>(
     skillCategoryIds[0],
   );
-
-  const CurrentCategoryPanel = skillCategoryPanels[selectedCategory];
 
   const handleSelectCategory = (categoryId: SkillCategoryId) => {
     if (categoryId !== selectedCategory) {
@@ -120,7 +111,7 @@ export default function SkillsPage() {
                 </p>
               </div>
 
-              {CurrentCategoryPanel ? <CurrentCategoryPanel /> : null}
+              <SkillCategoryPanel categoryId={selectedCategory} />
             </motion.div>
           </AnimatePresence>
         </motion.div>

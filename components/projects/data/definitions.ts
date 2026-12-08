@@ -3,20 +3,9 @@ import type { ProjectDefinition } from "./types";
 export const projectDefinitions: ProjectDefinition[] = [
   {
     id: "ticket-management",
-    techStack: [
-      "Next.js 16",
-      "React 19",
-      "TypeScript",
-      "Supabase",
-      "PostgreSQL",
-      "TanStack Query",
-      "Zod",
-      "Tailwind CSS 4",
-      "Radix UI",
-      "OpenAI SDK",
-      "Deepgram",
-      "WebRTC",
-    ],
+    // Octopora's stack stays private: no frameworks, models or providers on
+    // its card, its drawer or in the assistant's facts.
+    techStack: [],
     category: "fullstack",
     year: 2026,
     status: "live",

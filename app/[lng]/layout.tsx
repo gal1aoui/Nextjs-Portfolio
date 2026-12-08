@@ -4,6 +4,7 @@ import { ToastProvider } from "@heroui/toast";
 import { ReactNode } from "react";
 
 import { Providers } from "@/app/providers";
+import { ExperienceTransitionProvider } from "@/components/experience-mode/experience-transition";
 import JsonLd from "@/components/json-ld";
 import { siteConfig } from "@/config/site";
 import { getTranslator } from "@/i18n/server";
@@ -118,7 +119,11 @@ export default async function LocaleLayout({
     <>
       <JsonLd data={structuredData} />
       <Providers themeProps={{ attribute: "class", defaultTheme: "dark" }}>
-        <ModalProvider>{children}</ModalProvider>
+        <ModalProvider>
+          <ExperienceTransitionProvider>
+            {children}
+          </ExperienceTransitionProvider>
+        </ModalProvider>
         <ToastProvider />
       </Providers>
     </>

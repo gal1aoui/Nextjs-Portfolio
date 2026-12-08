@@ -1,97 +1,18 @@
 "use client";
 
-import { FC, useRef } from "react";
+import { useRef } from "react";
 
-import { GithubIcon } from "@/components/icons";
-import {
-  AngularIcon,
-  CICDIcon,
-  DockerIcon,
-  DotNetIcon,
-  ExpressIcon,
-  FigmaIcon,
-  GitIcon,
-  GitLabIcon,
-  GraphqlIcon,
-  JestIcon,
-  JiraIcon,
-  KanbanIcon,
-  LaravelIcon,
-  MaterialUiIcon,
-  MochaIcon,
-  MongoDBIcon,
-  MySQLIcon,
-  NestIcon,
-  NextJsIcon,
-  NodeIcon,
-  PostgreIcon,
-  PostmanIcon,
-  ReactIcon,
-  RestAPIIcon,
-  RobotFrameworkIcon,
-  ScrumIcon,
-  ShadcnUiIcon,
-  SpartanNgIcon,
-  SQLiteIcon,
-  SupabaseIcon,
-  SymfonyIcon,
-  TailwindCssIcon,
-  TanStackIcon,
-  TypeScriptIcon,
-  UMLIcon,
-  ZodIcon,
-  ZustandIcon,
-} from "@/components/skills/icons";
+import { skillIcons } from "@/components/skills/skill-icons";
 import { skillCategoryIds, skillsData } from "@/components/skills/skills-data";
 import { useTranslation } from "@/i18n/client";
-import { IconSvgProps } from "@/types";
 
 import { ANY_MOTION_MEDIA, gsap, useGSAP } from "../gsap/gsap-config";
-
-const iconById: Record<string, FC<IconSvgProps>> = {
-  react: ReactIcon,
-  nextjs: NextJsIcon,
-  typescript: TypeScriptIcon,
-  angular: AngularIcon,
-  "spartan-ng": SpartanNgIcon,
-  tailwind: TailwindCssIcon,
-  shadcn: ShadcnUiIcon,
-  "material-ui": MaterialUiIcon,
-  tanstack: TanStackIcon,
-  zod: ZodIcon,
-  zustand: ZustandIcon,
-  laravel: LaravelIcon,
-  symfony: SymfonyIcon,
-  supabase: SupabaseIcon,
-  "node.js": NodeIcon,
-  "express.js": ExpressIcon,
-  "nest.js": NestIcon,
-  ".net": DotNetIcon,
-  mysql: MySQLIcon,
-  mongodb: MongoDBIcon,
-  postgresql: PostgreIcon,
-  sqlite: SQLiteIcon,
-  docker: DockerIcon,
-  git: GitIcon,
-  gitlab: GitLabIcon,
-  github: GithubIcon,
-  "ci/cd": CICDIcon,
-  robot: RobotFrameworkIcon,
-  postman: PostmanIcon,
-  jest: JestIcon,
-  mocha: MochaIcon,
-  graphql: GraphqlIcon,
-  restapi: RestAPIIcon,
-  uml: UMLIcon,
-  figma: FigmaIcon,
-  jira: JiraIcon,
-  scrum: ScrumIcon,
-  kanban: KanbanIcon,
-};
 
 const CATEGORY_GRADIENTS: Record<string, string> = {
   frontend: "from-violet-500 to-fuchsia-500",
   backend: "from-emerald-500 to-teal-500",
+  mobile: "from-pink-500 to-rose-500",
+  ai: "from-fuchsia-500 to-purple-600",
   databases: "from-sky-500 to-blue-600",
   devops: "from-amber-500 to-orange-600",
   testing: "from-rose-500 to-red-600",
@@ -193,7 +114,7 @@ export default function SkillsStack() {
 
                 <div className="flex flex-wrap gap-3">
                   {skillsData[categoryId].map((entry) => {
-                    const Icon = iconById[entry.id];
+                    const Icon = skillIcons[entry.id];
 
                     return (
                       <span
@@ -201,7 +122,7 @@ export default function SkillsStack() {
                         className="flex items-center gap-2 rounded-full border border-default-200/70 bg-default-50/60 px-4 py-2 text-sm font-medium"
                       >
                         {Icon ? <Icon className="h-5 w-5" /> : null}
-                        {entry.name}
+                        {entry.nameKey ? t(entry.nameKey) : entry.name}
                       </span>
                     );
                   })}

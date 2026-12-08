@@ -21,6 +21,8 @@ import {
   trackExperienceGateShown,
 } from "@/lib/analytics";
 
+import { useExperienceTransition } from "./experience-transition";
+
 /**
  * First-visit entry screen on the classic home page offering the classic or
  * modern experience. It appears fully opaque and instantly (the boot script
@@ -32,6 +34,7 @@ import {
 export default function ExperienceGate() {
   const pathname = usePathname();
   const router = useRouter();
+  const { navigateToExperience } = useExperienceTransition();
   const { t } = useTranslation("modern");
   const prefersReducedMotion = useReducedMotion();
   const [isVisible, setIsVisible] = useState(false);
@@ -99,14 +102,14 @@ export default function ExperienceGate() {
       trackExperienceGateChoice(mode);
 
       if (mode === "modern") {
-        // Keep the gate covering the page until the modern route mounts —
-        // hiding it now would flash the classic home during navigation.
-        router.push(localizePath(language, "/modern"));
+        // The transition overlay covers the gate, then the route changes
+        // underneath it, so the classic home never flashes.
+        navigateToExperience("modern", localizePath(language, "/modern"));
       } else {
         setIsVisible(false);
       }
     },
-    [language, router],
+    [language, navigateToExperience],
   );
 
   // Document-level key handling so the trap works even after a backdrop

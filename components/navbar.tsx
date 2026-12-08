@@ -12,17 +12,8 @@ import {
 } from "@heroui/drawer";
 import { Tab, Tabs } from "@heroui/tabs";
 
-import {
-  AboutIcon,
-  BlogIcon,
-  ExperienceIcon,
-  Logo,
-  PricingIcon,
-  ProjectsIcon,
-  ServicesIcon,
-  SkillsIcon,
-  MenuIcon,
-} from "@/components/icons";
+import { Logo, MenuIcon } from "@/components/icons";
+import { QuickMenuTrigger } from "@/components/quick-menu/quick-menu";
 import {
   getLanguageFromPathname,
   getNavbarSelectedKey,
@@ -31,9 +22,11 @@ import {
 import { useTranslation } from "@/i18n/client";
 import { trackMobileMenuToggle } from "@/lib/analytics";
 
+import { useClassicNavItems } from "./classic-nav-items";
 import GameLauncher from "./game-launcher";
 import QuestionAndAnswer from "./contact/qa/question-answer";
 import ExperienceModeToggle from "./experience-mode/experience-mode-toggle";
+import { useIsAtTop } from "./hooks/use-is-at-top";
 import { useScrollHidden } from "./hooks/use-scroll-hidden";
 import LanguageSwitcher from "./language-switcher";
 import { ThemeSwitch } from "./theme-switch";
@@ -48,57 +41,11 @@ export const Navbar = () => {
   // Never hide while the mobile drawer is open.
   const isHidden = isScrollHidden && !isSidebarOpen;
 
-  const navigationTabs = [
-    {
-      key: "/",
-      ariaLabel: t("navbar.about"),
-      href: localizePath(currentLanguage, "/"),
-      icon: <AboutIcon className="h-5 w-5" />,
-      label: t("navbar.about"),
-    },
-    {
-      key: "/services",
-      ariaLabel: t("navbar.services"),
-      href: localizePath(currentLanguage, "/services"),
-      icon: <ServicesIcon className="h-5 w-5" />,
-      label: t("navbar.services"),
-    },
-    {
-      key: "/projects",
-      ariaLabel: t("navbar.projects"),
-      href: localizePath(currentLanguage, "/projects"),
-      icon: <ProjectsIcon className="h-5 w-5" />,
-      label: t("navbar.projects"),
-    },
-    {
-      key: "/pricing",
-      ariaLabel: t("navbar.pricing"),
-      href: localizePath(currentLanguage, "/pricing"),
-      icon: <PricingIcon className="h-5 w-5" />,
-      label: t("navbar.pricing"),
-    },
-    {
-      key: "/blogs",
-      ariaLabel: t("navbar.blogs"),
-      href: localizePath(currentLanguage, "/blogs"),
-      icon: <BlogIcon className="h-5 w-5" />,
-      label: t("navbar.blogs"),
-    },
-    {
-      key: "/experience",
-      ariaLabel: t("navbar.experience"),
-      href: localizePath(currentLanguage, "/experience"),
-      icon: <ExperienceIcon className="h-5 w-5" />,
-      label: t("navbar.experience"),
-    },
-    {
-      key: "/skills",
-      ariaLabel: t("navbar.skills"),
-      href: localizePath(currentLanguage, "/skills"),
-      icon: <SkillsIcon className="h-5 w-5" />,
-      label: t("navbar.skills"),
-    },
-  ];
+  const navigationTabs = useClassicNavItems();
+  // Transparent over the top of the page; the frosted bar comes in once the
+  // page scrolls (or while the mobile drawer is open).
+  const isAtTop = useIsAtTop();
+  const isTransparent = isAtTop && !isSidebarOpen;
 
   const homeHref = localizePath(currentLanguage, "/");
 
@@ -106,9 +53,11 @@ export const Navbar = () => {
     <>
       {/* Sticky shell: fades out on scroll down, back in on scroll up. */}
       <header
-        className={`sticky top-0 z-50 border-b border-default-200/60 bg-background/80 backdrop-blur-md transition-opacity duration-300 motion-reduce:transition-none ${
-          isHidden ? "pointer-events-none opacity-0" : "opacity-100"
-        }`}
+        className={`sticky top-0 z-50 border-b transition-[opacity,background-color,border-color,backdrop-filter] duration-300 motion-reduce:transition-none ${
+          isTransparent
+            ? "border-transparent bg-transparent"
+            : "border-default-200/60 bg-background/80 backdrop-blur-md"
+        } ${isHidden ? "pointer-events-none opacity-0" : "opacity-100"}`}
       >
         {/* Desktop (lg+): logo | centered links | controls. Links are icons
             from 1024px and text from 1280px (md in this repo). */}
@@ -142,7 +91,7 @@ export const Navbar = () => {
             {navigationTabs.map((tab) => (
               <Tab
                 key={tab.key}
-                aria-label={tab.ariaLabel}
+                aria-label={tab.label}
                 href={tab.href}
                 title={
                   <>
@@ -155,6 +104,7 @@ export const Navbar = () => {
           </Tabs>
 
           <div className="flex items-center justify-end gap-1.5">
+            <QuickMenuTrigger appearance="classic" />
             <LanguageSwitcher />
             <ThemeSwitch
               className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-default-100"

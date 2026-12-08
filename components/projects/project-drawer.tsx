@@ -238,27 +238,31 @@ export default function ProjectDrawer({
                     </ul>
                   </div>
 
-                  <Divider />
+                  {project.techStack.length > 0 ? (
+                    <>
+                      <Divider />
 
-                  <div>
-                    <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-primary">
-                      {t("sections.stack")}
-                    </h3>
-                    <div className="flex flex-wrap gap-2">
-                      {project.techStack.map((tech, i) => (
-                        <motion.span
-                          key={tech}
-                          animate={{ opacity: 1, scale: 1 }}
-                          initial={{ opacity: 0, scale: 0.8 }}
-                          transition={{ delay: 0.4 + i * 0.03 }}
-                        >
-                          <Chip size="sm" variant="bordered">
-                            {tech}
-                          </Chip>
-                        </motion.span>
-                      ))}
-                    </div>
-                  </div>
+                      <div>
+                        <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-primary">
+                          {t("sections.stack")}
+                        </h3>
+                        <div className="flex flex-wrap gap-2">
+                          {project.techStack.map((tech, i) => (
+                            <motion.span
+                              key={tech}
+                              animate={{ opacity: 1, scale: 1 }}
+                              initial={{ opacity: 0, scale: 0.8 }}
+                              transition={{ delay: 0.4 + i * 0.03 }}
+                            >
+                              <Chip size="sm" variant="bordered">
+                                {tech}
+                              </Chip>
+                            </motion.span>
+                          ))}
+                        </div>
+                      </div>
+                    </>
+                  ) : null}
                 </motion.div>
               </AnimatePresence>
             </DrawerBody>

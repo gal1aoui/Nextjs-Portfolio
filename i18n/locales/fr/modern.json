@@ -19,6 +19,10 @@
     "toModern": "Mode moderne",
     "ariaLabel": "Changer de mode d'expérience"
   },
+  "transition": {
+    "toClassic": "Passage à l'expérience classique",
+    "toModern": "Passage à l'expérience moderne"
+  },
   "preloader": {
     "loading": "Chargement"
   },
@@ -30,6 +34,7 @@
       "skills": "Compétences",
       "experience": "Parcours",
       "projects": "Projets",
+      "pricing": "Tarifs",
       "blog": "Écriture",
       "contact": "Contact"
     }
@@ -62,8 +67,15 @@
     "openProject": "Voir les détails",
     "dragHint": "Faites défiler pour explorer"
   },
+  "pricing": {
+    "heading": "Tarifs",
+    "allPricing": "Formules et contrats de maintenance"
+  },
   "blog": {
     "heading": "Écriture",
+    "subheading": "Guides des prix et retours terrain",
+    "latest": "Dernier article",
+    "allPosts": "Tous les articles",
     "readPost": "Lire l'article"
   },
   "contact": {
