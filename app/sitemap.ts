@@ -2,6 +2,7 @@ import { MetadataRoute } from "next";
 
 import { getBlogSlugs, getBlogSummaries } from "@/components/blogs/blogs-data";
 import { getAbsoluteLocalizedUrl } from "@/i18n/routing";
+import { absoluteAssetUrl } from "@/lib/seo/structured-data";
 import { languages, type AppLanguage } from "@/i18n/settings";
 
 type Alternates = Record<AppLanguage, string>;
@@ -53,13 +54,31 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
       if (!slugs) return [];
 
+      const entry = sitemapEntry(
+        lng,
+        { en: `/blogs/${slugs.en}`, fr: `/blogs/${slugs.fr}` },
+        0.7,
+        post.updatedAt ?? post.publishedAt,
+      );
+      const { video } = post;
+
+      if (!video) return [entry];
+
       return [
-        sitemapEntry(
-          lng,
-          { en: `/blogs/${slugs.en}`, fr: `/blogs/${slugs.fr}` },
-          0.7,
-          post.updatedAt ?? post.publishedAt,
-        ),
+        {
+          ...entry,
+          videos: [
+            {
+              title: post.videoTitle ?? post.title,
+              description:
+                post.videoDescription ?? post.description ?? post.subtitle,
+              thumbnail_loc: absoluteAssetUrl(video.poster),
+              content_loc: absoluteAssetUrl(video.src),
+              duration: Math.round(video.durationSeconds),
+              publication_date: video.uploadDate,
+            },
+          ],
+        },
       ];
     }),
   );

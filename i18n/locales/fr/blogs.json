@@ -21,5 +21,8 @@
     "description": "Obtenez une fourchette de prix et un délai indicatifs en deux minutes, puis réservez un appel si cela vous convient.",
     "estimate": "Estimer mon projet",
     "services": "Voir mes services"
+  },
+  "video": {
+    "subtitled": "En anglais, sous-titré en français"
   }
 }

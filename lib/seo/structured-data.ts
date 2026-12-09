@@ -165,6 +165,52 @@ export function faqJsonLd(faq: BlogFaq[]) {
   };
 }
 
+/** A served path under public/ as an absolute URL. */
+export const absoluteAssetUrl = (path: string) =>
+  new URL(path, siteConfig.url).toString();
+
+/** 179 → "PT2M59S" (ISO 8601 duration). */
+const isoDuration = (seconds: number) => {
+  const total = Math.round(seconds);
+
+  return `PT${Math.floor(total / 60)}M${total % 60}S`;
+};
+
+/** The post's film, for Google's video results. */
+export function videoObjectJsonLd(lng: AppLanguage, blog: Blog) {
+  const { video } = blog;
+
+  if (!video) return null;
+
+  const url = getAbsoluteLocalizedUrl(lng, `/blogs/${blog.slug}`);
+  const caption = video.captions[lng];
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "@id": `${url}#video`,
+    name: blog.videoTitle ?? blog.title,
+    description: blog.videoDescription ?? blog.description ?? blog.subtitle,
+    thumbnailUrl: [absoluteAssetUrl(video.poster)],
+    uploadDate: video.uploadDate,
+    duration: isoDuration(video.durationSeconds),
+    contentUrl: absoluteAssetUrl(video.src),
+    inLanguage: inLanguage(video.language),
+    ...(caption
+      ? {
+          caption: {
+            "@type": "MediaObject",
+            contentUrl: absoluteAssetUrl(caption),
+            encodingFormat: "text/vtt",
+            inLanguage: inLanguage(lng),
+          },
+        }
+      : {}),
+    author: { "@id": PERSON_ID },
+    isPartOf: { "@id": `${url}#article` },
+  };
+}
+
 export function blogPostingJsonLd(lng: AppLanguage, blog: Blog) {
   const url = getAbsoluteLocalizedUrl(lng, `/blogs/${blog.slug}`);
 
@@ -181,7 +227,10 @@ export function blogPostingJsonLd(lng: AppLanguage, blog: Blog) {
     dateModified: blog.updatedAt ?? blog.publishedAt,
     author: { "@id": PERSON_ID, "@type": "Person", name: blog.author },
     publisher: { "@id": PERSON_ID },
-    image: `${getAbsoluteLocalizedUrl(lng, "/")}/opengraph-image`,
+    image: blog.video
+      ? absoluteAssetUrl(blog.video.poster)
+      : `${getAbsoluteLocalizedUrl(lng, "/")}/opengraph-image`,
+    ...(blog.video ? { video: { "@id": `${url}#video` } } : {}),
     keywords: blog.keywords?.join(", "),
     isPartOf: { "@id": WEBSITE_ID },
   };

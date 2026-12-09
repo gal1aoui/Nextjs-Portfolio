@@ -1,3 +1,5 @@
+import type { AppLanguage } from "@/i18n/settings";
+
 export interface BlogHighlight {
   text: string;
   color: string;
@@ -6,6 +8,24 @@ export interface BlogHighlight {
 export interface BlogFaq {
   question: string;
   answer: string;
+}
+
+/** A self-hosted film shown above the post (files live under public/). */
+export interface BlogVideo {
+  /** Served path of the H.264 MP4, e.g. "/media/post/film.mp4". */
+  src: string;
+  /** Served path of the poster frame (also the VideoObject thumbnail). */
+  poster: string;
+  width: number;
+  height: number;
+  /** Length in seconds. */
+  durationSeconds: number;
+  /** ISO 8601 date-time with a time zone, for VideoObject. */
+  uploadDate: string;
+  /** Language of the narration. */
+  language: AppLanguage;
+  /** WebVTT captions per language (served paths). */
+  captions: Partial<Record<AppLanguage, string>>;
 }
 
 /** Language-invariant post data. */
@@ -17,6 +37,7 @@ export interface BlogDefinition {
   publishedAt: string;
   /** ISO date (YYYY-MM-DD) of the last meaningful edit. */
   updatedAt?: string;
+  video?: BlogVideo;
 }
 
 /** Localized post content. */
@@ -42,6 +63,9 @@ export interface LocalizedBlogContent {
   faq?: BlogFaq[];
   /** Search phrases the post targets (meta keywords + internal reference). */
   keywords?: string[];
+  /** Title and summary of the post's video, when it has one. */
+  videoTitle?: string;
+  videoDescription?: string;
 }
 
 /** One post with both language versions, as stored in components/blogs/posts. */

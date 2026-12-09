@@ -21,5 +21,8 @@
     "description": "Get an indicative price range and timeline in two minutes, then book a call if it fits.",
     "estimate": "Estimate my project",
     "services": "See my services"
+  },
+  "video": {
+    "subtitled": "In French, with English subtitles"
   }
 }
