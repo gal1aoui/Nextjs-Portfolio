@@ -13,15 +13,18 @@ import {
   getBlogs,
 } from "@/components/blogs/blogs-data";
 import BlogSpeechControls from "@/components/blogs/blog-speech-controls";
+import BlogVideo from "@/components/blogs/blog-video";
 import { ArrowLeftIcon } from "@/components/icons";
 import JsonLd from "@/components/json-ld";
 import { getAbsoluteLocalizedUrl, localizePath } from "@/i18n/routing";
 import { getTranslator } from "@/i18n/server";
 import { fallbackLng, isLanguage } from "@/i18n/settings";
 import {
+  absoluteAssetUrl,
   blogPostingJsonLd,
   breadcrumbJsonLd,
   faqJsonLd,
+  videoObjectJsonLd,
 } from "@/lib/seo/structured-data";
 
 export const dynamicParams = false;
@@ -79,6 +82,18 @@ export async function generateMetadata({
       publishedTime: blog.publishedAt,
       modifiedTime: blog.updatedAt ?? blog.publishedAt,
       authors: [blog.author],
+      ...(blog.video
+        ? {
+            videos: [
+              {
+                url: absoluteAssetUrl(blog.video.src),
+                type: "video/mp4",
+                width: blog.video.width,
+                height: blog.video.height,
+              },
+            ],
+          }
+        : {}),
     },
     twitter: {
       card: "summary_large_image",
@@ -125,6 +140,12 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
     ]),
   ];
 
+  const videoData = videoObjectJsonLd(lng, blog);
+
+  if (videoData) {
+    structuredData.push(videoData);
+  }
+
   if (blog.faq?.length) {
     structuredData.push(faqJsonLd(blog.faq));
   }
@@ -136,7 +157,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
         <div className="flex items-center justify-between mb-6 gap-4">
           <nav
             aria-label={t("blogs:breadcrumbLabel")}
-            className="flex items-center gap-1 text-sm"
+            className="flex min-w-0 items-center gap-1 text-sm"
           >
             <NextLink
               className="text-default-500 hover:text-primary transition-colors"
@@ -159,7 +180,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                 />
               </svg>
             </span>
-            <span className="text-foreground font-medium truncate max-w-[250px] sm:max-w-none">
+            <span className="min-w-0 truncate text-foreground font-medium max-w-[250px] sm:max-w-none">
               {blog.title}
             </span>
           </nav>
@@ -212,6 +233,19 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
               </div>
             </div>
           </header>
+
+          {blog.video ? (
+            <BlogVideo
+              lng={lng}
+              note={
+                blog.video.language === lng
+                  ? undefined
+                  : t("blogs:video.subtitled")
+              }
+              title={blog.videoTitle ?? blog.title}
+              video={blog.video}
+            />
+          ) : null}
 
           {headings.length >= 4 ? (
             <nav

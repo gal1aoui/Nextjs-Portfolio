@@ -1,6 +1,7 @@
 import type { BlogPost } from "../types";
 
 import { aiAgentDevelopmentCostPost } from "./ai-agent-development-cost";
+import { aiVsAiAgentsPost } from "./ai-vs-ai-agents";
 import { backgroundPost } from "./background";
 import { freelanceVsAgencyPost } from "./freelance-developer-vs-agency";
 import { websiteCostPost } from "./how-much-does-a-website-cost";
@@ -14,6 +15,7 @@ import { websiteMaintenanceServicesCostPost } from "./website-maintenance-servic
  * imported server-side by the sitemap and the QA prompt.
  */
 export const blogPosts: BlogPost[] = [
+  aiVsAiAgentsPost,
   mvpDevelopmentCostPost,
   websiteCostPost,
   mobileAppDevelopmentCostPost,
