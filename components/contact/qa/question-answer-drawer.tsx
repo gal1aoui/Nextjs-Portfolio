@@ -14,6 +14,7 @@ import {
 
 import ContactFormSkeleton from "@/components/contact/contact-form-skeleton";
 import { useTranslation } from "@/i18n/client";
+import { localizePath } from "@/i18n/routing";
 import { fallbackLng, isLanguage } from "@/i18n/settings";
 import { useModal } from "@/providers/modal-provider";
 import { trackContactFormOpened, trackQADrawerOpened } from "@/lib/analytics";
@@ -82,7 +83,7 @@ export default function QuestionAnswerDrawer({
 
     router.push(
       section === "pricing"
-        ? `/${language}/pricing#estimator`
+        ? localizePath(language, "/estimator")
         : `/${language}/${section}`,
     );
   };

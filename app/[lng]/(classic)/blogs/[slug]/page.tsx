@@ -281,7 +281,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
             <div className="mt-5 flex flex-wrap gap-3">
               <NextLink
                 className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
-                href={localizePath(lng, "/pricing#estimator")}
+                href={localizePath(lng, "/estimator")}
               >
                 {t("blogs:cta.estimate")}
               </NextLink>

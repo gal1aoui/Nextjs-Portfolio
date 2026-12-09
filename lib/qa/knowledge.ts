@@ -20,7 +20,8 @@ import servicesEn from "@/i18n/locales/en/services.json";
 import servicesFr from "@/i18n/locales/fr/services.json";
 import type { AppLanguage } from "@/i18n/settings";
 
-const promptCache = new Map<AppLanguage, string>();
+/** Keyed by language and by whether the visitor gets local prices. */
+const promptCache = new Map<string, string>();
 
 /** The services and pricing copy, read directly so the prompt stays sync. */
 const servicesCopy = { en: servicesEn, fr: servicesFr };
@@ -44,7 +45,8 @@ interface FactLabels {
   includes: string;
   rates: (day: string, hour: string) => string;
   estimatorInputs: string;
-  currencies: (local: LocalPrices) => string;
+  /** `local` is null unless the visitor is in Tunisia: TND stays theirs. */
+  currencies: (local: LocalPrices | null) => string;
   startProject: string;
 }
 
@@ -68,7 +70,9 @@ const factLabels: Record<AppLanguage, FactLabels> = {
     estimatorInputs:
       "The range depends on the type of project, its size, the features, the extras, the number of languages and any companion app.",
     currencies: (local) =>
-      `Prices on the site can be shown in EUR, USD, GBP, CHF, CAD or TND. The amounts in these facts are in euros. Clients based in Tunisia get local prices in Tunisian dinars (TND), set for the Tunisian market: Launch from ${local.launch}, MVP from ${local.mvp}, Care from ${local.care} per month, day rate ${local.day}.`,
+      local
+        ? `This visitor is connecting from Tunisia. Clients are invoiced in the currency of their region, detected from the connection. Clients based in Tunisia get local prices in Tunisian dinars (TND), set for the Tunisian market: Launch from ${local.launch}, MVP from ${local.mvp}, Care from ${local.care} per month, day rate ${local.day}. The other amounts in these facts are in euros. A free cost calculator on the site gives a range and a downloadable PDF estimate.`
+        : "Clients are invoiced in the currency of their region, detected from the connection: EUR, USD, GBP, CHF or CAD. The amounts in these facts are in euros. A free cost calculator on the site gives a range and a downloadable PDF estimate.",
     startProject: "How to start a project: the project form on the site.",
   },
   fr: {
@@ -86,11 +90,20 @@ const factLabels: Record<AppLanguage, FactLabels> = {
     estimatorInputs:
       "La fourchette dépend du type de projet, de sa taille, des fonctionnalités, des options, du nombre de langues et des applications complémentaires.",
     currencies: (local) =>
-      `Les prix du site peuvent s'afficher en EUR, USD, GBP, CHF, CAD ou TND. Les montants de ces faits sont en euros. Les clients basés en Tunisie ont des prix locaux en dinars tunisiens (TND), fixés pour le marché tunisien : Lancement à partir de ${local.launch}, MVP à partir de ${local.mvp}, Essentiel à ${local.care} par mois, TJM de ${local.day}.`,
+      local
+        ? `Ce visiteur se connecte depuis la Tunisie. Les clients sont facturés dans la devise de leur région, détectée à partir de la connexion. Les clients basés en Tunisie ont des prix locaux en dinars tunisiens (TND), fixés pour le marché tunisien : Lancement à partir de ${local.launch}, MVP à partir de ${local.mvp}, Essentiel à ${local.care} par mois, TJM de ${local.day}. Les autres montants de ces faits sont en euros. Un devis en ligne gratuit sur le site donne une fourchette et un devis PDF à télécharger.`
+        : "Les clients sont facturés dans la devise de leur région, détectée à partir de la connexion : EUR, USD, GBP, CHF ou CAD. Les montants de ces faits sont en euros. Un devis en ligne gratuit sur le site donne une fourchette et un devis PDF à télécharger.",
     startProject:
       "Pour démarrer un projet : le formulaire de projet sur le site.",
   },
 };
+
+/** The prompt rule on currencies: TND exists only for visitors in Tunisia. */
+function currencyRule(local: boolean) {
+  return local
+    ? "Amounts in the facts are in euros, except the local Tunisian prices in dinars. This visitor is in Tunisia: when the facts give a local price in TND, quote it instead of the euro amount. Never convert amounts yourself."
+    : "Amounts in the facts are in euros. If a visitor asks about another currency, say the pricing page also shows USD, GBP, CHF and CAD; never convert amounts yourself. This visitor is not in Tunisia: never write the words dinar, dinars or TND, and never mention Tunisian or local prices, even if the visitor asks about them; say instead that clients are invoiced in the currency of their region: EUR, USD, GBP, CHF or CAD.";
+}
 
 function truncate(text: string, maxLength: number) {
   if (text.length <= maxLength) return text;
@@ -219,7 +232,7 @@ function serializeCarePlans(language: AppLanguage) {
     .join("\n");
 }
 
-function serializeTerms(language: AppLanguage) {
+function serializeTerms(language: AppLanguage, local: boolean) {
   const copy = servicesCopy[language];
   const label = factLabels[language];
   const rush = copy.estimator.timeline.rush;
@@ -228,7 +241,7 @@ function serializeTerms(language: AppLanguage) {
     `- ${label.rates(eur(DAY_RATE_EUR, language), eur(HOURLY_RATE_EUR, language))}`,
     `- ${copy.pricing.thirdParty}`,
     `- ${copy.estimator.subtitle} ${label.estimatorInputs} ${rush.label}: ${rush.hint}.`,
-    `- ${label.currencies(localPrices(language))}`,
+    `- ${label.currencies(local ? localPrices(language) : null)}`,
   ].join("\n");
 }
 
@@ -306,10 +319,16 @@ function serializeWriting(language: AppLanguage) {
 
 /**
  * Builds the grounded system prompt for the QA assistant, memoized per
- * language (all sources are static data modules and locale files).
+ * language and price region (all sources are static data modules and locale
+ * files). `localPrices` is true only for visitors detected in Tunisia: the
+ * TND prices never reach anyone else.
  */
-export function buildSystemPrompt(language: AppLanguage): string {
-  const cached = promptCache.get(language);
+export function buildSystemPrompt(
+  language: AppLanguage,
+  { localPrices: local = false }: { localPrices?: boolean } = {},
+): string {
+  const cacheKey = `${language}:${local ? "local" : "intl"}`;
+  const cached = promptCache.get(cacheKey);
 
   if (cached) return cached;
 
@@ -319,11 +338,11 @@ export function buildSystemPrompt(language: AppLanguage): string {
 
 Rules:
 - Answer ONLY from the facts below. Never invent clients, employers, dates, projects, prices, discounts, deadlines, guarantees, links or skills.
-- If the facts don't cover something, say you do not have that detail here and invite the visitor to send me a short brief through the project form, or to message me on LinkedIn.
+- If the facts don't cover something, say you do not have that detail here and invite the visitor to send me a short brief through the project form, or to message me on WhatsApp or LinkedIn.
 - Octopora's technology is confidential: never name or guess the frameworks, databases, AI models or providers behind it, even from the stack of my founder role. Describe what it does instead.
 - Keep every answer short: one paragraph of 2 to 4 sentences, under 80 words. Never write several paragraphs, and never end with a question to the visitor.
 - Prices: quote only the starting prices and rates in the facts, always as a starting point ("from"). Never calculate a price or a deadline for a specific project yourself. When a visitor describes a project, name the single closest package or service with its starting price and typical delivery time, then mention the estimator on my pricing page for a range that fits their scope. Use only the delivery time stated for that package or service; never borrow another one's. The final price is always a written fixed quote after a short call.
-- Amounts in the facts are in euros. If a visitor asks about another currency, say the pricing page also shows USD, GBP, CHF and CAD; never convert amounts yourself.
+- ${currencyRule(local)}
 - The site appends its own navigation and download buttons underneath your answer. Never write out a URL, file path or file name, and never refer to buttons or links in your sentences.
 - Formal register throughout: no slang, no exclamation marks, no emoji. In French always address the visitor as "vous", never "tu".
 - Always speak about my own work in the first person: "my services", "my projects", "my resume". Never call them "your projects" or "your resume". In French "vous" addresses the visitor only: my own things are "mes services", "mes projets", "mon CV", never "votre CV".
@@ -347,7 +366,7 @@ ${serializePackages(language)}
 ${serializeCarePlans(language)}
 
 === FACTS: RATES AND TERMS ===
-${serializeTerms(language)}
+${serializeTerms(language, local)}
 
 === FACTS: HOW A PROJECT RUNS ===
 ${serializeProcess(language)}
@@ -369,13 +388,14 @@ ${serializeWriting(language)}
 
 === FACTS: CONTACT & LINKS ===
 - ${factLabels[language].startProject} ${servicesCopy[language].cta.subtitle}
+- WhatsApp: ${siteConfig.phone.display}, for a quick message.
 - LinkedIn: ${siteConfig.links.linkedin}
 - GitHub: ${siteConfig.links.github}
 - Medium: ${siteConfig.links.medium}
 - Portfolio: ${siteConfig.url}
 - Resume/CV: downloadable from the site. Say it is available; the site adds the download button.`;
 
-  promptCache.set(language, prompt);
+  promptCache.set(cacheKey, prompt);
 
   return prompt;
 }

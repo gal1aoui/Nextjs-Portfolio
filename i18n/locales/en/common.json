@@ -11,7 +11,8 @@
     "services": "Services",
     "pricing": "Pricing",
     "mainNavigation": "Main navigation",
-    "openMenu": "Open menu"
+    "openMenu": "Open menu",
+    "estimator": "Estimate"
   },
   "language": {
     "en": "EN",
@@ -58,6 +59,11 @@
       "closing": "Looking forward to hearing from you."
     }
   },
+  "whatsapp": {
+    "label": "WhatsApp",
+    "prefill": "Hello Achref, I'm writing from your website.",
+    "contactLink": "Prefer WhatsApp? Message me"
+  },
   "notFound": {
     "title": "Page not found",
     "description": "The page you are looking for does not exist or may have been moved.",
@@ -101,7 +107,8 @@
       "projects": "See my projects",
       "blogs": "Read my posts",
       "skills": "See my skills",
-      "linkedin": "Connect on LinkedIn"
+      "linkedin": "Connect on LinkedIn",
+      "whatsapp": "Message me on WhatsApp"
     }
   },
   "quickMenu": {

@@ -66,8 +66,9 @@ export function priceLocale(language: string, currency: Currency) {
   return "en-US";
 }
 
-export function formatPrice(
-  amountEur: number,
+/** Formats an amount that is already in `currency` (no conversion). */
+export function formatCurrencyAmount(
+  amount: number,
   currency: Currency,
   locale: string,
 ) {
@@ -78,12 +79,80 @@ export function formatPrice(
     currency,
     minimumFractionDigits: 0,
     maximumFractionDigits: 0,
-  }).format(convertFromEur(amountEur, currency));
+  }).format(amount);
 }
 
-/** Best guess from the visitor's time zone, else from their locale. */
+export function formatPrice(
+  amountEur: number,
+  currency: Currency,
+  locale: string,
+) {
+  return formatCurrencyAmount(
+    convertFromEur(amountEur, currency),
+    currency,
+    locale,
+  );
+}
+
+// --- Client region ----------------------------------------------------------
+
+/**
+ * Clients are invoiced in the currency of their region, detected from their
+ * connection (Vercel's IP country). Countries not listed fall back to the
+ * time zone guess below, which ends on EUR.
+ */
+const CURRENCY_BY_COUNTRY: Record<string, Currency> = {
+  TN: "TND",
+  US: "USD",
+  CA: "CAD",
+  GB: "GBP",
+  CH: "CHF",
+  LI: "CHF",
+};
+
+/** Local-price currencies, only offered to clients in their country. */
+const LOCAL_CURRENCY_COUNTRY: Partial<Record<Currency, string>> = {
+  TND: "TN",
+};
+
+/** True for a local price currency (TND), shown only in its own country. */
+export function isLocalCurrency(currency: Currency): boolean {
+  return Boolean(LOCAL_CURRENCY_COUNTRY[currency]);
+}
+
+/** Set by proxy.ts from the request's IP country, read by the price UI. */
+export const COUNTRY_COOKIE = "visitor-country";
+
+export function isCountryCode(value: string): boolean {
+  return /^[A-Z]{2}$/.test(value);
+}
+
+/** The client's invoicing currency, or null when the country is unknown. */
+export function currencyForCountry(country: string | null): Currency | null {
+  if (!country) return null;
+
+  return CURRENCY_BY_COUNTRY[country.toUpperCase()] ?? null;
+}
+
+/**
+ * Currencies a visitor can pick: every plain conversion, plus the local
+ * price currency of their own country. Local prices need the country the
+ * request came from (`country` is null when unknown), never a guess from
+ * the time zone or locale, so TND only ever shows to visitors in Tunisia.
+ */
+export function availableCurrencies(country: string | null): Currency[] {
+  return currencies.filter((code) => {
+    const home = LOCAL_CURRENCY_COUNTRY[code];
+
+    return !home || country?.toUpperCase() === home;
+  });
+}
+
+/**
+ * Best plain-conversion guess from the visitor's time zone, else from their
+ * locale. Never TND: local prices need the detected country.
+ */
 export function guessCurrency(timeZone: string, locale: string): Currency {
-  if (timeZone === "Africa/Tunis") return "TND";
   if (/^Europe\/(London|Belfast|Guernsey|Isle_of_Man|Jersey)$/.test(timeZone)) {
     return "GBP";
   }
@@ -102,7 +171,6 @@ export function guessCurrency(timeZone: string, locale: string): Currency {
   if (/-(US)$/i.test(locale)) return "USD";
   if (/-(GB)$/i.test(locale)) return "GBP";
   if (/-(CH)$/i.test(locale)) return "CHF";
-  if (/-(TN)$/i.test(locale)) return "TND";
 
   return "EUR";
 }
@@ -230,8 +298,24 @@ export interface EstimateInput {
   rush: boolean;
 }
 
+/** One line of the estimate, in working days (the PDF devis lists them). */
+export interface EstimateLine {
+  id:
+    | "base"
+    | "languages"
+    | "companionMobile"
+    | "companionDesktop"
+    | "delivery"
+    | `feature.${FeatureId}`
+    | `extra.${ExtraId}`;
+  days: number;
+}
+
 export interface Estimate {
   days: number;
+  /** The build, line by line, before the fast-track surcharge. */
+  lines: EstimateLine[];
+  rush: boolean;
   lowEur: number;
   highEur: number;
   weeks: [number, number];
@@ -277,7 +361,8 @@ const EXTRA_DAYS: Record<ExtraId, number> = {
 
 /** Scoping, QA, deployment and handover on top of the build. */
 const DELIVERY_OVERHEAD = 1.15;
-const RUSH_PRICE_FACTOR = 1.25;
+
+export const RUSH_PRICE_FACTOR = 1.25;
 const RUSH_TIME_FACTOR = 0.7;
 const RANGE_LOW = 0.9;
 const RANGE_HIGH = 1.3;
@@ -320,28 +405,53 @@ export function estimateProject(input: EstimateInput): Estimate {
   const allowed = featuresByKind[input.kind];
   const companions = companionAppsByKind[input.kind];
 
-  let days = BASE_DAYS[input.kind] * scope;
+  const lines: EstimateLine[] = [
+    { id: "base", days: BASE_DAYS[input.kind] * scope },
+  ];
 
   for (const feature of input.features) {
-    if (allowed.includes(feature)) days += FEATURE_DAYS[feature] * featureScale;
+    if (allowed.includes(feature)) {
+      lines.push({
+        id: `feature.${feature}`,
+        days: FEATURE_DAYS[feature] * featureScale,
+      });
+    }
   }
 
   for (const extra of input.extras) {
-    days += extra === "design" ? EXTRA_DAYS.design * scope : EXTRA_DAYS[extra];
+    lines.push({
+      id: `extra.${extra}`,
+      days: extra === "design" ? EXTRA_DAYS.design * scope : EXTRA_DAYS[extra],
+    });
   }
 
   const extraLanguages = Math.min(Math.max(input.languages, 1), 5) - 1;
 
-  days += extraLanguages * (input.kind === "website" ? 1 : 1.5) * featureScale;
+  if (extraLanguages > 0) {
+    lines.push({
+      id: "languages",
+      days:
+        extraLanguages * (input.kind === "website" ? 1 : 1.5) * featureScale,
+    });
+  }
 
   if (input.addMobileApp && companions.mobile) {
-    days += BASE_DAYS.mobile * 0.6 * scope;
+    lines.push({
+      id: "companionMobile",
+      days: BASE_DAYS.mobile * 0.6 * scope,
+    });
   }
   if (input.addDesktopApp && companions.desktop) {
-    days += BASE_DAYS.desktop * 0.5 * scope;
+    lines.push({
+      id: "companionDesktop",
+      days: BASE_DAYS.desktop * 0.5 * scope,
+    });
   }
 
-  days *= DELIVERY_OVERHEAD;
+  const buildDays = lines.reduce((sum, line) => sum + line.days, 0);
+  const days = buildDays * DELIVERY_OVERHEAD;
+
+  lines.push({ id: "delivery", days: days - buildDays });
 
   const priceEur = days * DAY_RATE_EUR * (input.rush ? RUSH_PRICE_FACTOR : 1);
   const timeFactor = input.rush ? RUSH_TIME_FACTOR : 1;
@@ -368,6 +478,8 @@ export function estimateProject(input: EstimateInput): Estimate {
 
   return {
     days: Math.round(days * 10) / 10,
+    lines,
+    rush: input.rush,
     lowEur,
     highEur,
     weeks: [minWeeks, maxWeeks],

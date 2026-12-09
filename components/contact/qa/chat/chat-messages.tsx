@@ -8,13 +8,18 @@ import { Fragment, ReactNode, useEffect, useRef } from "react";
 
 import { useTranslation } from "@/i18n/client";
 
-import { QaLinkedInLink, QaResumeLink, QaSectionLink } from "../qa-actions";
+import {
+  QaLinkedInLink,
+  QaResumeLink,
+  QaSectionLink,
+  QaWhatsAppLink,
+} from "../qa-actions";
 import { isQaSection } from "../qa-navigation";
 
 // The assistant marks a quick action with a token instead of a raw URL, so the
 // answer renders a real button in the bubble.
 const TOKEN_PATTERN =
-  /\[\[(resume|linkedin|contact|services|pricing|projects|blogs|skills)\]\]/g;
+  /\[\[(resume|linkedin|whatsapp|contact|services|pricing|projects|blogs|skills)\]\]/g;
 
 /**
  * Hides a half-streamed token so "[[res" never flashes in the bubble before
@@ -33,13 +38,14 @@ function hidePartialToken(text: string) {
 function renderToken(name: string) {
   if (name === "resume") return <QaResumeLink />;
   if (name === "linkedin") return <QaLinkedInLink />;
+  if (name === "whatsapp") return <QaWhatsAppLink />;
 
   return isQaSection(name) ? <QaSectionLink section={name} /> : null;
 }
 
-// The prompt asks for at most two; this is the backstop when it over-eagerly
-// tags an answer with every link it can think of.
-const MAX_CHIPS = 2;
+// The route adds at most three (the contact form with WhatsApp and LinkedIn);
+// this is the backstop when an answer is tagged with every link there is.
+const MAX_CHIPS = 3;
 
 function AssistantText({
   text,

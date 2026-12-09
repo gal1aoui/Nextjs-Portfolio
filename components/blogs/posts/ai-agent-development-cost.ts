@@ -124,7 +124,7 @@ If a better FAQ page solves the problem, I will tell you that instead of selling
 
 ## Next step
 
-The fastest way to get a number is the [price estimator](/pricing#estimator): pick the project type, size, features and options, and you get a price range and a timeline in EUR, USD, GBP, CHF or CAD.
+The fastest way to get a number is the [price estimator](/estimator): pick the project type, size, features and options, and you get a price range and a timeline in EUR, USD, GBP, CHF or CAD.
 
 If you already know your first workflow, send me three real questions your customers ask. I will tell you honestly whether you need an assistant, an agent or just a better FAQ page, and what it would cost.`,
     faq: [
@@ -271,7 +271,7 @@ Mes [services de développement d'agents IA](/services#ai) suivent le même chem
 
 ## Étape suivante
 
-Le plus rapide pour obtenir un chiffre est l'[estimateur de prix](/pricing#estimator) : choisissez le type de projet, la taille, les fonctionnalités et les options, et vous obtenez une fourchette de prix et un délai en EUR, USD, GBP, CHF ou CAD.
+Le plus rapide pour obtenir un chiffre est l'[estimateur de prix](/estimator) : choisissez le type de projet, la taille, les fonctionnalités et les options, et vous obtenez une fourchette de prix et un délai en EUR, USD, GBP, CHF ou CAD.
 
 Si vous connaissez déjà votre premier processus, envoyez-moi trois vraies questions que vos clients posent. Je vous dirai honnêtement s'il vous faut un assistant, un agent ou simplement une meilleure page FAQ, et ce que cela coûterait.`,
     faq: [

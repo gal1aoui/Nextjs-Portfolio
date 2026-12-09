@@ -125,7 +125,7 @@ A lower rate is not a cheaper project if the work is slow or if you spend your o
 
 ## Next step
 
-Use the [price estimator](/pricing#estimator) to get a range and a timeline for your project in EUR, USD, GBP, CHF or CAD. You can then compare it with any agency quote you have received.
+Use the [price estimator](/estimator) to get a range and a timeline for your project in EUR, USD, GBP, CHF or CAD. You can then compare it with any agency quote you have received.
 
 To see what I cover from the first call to maintenance, read the [services page](/services). If you want a second opinion on an agency quote or a freelancer's proposal, book a short call and I will give you my honest view, even if the answer is that you do not need me.`,
     faq: [
@@ -251,7 +251,7 @@ Ce que je ne peux pas offrir, c'est un deuxième développeur le jour même. Si 
 
 ## Tarif développeur web freelance et TJM : les ordres de grandeur
 
-Le TJM, ou taux journalier moyen, est le prix facturé pour une journée de travail. Ce n'est pas un salaire : il doit couvrir les charges, les congés, les jours sans mission, le matériel et la prospection. Un TJM de 350 EUR ne veut donc pas dire 350 EUR de revenu net par jour travaillé. Selon les pays, vous entendrez aussi parler de taux horaire ou de tarif journalier : c'est la même idée.
+Le TJM, ou taux journalier moyen, est le prix facturé pour une journée de travail. Ce n'est pas un salaire : il doit couvrir les charges, les congés, les jours sans mission, le matériel et la prospection. Un TJM de 245 EUR ne veut donc pas dire 245 EUR de revenu net par jour travaillé. Selon les pays, vous entendrez aussi parler de taux horaire ou de tarif journalier : c'est la même idée.
 
 Le tarif d'un développeur web freelance varie beaucoup selon le pays, l'expérience et la spécialité : de moins de 300 EUR par jour pour un profil junior à plus de 600 EUR pour un expert sur une technologie pointue, en France ou en Suisse. Les agences facturent en général plus cher, car leur tarif couvre la gestion de projet, la QA, la vente et les frais de structure, et leurs devis pour un MVP vont couramment de 25 000 à 90 000 dollars.
 
@@ -269,7 +269,7 @@ Un tarif plus bas ne fait pas un projet moins cher si le travail est lent ou si 
 
 ## Étape suivante
 
-Utilisez l'[estimateur de prix](/pricing#estimator) pour obtenir une fourchette et un délai pour votre projet, en EUR, USD, GBP, CHF ou CAD. Vous pourrez ensuite le comparer à un devis d'agence que vous auriez reçu.
+Utilisez l'[estimateur de prix](/estimator) pour obtenir une fourchette et un délai pour votre projet, en EUR, USD, GBP, CHF ou CAD. Vous pourrez ensuite le comparer à un devis d'agence que vous auriez reçu.
 
 Pour voir ce que je couvre, du premier appel à la maintenance, consultez la [page des services](/services). Si vous voulez un second avis sur un devis d'agence ou la proposition d'un freelance, réservez un court appel : je vous donnerai mon avis honnête, même s'il s'agit de vous dire que vous n'avez pas besoin de moi.`,
     faq: [

@@ -2,7 +2,8 @@
   "nav": {
     "home": "Accueil",
     "services": "Services",
-    "pricing": "Tarifs"
+    "pricing": "Tarifs",
+    "estimator": "Devis en ligne"
   },
   "common": {
     "from": "à partir de",
@@ -12,7 +13,9 @@
     "currency": "Devise",
     "seeWork": "Voir la réalisation",
     "learnMore": "Détails",
-    "between": "{{low}} à {{high}}"
+    "between": "{{low}} à {{high}}",
+    "regionNote": "Votre région : {{region}}. Facturation en {{currency}}.",
+    "regionNoteLocal": "Votre région : {{region}}. Prix locaux, facturation en {{currency}}."
   },
   "hero": {
     "eyebrow": "Développement de produits en freelance",
@@ -182,7 +185,7 @@
       },
       {
         "question": "Travaillez-vous avec des entreprises en Tunisie ?",
-        "answer": "Oui. Les startups et les entreprises basées en Tunisie ont des prix locaux en dinars tunisiens (TND), et nous pouvons échanger en français, en anglais ou en arabe."
+        "answer": "Oui. Je travaille avec des startups et des entreprises basées en Tunisie, et nous pouvons échanger en français, en anglais ou en arabe."
       },
       {
         "question": "Travaillez-vous seul ou en équipe ?",
@@ -198,7 +201,7 @@
       },
       {
         "question": "Comment se passent les paiements ?",
-        "answer": "Les projets à prix fixe sont payés par jalon, selon un échéancier défini dans le devis avant le démarrage. Les contrats de maintenance sont facturés chaque mois, en EUR, USD, GBP, CHF, CAD ou TND."
+        "answer": "Les projets à prix fixe sont payés par jalon, selon un échéancier défini dans le devis avant le démarrage. Les contrats de maintenance sont facturés chaque mois, dans la devise de votre région."
       },
       {
         "question": "Dans quelles langues travaillez-vous ?",
@@ -215,7 +218,7 @@
   "pricing": {
     "eyebrow": "Tarifs",
     "title": "Des prix clairs pour vos projets web, mobiles et IA",
-    "subtitle": "Un simulateur en deux minutes, des formules, des contrats de maintenance et un TJM, dans votre devise. Chaque projet fait l'objet d'un devis écrit à prix fixe avant le démarrage.",
+    "subtitle": "Des formules, des contrats de maintenance et un TJM, dans votre devise. Chaque projet fait l'objet d'un devis écrit à prix fixe avant le démarrage.",
     "packagesTitle": "Les formules, du MVP au produit complet",
     "packagesSubtitle": "La plupart des projets entrent dans l'une d'elles. Les prix correspondent à la version la plus simple ; votre devis suit votre périmètre.",
     "popular": "La plus choisie",
@@ -230,9 +233,14 @@
     "dayRate": "TJM",
     "hourlyRate": "Taux horaire",
     "thirdParty": "Les prix n'incluent pas les frais tiers, qui restent sur vos propres comptes : hébergement, domaines, frais des stores, API payantes et usage des modèles d'IA. La TVA peut s'appliquer selon votre pays.",
-    "disclaimer": "Les montants dans une autre devise que l'euro sont convertis avec des taux indicatifs, puis arrondis. Les prix en dinars tunisiens (TND) sont des prix locaux, réservés aux clients basés en Tunisie.",
+    "disclaimer": "Les prix suivent votre région, détectée à partir de votre connexion, et vous êtes facturé dans sa devise. Les conversions utilisent des taux indicatifs, arrondis.",
     "quoteSubject": "Demande de devis : formule {{name}}",
-    "planSubject": "Contrat de maintenance : {{name}}"
+    "planSubject": "Contrat de maintenance : {{name}}",
+    "estimatorTeaser": {
+      "title": "Vous hésitez entre deux formules ?",
+      "text": "Le devis en ligne chiffre votre projet en deux minutes et vous remet un devis PDF à partager.",
+      "cta": "Faire mon devis en ligne"
+    }
   },
   "packages": {
     "launch": {
@@ -447,6 +455,8 @@
       "privacy": "Utilisé uniquement pour vous répondre.",
       "error": "L'envoi a échoué. Réessayez, ou passez par le formulaire de contact ci-dessous.",
       "call": "Vous préférez choisir un créneau d'appel ? Ouvrir le formulaire de contact",
+      "whatsapp": "Ou écrivez-moi sur WhatsApp",
+      "whatsappPrefill": "Bonjour Achref, j'ai utilisé votre devis en ligne. Projet : {{project}}. Estimation : {{range}}, {{weeks}}. Pouvons-nous en parler ?",
       "successTitle": "Merci {{name}}, votre estimation est bien envoyée.",
       "successText": "Je réponds en général sous un jour ouvré."
     },
@@ -461,6 +471,63 @@
       "estimate": "Estimation",
       "none": "aucune",
       "line": "{{label}} : {{value}}"
+    },
+    "devis": {
+      "title": "Téléchargez votre devis en PDF",
+      "subtitle": "Choisissez une mise en page. Le PDF reprend chaque ligne, la fourchette et la suite, prêt à partager avec votre équipe.",
+      "templateLabel": "Mise en page",
+      "templates": {
+        "classic": {
+          "label": "Classique",
+          "hint": "Sobre, bleu marine"
+        },
+        "modern": {
+          "label": "Moderne",
+          "hint": "En-tête en couleur"
+        },
+        "minimal": {
+          "label": "Minimal",
+          "hint": "Léger et aéré"
+        }
+      },
+      "download": "Télécharger le PDF",
+      "generating": "Préparation du PDF…",
+      "error": "Le PDF n'a pas pu être créé. Réessayez.",
+      "nameHint": "Ajoutez votre nom ou votre entreprise ci-dessus pour les faire figurer sur le PDF.",
+      "pdf": {
+        "title": "DEVIS ESTIMATIF",
+        "prefix": "DEV",
+        "fileName": "devis-achref-gallaoui",
+        "number": "N° {{number}}",
+        "date": "Date : {{date}}",
+        "issuerRole": "Développeur full-stack freelance",
+        "for": "Préparé pour",
+        "forFallback": "Votre projet",
+        "project": "Projet",
+        "timeline": "Délai",
+        "description": "Désignation",
+        "days": "Jours",
+        "rate": "TJM",
+        "amount": "Montant",
+        "lines": {
+          "base": "{{kind}} : développement principal ({{scope}})",
+          "languages_one": "Une langue d'interface en plus",
+          "languages_other": "{{count}} langues d'interface en plus",
+          "companionMobile": "Application mobile associée (iOS et Android)",
+          "companionDesktop": "Application de bureau associée",
+          "delivery": "Cadrage, tests, mise en ligne et passation",
+          "rush": "Accéléré (+25 %)"
+        },
+        "subtotal": "Estimation de base",
+        "range": "Fourchette attendue après cadrage",
+        "notesTitle": "Conditions",
+        "notes": {
+          "indicative": "Ce devis estimatif est indicatif et sans valeur contractuelle. Un devis ferme vous est remis après un court échange, une fois le périmètre défini.",
+          "excludes": "Hors frais tiers (hébergement, domaines, stores, API payantes, usage de l'IA) et hors TVA le cas échéant.",
+          "currency": "Montants en {{currency}}. La facturation se fait dans la devise de votre région."
+        },
+        "footer": "Devis estimatif réalisé sur {{site}}"
+      }
     }
   },
   "pricingFaq": {
@@ -479,8 +546,8 @@
         "answer": "La plupart des projets sont au forfait, par jalon, validés par écrit avant le démarrage. Le travail continu passe par un contrat de maintenance mensuel ou à l'heure, à partir de 32 euros de l'heure."
       },
       {
-        "question": "Puis-je payer en dinars tunisiens ?",
-        "answer": "Oui, si votre entreprise est basée en Tunisie. Choisissez TND plus haut pour voir les prix locaux : les mêmes formules et contrats de maintenance, au prix du marché tunisien et facturés en dinars."
+        "question": "Dans quelle devise serai-je facturé ?",
+        "answer": "Celle de votre région, détectée à partir de votre connexion : par exemple EUR en Europe, GBP au Royaume-Uni, CHF en Suisse, USD aux États-Unis ou CAD au Canada. Le site affiche ses prix dans cette devise."
       },
       {
         "question": "Qu'est-ce qui n'est pas inclus dans le prix ?",
@@ -495,5 +562,57 @@
         "answer": "Pas toujours. Un site simple peut tourner des mois sans modification, mais les domaines, les certificats, les dépendances et les sauvegardes demandent quand même une surveillance. Un contrat de maintenance s'en charge pour un prix mensuel fixe."
       }
     ]
+  },
+  "estimatorPage": {
+    "eyebrow": "Devis en ligne",
+    "title": "Devis site internet et application en ligne",
+    "subtitle": "Répondez à cinq questions : vous obtenez une fourchette de prix, un délai et un devis PDF à partager. Gratuit, en deux minutes environ.",
+    "how": {
+      "title": "Comment fonctionne le devis en ligne",
+      "steps": [
+        {
+          "title": "Décrivez le projet",
+          "text": "Site internet, boutique, application web, mobile ou de bureau, agent IA, puis sa taille, ses fonctionnalités et ses options."
+        },
+        {
+          "title": "Obtenez votre fourchette",
+          "text": "Calculée à partir de mon TJM et de projets réels, dans la devise de votre région, avec un délai réaliste."
+        },
+        {
+          "title": "Gardez-le ou envoyez-le",
+          "text": "Téléchargez un devis PDF parmi trois mises en page, ou envoyez-le-moi pour recevoir un devis ferme écrit."
+        }
+      ]
+    },
+    "faq": {
+      "title": "Questions sur le devis en ligne",
+      "items": [
+        {
+          "question": "Comment le prix est-il calculé ?",
+          "answer": "Chaque réponse ajoute des jours de travail : le développement de base selon le type et la taille du projet, puis les fonctionnalités, les options et les langues, plus le cadrage, les tests et la mise en ligne. Les jours multipliés par mon TJM donnent l'estimation, et la fourchette couvre ce qu'un court échange révèle souvent."
+        },
+        {
+          "question": "Le devis PDF a-t-il une valeur contractuelle ?",
+          "answer": "Non. C'est un devis estimatif à partager avec votre équipe ou vos associés. Le document qui engage est le devis ferme écrit que je vous envoie après un court échange, une fois le périmètre défini."
+        },
+        {
+          "question": "Dans quelle devise est le devis ?",
+          "answer": "Celle de votre région, détectée à partir de votre connexion, par exemple EUR, USD, GBP, CHF ou CAD. Vous êtes facturé dans la même devise."
+        },
+        {
+          "question": "Que se passe-t-il après l'envoi de mon devis ?",
+          "answer": "Je réponds en général sous un jour ouvré, avec quelques questions ou un créneau d'appel. Le devis ferme suit l'appel, avec ses jalons."
+        },
+        {
+          "question": "Le devis en ligne convient-il à une refonte de site ?",
+          "answer": "Oui. Choisissez le type et la taille de la nouvelle version : la fourchette couvre la refonte. Mentionnez le site actuel en envoyant votre devis, pour que le devis ferme tienne compte de ce qui peut être réutilisé."
+        }
+      ]
+    },
+    "packages": {
+      "title": "Vous préférez une formule fixe ?",
+      "text": "Lancement, MVP, Produit et Croissance, avec la maintenance et un TJM.",
+      "cta": "Voir les tarifs"
+    }
   }
 }

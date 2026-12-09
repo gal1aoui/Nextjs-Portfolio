@@ -6,6 +6,7 @@ import { useEffect, useRef } from "react";
 import {
   CurrencyProvider,
   CurrencySwitcher,
+  RegionNote,
 } from "@/components/pricing/currency";
 import Estimator from "@/components/pricing/estimator";
 import { useTranslation } from "@/i18n/client";
@@ -107,6 +108,7 @@ export default function PricingEstimator({ lng }: { lng: AppLanguage }) {
             </div>
             <div className="flex flex-col items-start gap-3 sm:items-end">
               <CurrencySwitcher />
+              <RegionNote />
               <NextLink
                 className="inline-flex items-center gap-2 text-sm font-medium text-default-500 transition-colors hover:text-foreground"
                 data-cursor="hover"

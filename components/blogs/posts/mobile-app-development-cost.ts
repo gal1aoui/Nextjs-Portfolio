@@ -133,13 +133,13 @@ A web version first is often the cheaper start. Many products begin as a web app
 
 ## My prices and next step
 
-A mobile app (iOS and Android) starts at EUR 4,900 with me, backend and store releases included. With accounts, an admin panel and integrations, my [estimator](/pricing#estimator) puts a small app at EUR 7,800 to 11,500 and 8 to 11 weeks, and it gives the range for your own feature list. A web app and a mobile app together form the Product package, from EUR 10,500. You work with me directly, from the first call to maintenance. See [mobile app services](/services#mobile) for the details.
+A mobile app (iOS and Android) starts at EUR 4,900 with me, backend and store releases included. With accounts, an admin panel and integrations, my [estimator](/estimator) puts a small app at EUR 7,800 to 11,500 and 8 to 11 weeks, and it gives the range for your own feature list. A web app and a mobile app together form the Product package, from EUR 10,500. You work with me directly, from the first call to maintenance. See [mobile app services](/services#mobile) for the details.
 
 I have shipped mobile apps: the 9hiwa Android app, the owner app of 9hiwa Coffee and the technicians' field app on SolarixPro, which is built with React Native.
 
 I am not the best fit for everything. If you need native-only features such as augmented reality, a large team working in parallel or a round-the-clock support contract, an agency may serve you better.
 
-To put a number on your own idea, use the free [price estimator](/pricing#estimator). It works like an app development cost calculator: choose the project type, size, features and options, and you get a range and a timeline in EUR, USD, GBP, CHF or CAD. If the range fits, book a call and tell me what the app must do on day one.`,
+To put a number on your own idea, use the free [price estimator](/estimator). It works like an app development cost calculator: choose the project type, size, features and options, and you get a range and a timeline in EUR, USD, GBP, CHF or CAD. If the range fits, book a call and tell me what the app must do on day one.`,
     faq: [
       {
         question: "How much does it cost to build an app?",
@@ -301,13 +301,13 @@ Commencer par une version web est souvent moins cher. Mon [guide du coût d'un M
 
 ## Mes tarifs et la suite
 
-Une application mobile (iOS et Android) démarre à 4 900 € chez moi, serveur et publication sur les stores compris. Avec des comptes, un espace d'administration et des intégrations, mon [simulateur](/pricing#estimator) situe une petite application entre 7 800 et 11 500 € pour 8 à 11 semaines, et il calcule la fourchette de votre propre liste de fonctionnalités. Une application web et une application mobile ensemble forment la formule Produit, à partir de 10 500 €. Vous travaillez directement avec moi, du premier appel à la maintenance. Voir les [services mobiles](/services#mobile) pour le détail.
+Une application mobile (iOS et Android) démarre à 4 900 € chez moi, serveur et publication sur les stores compris. Avec des comptes, un espace d'administration et des intégrations, mon [simulateur](/estimator) situe une petite application entre 7 800 et 11 500 € pour 8 à 11 semaines, et il calcule la fourchette de votre propre liste de fonctionnalités. Une application web et une application mobile ensemble forment la formule Produit, à partir de 10 500 €. Vous travaillez directement avec moi, du premier appel à la maintenance. Voir les [services mobiles](/services#mobile) pour le détail.
 
 J'ai livré des applications mobiles : l'application Android de 9hiwa, l'application propriétaire de 9hiwa Coffee et l'application terrain des techniciens de SolarixPro, développée avec React Native.
 
 Je ne suis pas le meilleur choix pour tout. Si vous avez besoin de fonctions uniquement natives comme la réalité augmentée, d'une grande équipe qui travaille en parallèle ou d'un contrat de support 24 heures sur 24, une agence vous servira peut-être mieux.
 
-Pour chiffrer votre propre projet, utilisez le [simulateur de prix](/pricing#estimator) gratuit. Il fait office de calculateur de prix d'application : choisissez le type de projet, la taille, les fonctionnalités et les options, et vous obtenez une fourchette et un délai en EUR, USD, GBP, CHF ou CAD. Si la fourchette convient, réservez un appel et dites-moi ce que l'application doit faire dès le premier jour.`,
+Pour chiffrer votre propre projet, utilisez le [simulateur de prix](/estimator) gratuit. Il fait office de calculateur de prix d'application : choisissez le type de projet, la taille, les fonctionnalités et les options, et vous obtenez une fourchette et un délai en EUR, USD, GBP, CHF ou CAD. Si la fourchette convient, réservez un appel et dites-moi ce que l'application doit faire dès le premier jour.`,
     faq: [
       {
         question: "Combien coûte une application mobile ?",

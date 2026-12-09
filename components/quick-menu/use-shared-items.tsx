@@ -15,10 +15,11 @@ import {
   RelatedResumeIcon,
   SendIcon,
   SunFilledIcon,
+  WhatsAppIcon,
 } from "@/components/icons";
 import { useSwitchLanguage } from "@/components/language-switcher";
 import PdfRendererSkeleton from "@/components/pdf-renderer-skeleton";
-import { siteConfig } from "@/config/site";
+import { getWhatsAppHref, siteConfig } from "@/config/site";
 import { useTranslation } from "@/i18n/client";
 import { trackSocialLinkClicked, trackThemeToggle } from "@/lib/analytics";
 import { useModal } from "@/providers/modal-provider";
@@ -31,7 +32,8 @@ const DynamicPdfViewer = dynamic(() => import("@/components/pdf-renderer"), {
 });
 
 const openExternal = (platform: string, url: string) => {
-  trackSocialLinkClicked(platform, url);
+  // Tracked without any prefilled message.
+  trackSocialLinkClicked(platform, url.split("?")[0]);
   window.open(url, "_blank", "noopener,noreferrer");
 };
 
@@ -113,6 +115,15 @@ export function useSharedQuickMenuItems() {
       hint: "↗",
       icon: <LinkedInIcon size={16} />,
       perform: () => openExternal("linkedin", siteConfig.links.linkedin),
+    },
+    {
+      id: "whatsapp",
+      label: `WhatsApp ${siteConfig.phone.display}`,
+      hint: "↗",
+      keywords: "message chat contact phone téléphone numéro number",
+      icon: <WhatsAppIcon size={16} />,
+      perform: () =>
+        openExternal("whatsapp", getWhatsAppHref(t("whatsapp.prefill"))),
     },
     {
       id: "medium",

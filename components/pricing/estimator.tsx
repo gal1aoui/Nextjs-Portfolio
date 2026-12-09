@@ -1,5 +1,7 @@
 "use client";
 
+import type { DevisContent } from "./devis/devis-pdf";
+
 import {
   useEffect,
   useId,
@@ -15,28 +17,41 @@ import StartProjectButton from "@/components/contact/start-project-button";
 import { primaryCta, secondaryCta } from "@/components/ui/cta-classes";
 import {
   DAY_RATE_EUR,
+  RUSH_PRICE_FACTOR,
   carePlans,
   companionAppsByKind,
+  convertFromEur,
   estimateProject,
   extraIds,
   featuresByKind,
   projectKinds,
   scopes,
   type EstimateInput,
+  type EstimateLine,
   type ExtraId,
   type FeatureId,
   type ProjectKind,
   type Scope,
 } from "@/config/pricing";
+import { getWhatsAppHref, siteConfig } from "@/config/site";
 import { useTranslation } from "@/i18n/client";
+import { localizePath } from "@/i18n/routing";
+import { isLanguage } from "@/i18n/settings";
 import {
   trackEmailSent,
   trackEstimateSent,
   trackEstimatorStep,
+  trackSocialLinkClicked,
 } from "@/lib/analytics";
+import { WhatsAppIcon } from "@/components/icons";
 import { sendEmail } from "@/lib/mailer";
 
-import { usePriceFormatter } from "./currency";
+import {
+  useAmountFormatter,
+  useCurrencyFormat,
+  usePriceFormatter,
+} from "./currency";
+import DevisGenerator from "./devis/devis-generator";
 
 /** One question per step, then the estimate with the contact form. */
 const STEPS = [
@@ -228,6 +243,8 @@ export default function Estimator() {
   const { t } = useTranslation("services");
   const { t: tCommon } = useTranslation("common");
   const format = usePriceFormatter();
+  const formatAmount = useAmountFormatter();
+  const { currency, locale, language } = useCurrencyFormat();
   const id = useId();
 
   const [answers, setAnswers] = useState<Answers>(INITIAL_ANSWERS);
@@ -354,6 +371,142 @@ export default function Estimator() {
     ...answerRows,
     { label: t("estimator.summary.estimate"), value: `${range}, ${weeks}` },
   ].map(({ label, value }) => t("estimator.summary.line", { label, value }));
+
+  const lineLabel = (lineId: EstimateLine["id"]) => {
+    if (lineId.startsWith("feature.")) {
+      return t(`estimator.features.${lineId.slice("feature.".length)}`);
+    }
+    if (lineId.startsWith("extra.")) {
+      return t(`estimator.extras.${lineId.slice("extra.".length)}`);
+    }
+    if (lineId === "base") {
+      return t("estimator.devis.pdf.lines.base", {
+        kind: kindLabel,
+        scope: scopeLabel,
+      });
+    }
+
+    return t(`estimator.devis.pdf.lines.${lineId}`, {
+      count: answers.languages - 1,
+    });
+  };
+
+  /**
+   * The estimate as a devis: each line in half days at the day rate of the
+   * selected currency, so every row and the total add up exactly.
+   */
+  const buildDevis = () => {
+    if (!estimate) throw new Error("No estimate yet");
+
+    const now = new Date();
+    const stamp = now.toISOString().slice(0, 10).replace(/-/g, "");
+    const number = `${t("estimator.devis.pdf.prefix")}-${stamp}-${Math.random()
+      .toString(36)
+      .slice(2, 6)
+      .toUpperCase()}`;
+    const dayRate = convertFromEur(DAY_RATE_EUR, currency);
+    const dayCount = new Intl.NumberFormat(locale, {
+      maximumFractionDigits: 1,
+    });
+    const items = estimate.lines.map((line) => {
+      const days = Math.max(0.5, Math.round(line.days * 2) / 2);
+
+      return { description: lineLabel(line.id), days, amount: days * dayRate };
+    });
+    const buildTotal = items.reduce((sum, item) => sum + item.amount, 0);
+    const rushAmount = estimate.rush
+      ? Math.round(buildTotal * (RUSH_PRICE_FACTOR - 1))
+      : 0;
+    const company = contact.company.trim();
+    const client = [company, contact.name.trim(), contact.email.trim()].filter(
+      Boolean,
+    );
+    const site = siteConfig.url.replace(/^https?:\/\//, "");
+    const pageLanguage = isLanguage(language) ? language : "en";
+    const title = t("estimator.devis.pdf.title");
+
+    const content: DevisContent = {
+      language: pageLanguage === "fr" ? "fr-FR" : "en-US",
+      documentTitle: `${title} ${number}`,
+      title,
+      number: t("estimator.devis.pdf.number", { number }),
+      date: t("estimator.devis.pdf.date", {
+        date: new Intl.DateTimeFormat(
+          pageLanguage === "fr" ? "fr-FR" : "en-US",
+          { dateStyle: "long" },
+        ).format(now),
+      }),
+      issuer: {
+        name: siteConfig.author,
+        lines: [
+          t("estimator.devis.pdf.issuerRole"),
+          site,
+          `WhatsApp ${siteConfig.phone.display}`,
+        ],
+      },
+      clientLabel: t("estimator.devis.pdf.for"),
+      client: client.length ? client : [t("estimator.devis.pdf.forFallback")],
+      projectLabel: t("estimator.devis.pdf.project"),
+      project: `${kindLabel} (${scopeLabel})`,
+      timelineLabel: t("estimator.devis.pdf.timeline"),
+      timeline: weeks,
+      columns: {
+        description: t("estimator.devis.pdf.description"),
+        days: t("estimator.devis.pdf.days"),
+        rate: t("estimator.devis.pdf.rate"),
+        amount: t("estimator.devis.pdf.amount"),
+      },
+      lines: [
+        ...items.map((item) => ({
+          description: item.description,
+          days: dayCount.format(item.days),
+          rate: formatAmount(dayRate),
+          amount: formatAmount(item.amount),
+        })),
+        ...(estimate.rush
+          ? [
+              {
+                description: t("estimator.devis.pdf.lines.rush"),
+                days: "",
+                rate: "",
+                amount: formatAmount(rushAmount),
+              },
+            ]
+          : []),
+      ],
+      subtotalLabel: t("estimator.devis.pdf.subtotal"),
+      subtotal: formatAmount(buildTotal + rushAmount),
+      rangeLabel: t("estimator.devis.pdf.range"),
+      range,
+      details: [
+        { label: t("estimator.result.package"), value: packageName },
+        ...(carePlan
+          ? [
+              {
+                label: t("estimator.result.carePlan"),
+                value: `${t(`care.${carePlan.id}.name`)}, ${format(
+                  carePlan.monthlyEur,
+                )} ${t("common.perMonth")}`,
+              },
+            ]
+          : []),
+      ],
+      notesTitle: t("estimator.devis.pdf.notesTitle"),
+      notes: [
+        t("estimator.devis.pdf.notes.indicative"),
+        t("estimator.devis.pdf.notes.excludes"),
+        t("estimator.devis.pdf.notes.currency", { currency }),
+      ],
+      footer: t("estimator.devis.pdf.footer", {
+        site: `${site}${localizePath(pageLanguage, "/estimator")}`,
+      }),
+    };
+
+    return {
+      content,
+      fileName: `${t("estimator.devis.pdf.fileName")}-${number}.pdf`,
+    };
+  };
 
   const canContinue =
     (stepId !== "kind" || kind !== null) &&
@@ -528,6 +681,7 @@ export default function Estimator() {
   return (
     <div
       ref={cardRef}
+      data-floating-avoid
       className="scroll-mt-24 rounded-3xl border border-default-200 bg-default-50/40 p-5 sm:p-8"
     >
       <div className="flex items-center justify-between gap-4">
@@ -785,219 +939,255 @@ export default function Estimator() {
           ) : null}
 
           {stepId === "result" && estimate ? (
-            <div className="grid gap-8 lg:grid-cols-2">
-              <div>
-                <div className="rounded-2xl border border-primary/30 bg-gradient-to-br from-primary/10 to-secondary/10 p-5 sm:p-6">
-                  <p className="text-sm text-default-500">
-                    {t("estimator.result.range")}
-                  </p>
-                  <p className="mt-1 text-3xl font-extrabold leading-tight">
-                    {range}
-                  </p>
-                  <dl className="mt-5 space-y-3 text-sm">
-                    <div className="flex justify-between gap-4">
-                      <dt className="text-default-500">
-                        {t("estimator.result.timeline")}
-                      </dt>
-                      <dd className="text-right font-semibold">{weeks}</dd>
-                    </div>
-                    <div className="flex justify-between gap-4">
-                      <dt className="text-default-500">
-                        {t("estimator.result.package")}
-                      </dt>
-                      <dd className="text-right font-semibold">
-                        {packageName}
-                      </dd>
-                    </div>
-                    {carePlan ? (
+            <>
+              <div className="grid gap-8 lg:grid-cols-2">
+                <div>
+                  <div className="rounded-2xl border border-primary/30 bg-gradient-to-br from-primary/10 to-secondary/10 p-5 sm:p-6">
+                    <p className="text-sm text-default-500">
+                      {t("estimator.result.range")}
+                    </p>
+                    <p className="mt-1 text-3xl font-extrabold leading-tight">
+                      {range}
+                    </p>
+                    <dl className="mt-5 space-y-3 text-sm">
                       <div className="flex justify-between gap-4">
                         <dt className="text-default-500">
-                          {t("estimator.result.carePlan")}
+                          {t("estimator.result.timeline")}
+                        </dt>
+                        <dd className="text-right font-semibold">{weeks}</dd>
+                      </div>
+                      <div className="flex justify-between gap-4">
+                        <dt className="text-default-500">
+                          {t("estimator.result.package")}
                         </dt>
                         <dd className="text-right font-semibold">
-                          {t(`care.${carePlan.id}.name`)}
-                          <span className="block whitespace-nowrap font-normal text-default-500">
-                            {format(carePlan.monthlyEur)} {t("common.perMonth")}
-                          </span>
+                          {packageName}
                         </dd>
                       </div>
-                    ) : null}
+                      {carePlan ? (
+                        <div className="flex justify-between gap-4">
+                          <dt className="text-default-500">
+                            {t("estimator.result.carePlan")}
+                          </dt>
+                          <dd className="text-right font-semibold">
+                            {t(`care.${carePlan.id}.name`)}
+                            <span className="block whitespace-nowrap font-normal text-default-500">
+                              {format(carePlan.monthlyEur)}{" "}
+                              {t("common.perMonth")}
+                            </span>
+                          </dd>
+                        </div>
+                      ) : null}
+                    </dl>
+                  </div>
+
+                  <h4 className="mt-6 text-xs font-semibold uppercase tracking-wider text-default-500">
+                    {t("estimator.answers")}
+                  </h4>
+                  <dl className="mt-3 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 text-sm">
+                    {answerRows.map((row) => (
+                      <div key={row.key} className="contents">
+                        <dt className="text-default-500">{row.label}</dt>
+                        <dd className="font-medium">{row.value}</dd>
+                      </div>
+                    ))}
                   </dl>
                 </div>
 
-                <h4 className="mt-6 text-xs font-semibold uppercase tracking-wider text-default-500">
-                  {t("estimator.answers")}
-                </h4>
-                <dl className="mt-3 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 text-sm">
-                  {answerRows.map((row) => (
-                    <div key={row.key} className="contents">
-                      <dt className="text-default-500">{row.label}</dt>
-                      <dd className="font-medium">{row.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-
-              {status === "sent" ? (
-                <div
-                  className="flex h-fit flex-col items-start gap-3 rounded-2xl border border-success/40 bg-success/10 p-6"
-                  role="status"
-                >
-                  <span
-                    aria-hidden
-                    className="flex h-10 w-10 items-center justify-center rounded-full bg-success text-success-foreground"
-                  >
-                    <CheckMark className="h-5 w-5" />
-                  </span>
-                  <p
-                    ref={successRef}
-                    className="text-lg font-bold outline-none"
-                    tabIndex={-1}
-                  >
-                    {t("estimator.contact.successTitle", { name: firstName })}
-                  </p>
-                  <p className="text-sm text-default-600">
-                    {t("estimator.contact.successText")}
-                  </p>
-                </div>
-              ) : (
-                <form noValidate className="relative" onSubmit={handleSubmit}>
-                  <h4 className="text-lg font-bold">
-                    {t("estimator.contact.title")}
-                  </h4>
-                  <p className="mt-1 text-sm text-default-500">
-                    {t("estimator.contact.subtitle")}
-                  </p>
-
-                  <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                    <Field
-                      error={errors.name}
-                      id={`${id}-name`}
-                      label={t("estimator.contact.name")}
-                    >
-                      <input
-                        ref={nameRef}
-                        aria-describedby={
-                          errors.name ? `${id}-name-error` : undefined
-                        }
-                        aria-invalid={Boolean(errors.name)}
-                        autoComplete="name"
-                        className={inputClass}
-                        id={`${id}-name`}
-                        maxLength={120}
-                        name="name"
-                        type="text"
-                        value={contact.name}
-                        onChange={(event) =>
-                          updateContact("name", event.target.value)
-                        }
-                      />
-                    </Field>
-                    <Field
-                      error={errors.email}
-                      id={`${id}-email`}
-                      label={t("estimator.contact.email")}
-                    >
-                      <input
-                        ref={emailRef}
-                        aria-describedby={
-                          errors.email ? `${id}-email-error` : undefined
-                        }
-                        aria-invalid={Boolean(errors.email)}
-                        autoComplete="email"
-                        className={inputClass}
-                        id={`${id}-email`}
-                        inputMode="email"
-                        maxLength={200}
-                        name="email"
-                        type="email"
-                        value={contact.email}
-                        onChange={(event) =>
-                          updateContact("email", event.target.value)
-                        }
-                      />
-                    </Field>
-                  </div>
-                  <div className="mt-4 space-y-4">
-                    <Field
-                      id={`${id}-company`}
-                      label={t("estimator.contact.company")}
-                    >
-                      <input
-                        autoComplete="organization"
-                        className={inputClass}
-                        id={`${id}-company`}
-                        maxLength={120}
-                        name="company"
-                        type="text"
-                        value={contact.company}
-                        onChange={(event) =>
-                          updateContact("company", event.target.value)
-                        }
-                      />
-                    </Field>
-                    <Field
-                      id={`${id}-message`}
-                      label={t("estimator.contact.message")}
-                    >
-                      <textarea
-                        className={`${inputClass} resize-y`}
-                        id={`${id}-message`}
-                        maxLength={2000}
-                        name="message"
-                        placeholder={t("estimator.contact.messagePlaceholder")}
-                        rows={3}
-                        value={contact.message}
-                        onChange={(event) =>
-                          updateContact("message", event.target.value)
-                        }
-                      />
-                    </Field>
-                  </div>
-
+                {status === "sent" ? (
                   <div
-                    aria-hidden
-                    className="absolute -left-[9999px] h-px w-px overflow-hidden"
+                    className="flex h-fit flex-col items-start gap-3 rounded-2xl border border-success/40 bg-success/10 p-6"
+                    role="status"
                   >
-                    <input
-                      autoComplete="off"
-                      name="website"
+                    <span
+                      aria-hidden
+                      className="flex h-10 w-10 items-center justify-center rounded-full bg-success text-success-foreground"
+                    >
+                      <CheckMark className="h-5 w-5" />
+                    </span>
+                    <p
+                      ref={successRef}
+                      className="text-lg font-bold outline-none"
                       tabIndex={-1}
-                      type="text"
-                      value={contact.website}
-                      onChange={(event) =>
-                        updateContact("website", event.target.value)
-                      }
-                    />
-                  </div>
-
-                  <button
-                    className={`${primaryCta} mt-5 w-full disabled:cursor-wait disabled:opacity-70`}
-                    disabled={status === "sending"}
-                    type="submit"
-                  >
-                    {status === "sending"
-                      ? t("estimator.contact.sending")
-                      : t("estimator.contact.send")}
-                  </button>
-                  <p className="mt-3 text-xs text-default-500">
-                    {t("estimator.contact.privacy")}
-                  </p>
-                  {status === "error" ? (
-                    <p className="mt-3 text-sm text-danger" role="alert">
-                      {t("estimator.contact.error")}
+                    >
+                      {t("estimator.contact.successTitle", { name: firstName })}
                     </p>
-                  ) : null}
-                  <StartProjectButton
-                    className="mt-4 text-left text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                    prefill={() => ({ subject, brief: briefLines.join("\n") })}
-                    source="estimator_call"
-                  >
-                    {t("estimator.contact.call")}
-                  </StartProjectButton>
-                </form>
-              )}
-            </div>
+                    <p className="text-sm text-default-600">
+                      {t("estimator.contact.successText")}
+                    </p>
+                  </div>
+                ) : (
+                  <form noValidate className="relative" onSubmit={handleSubmit}>
+                    <h4 className="text-lg font-bold">
+                      {t("estimator.contact.title")}
+                    </h4>
+                    <p className="mt-1 text-sm text-default-500">
+                      {t("estimator.contact.subtitle")}
+                    </p>
+
+                    <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                      <Field
+                        error={errors.name}
+                        id={`${id}-name`}
+                        label={t("estimator.contact.name")}
+                      >
+                        <input
+                          ref={nameRef}
+                          aria-describedby={
+                            errors.name ? `${id}-name-error` : undefined
+                          }
+                          aria-invalid={Boolean(errors.name)}
+                          autoComplete="name"
+                          className={inputClass}
+                          id={`${id}-name`}
+                          maxLength={120}
+                          name="name"
+                          type="text"
+                          value={contact.name}
+                          onChange={(event) =>
+                            updateContact("name", event.target.value)
+                          }
+                        />
+                      </Field>
+                      <Field
+                        error={errors.email}
+                        id={`${id}-email`}
+                        label={t("estimator.contact.email")}
+                      >
+                        <input
+                          ref={emailRef}
+                          aria-describedby={
+                            errors.email ? `${id}-email-error` : undefined
+                          }
+                          aria-invalid={Boolean(errors.email)}
+                          autoComplete="email"
+                          className={inputClass}
+                          id={`${id}-email`}
+                          inputMode="email"
+                          maxLength={200}
+                          name="email"
+                          type="email"
+                          value={contact.email}
+                          onChange={(event) =>
+                            updateContact("email", event.target.value)
+                          }
+                        />
+                      </Field>
+                    </div>
+                    <div className="mt-4 space-y-4">
+                      <Field
+                        id={`${id}-company`}
+                        label={t("estimator.contact.company")}
+                      >
+                        <input
+                          autoComplete="organization"
+                          className={inputClass}
+                          id={`${id}-company`}
+                          maxLength={120}
+                          name="company"
+                          type="text"
+                          value={contact.company}
+                          onChange={(event) =>
+                            updateContact("company", event.target.value)
+                          }
+                        />
+                      </Field>
+                      <Field
+                        id={`${id}-message`}
+                        label={t("estimator.contact.message")}
+                      >
+                        <textarea
+                          className={`${inputClass} resize-y`}
+                          id={`${id}-message`}
+                          maxLength={2000}
+                          name="message"
+                          placeholder={t(
+                            "estimator.contact.messagePlaceholder",
+                          )}
+                          rows={3}
+                          value={contact.message}
+                          onChange={(event) =>
+                            updateContact("message", event.target.value)
+                          }
+                        />
+                      </Field>
+                    </div>
+
+                    <div
+                      aria-hidden
+                      className="absolute -left-[9999px] h-px w-px overflow-hidden"
+                    >
+                      <input
+                        autoComplete="off"
+                        name="website"
+                        tabIndex={-1}
+                        type="text"
+                        value={contact.website}
+                        onChange={(event) =>
+                          updateContact("website", event.target.value)
+                        }
+                      />
+                    </div>
+
+                    <button
+                      className={`${primaryCta} mt-5 w-full disabled:cursor-wait disabled:opacity-70`}
+                      disabled={status === "sending"}
+                      type="submit"
+                    >
+                      {status === "sending"
+                        ? t("estimator.contact.sending")
+                        : t("estimator.contact.send")}
+                    </button>
+                    <p className="mt-3 text-xs text-default-500">
+                      {t("estimator.contact.privacy")}
+                    </p>
+                    {status === "error" ? (
+                      <p className="mt-3 text-sm text-danger" role="alert">
+                        {t("estimator.contact.error")}
+                      </p>
+                    ) : null}
+                    <StartProjectButton
+                      className="mt-4 text-left text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                      prefill={() => ({
+                        subject,
+                        brief: briefLines.join("\n"),
+                      })}
+                      source="estimator_call"
+                    >
+                      {t("estimator.contact.call")}
+                    </StartProjectButton>
+                    <a
+                      className="mt-3 flex w-fit items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                      href={getWhatsAppHref(
+                        t("estimator.contact.whatsappPrefill", {
+                          project: `${kindLabel} (${scopeLabel})`,
+                          range,
+                          weeks,
+                        }),
+                      )}
+                      rel="noopener noreferrer"
+                      target="_blank"
+                      onClick={() =>
+                        trackSocialLinkClicked(
+                          "whatsapp",
+                          siteConfig.links.whatsapp,
+                        )
+                      }
+                    >
+                      <WhatsAppIcon size={16} />
+                      {t("estimator.contact.whatsapp")}
+                    </a>
+                  </form>
+                )}
+              </div>
+              <DevisGenerator
+                buildContent={buildDevis}
+                hasClient={Boolean(
+                  contact.name.trim() || contact.company.trim(),
+                )}
+                kind={kind ?? ""}
+              />
+            </>
           ) : null}
         </div>
       </div>

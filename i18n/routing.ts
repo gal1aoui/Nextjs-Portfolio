@@ -2,12 +2,35 @@ import { siteConfig } from "@/config/site";
 
 import { fallbackLng, isLanguage, type AppLanguage } from "./settings";
 
-export function localizePath(lng: AppLanguage, path: string) {
-  const normalizedPath = path === "/" ? "" : path.replace(/\/+$/, "");
+/**
+ * Pages whose URL is translated, by route key. Code links to the key
+ * ("/estimator") and localizePath swaps in the slug people search for in
+ * each language; proxy.ts redirects the other spellings to it.
+ */
+export const translatedSlugs: Record<string, Record<AppLanguage, string>> = {
+  "/estimator": { en: "/cost-calculator", fr: "/devis-en-ligne" },
+};
 
-  return normalizedPath ? `/${lng}${normalizedPath}` : `/${lng}`;
+/** The route key for a language-less path, e.g. "/devis-en-ligne". */
+export function getRouteKey(path: string) {
+  for (const [key, slugs] of Object.entries(translatedSlugs)) {
+    if (path === key || Object.values(slugs).includes(path)) return key;
+  }
+
+  return path;
 }
 
+export function localizePath(lng: AppLanguage, path: string) {
+  // Keeps any "#hash" or "?query" after the translated slug.
+  const [, base = "", suffix = ""] = path.match(/^([^?#]*)(.*)$/) ?? [];
+  const translated = translatedSlugs[base]?.[lng] ?? base;
+  const normalizedPath =
+    translated === "/" ? "" : translated.replace(/\/+$/, "");
+
+  return `/${lng}${normalizedPath}${suffix}`;
+}
+
+/** The path without its language prefix, as a route key (see above). */
 export function getPathWithoutLanguage(pathname: string) {
   const segments = pathname.split("/");
   const maybeLanguage = segments[1];
@@ -15,7 +38,7 @@ export function getPathWithoutLanguage(pathname: string) {
   if (maybeLanguage && isLanguage(maybeLanguage)) {
     const remainingPath = segments.slice(2).join("/");
 
-    return remainingPath ? `/${remainingPath}` : "/";
+    return remainingPath ? getRouteKey(`/${remainingPath}`) : "/";
   }
 
   return pathname || "/";
@@ -41,6 +64,7 @@ export function getNavbarSelectedKey(pathname: string) {
   if (localizedPath.startsWith("/blogs")) return "/blogs";
   if (localizedPath.startsWith("/services")) return "/services";
   if (localizedPath.startsWith("/pricing")) return "/pricing";
+  if (localizedPath === "/estimator") return "/estimator";
 
   return localizedPath;
 }

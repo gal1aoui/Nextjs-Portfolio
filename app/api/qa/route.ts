@@ -1,5 +1,6 @@
 import OpenAI from "openai";
 
+import { availableCurrencies, isLocalCurrency } from "@/config/pricing";
 import { isLanguage, type AppLanguage } from "@/i18n/settings";
 import { buildSystemPrompt } from "@/lib/qa/knowledge";
 import { QUICK_LINK_TOKEN_PATTERN, quickLinksFor } from "@/lib/qa/quick-links";
@@ -254,6 +255,11 @@ export async function POST(req: Request) {
     return Response.json({ error: "rate_limited" }, { status: 429 });
   }
 
+  // Local TND prices go into the prompt only for visitors in Tunisia.
+  const localPrices = availableCurrencies(
+    req.headers.get("x-vercel-ip-country"),
+  ).some(isLocalCurrency);
+
   const nim = new OpenAI({
     apiKey: process.env.NVIDIA_API_KEY,
     baseURL: NIM_BASE_URL,
@@ -262,7 +268,10 @@ export async function POST(req: Request) {
   const params: OpenAI.Chat.Completions.ChatCompletionCreateParamsStreaming = {
     model: QA_MODEL,
     messages: [
-      { role: "system", content: buildSystemPrompt(request.language) },
+      {
+        role: "system",
+        content: buildSystemPrompt(request.language, { localPrices }),
+      },
       ...request.history,
       { role: "user", content: request.message },
     ],

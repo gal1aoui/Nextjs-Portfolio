@@ -3,8 +3,13 @@
 import { Link } from "@heroui/link";
 
 import ExperienceModeToggle from "@/components/experience-mode/experience-mode-toggle";
-import { GithubIcon, LinkedInIcon, MediumIcon } from "@/components/icons";
-import { siteConfig } from "@/config/site";
+import {
+  GithubIcon,
+  LinkedInIcon,
+  MediumIcon,
+  WhatsAppIcon,
+} from "@/components/icons";
+import { getWhatsAppHref, siteConfig } from "@/config/site";
 import { useTranslation } from "@/i18n/client";
 import { trackSocialLinkClicked } from "@/lib/analytics";
 
@@ -12,6 +17,7 @@ import { useLenis } from "../hooks/use-lenis";
 
 export default function ModernFooter() {
   const { t: tModern } = useTranslation("modern");
+  const { t: tCommon } = useTranslation("common");
   const lenis = useLenis();
 
   const handleBackToTop = () => {
@@ -41,6 +47,12 @@ export default function ModernFooter() {
       label: "Medium",
       icon: <MediumIcon size={22} />,
     },
+    {
+      key: "whatsapp",
+      href: getWhatsAppHref(tCommon("whatsapp.prefill")),
+      label: `WhatsApp ${siteConfig.phone.display}`,
+      icon: <WhatsAppIcon size={22} />,
+    },
   ];
 
   return (
@@ -58,7 +70,10 @@ export default function ModernFooter() {
               aria-label={social.label}
               color="foreground"
               href={social.href}
-              onClick={() => trackSocialLinkClicked(social.key, social.href)}
+              onClick={() =>
+                // Without the prefilled message, which is not a destination.
+                trackSocialLinkClicked(social.key, social.href.split("?")[0])
+              }
             >
               {social.icon}
             </Link>

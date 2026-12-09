@@ -130,7 +130,7 @@ I am not the right choice for everyone. If you need five people building in para
 
 ## Next step: put a number on your idea
 
-Run your idea through the free [price estimator](/pricing#estimator). Pick the project type, size, features and options, and you get a price range and a timeline in EUR, USD, GBP, CHF or CAD. You can also compare the fixed [packages](/pricing#packages).
+Run your idea through the free [price estimator](/estimator). Pick the project type, size, features and options, and you get a price range and a timeline in EUR, USD, GBP, CHF or CAD. You can also compare the fixed [packages](/pricing#packages).
 
 If the range fits your budget, book a call and bring your one-sentence workflow. I will tell you honestly what to build first, what to leave out, and whether I am the right person for it.`,
     faq: [
@@ -288,7 +288,7 @@ Je ne suis pas le bon choix pour tout le monde. Si vous avez besoin de cinq pers
 
 ## Prochaine étape : chiffrer votre idée
 
-Passez votre idée dans le [simulateur de prix](/pricing#estimator) gratuit. Choisissez le type de projet, la taille, les fonctionnalités et les options : vous obtenez une fourchette de prix et un délai en EUR, USD, GBP, CHF ou CAD. Vous pouvez aussi comparer les [forfaits](/pricing#packages) fixes.
+Passez votre idée dans le [simulateur de prix](/estimator) gratuit. Choisissez le type de projet, la taille, les fonctionnalités et les options : vous obtenez une fourchette de prix et un délai en EUR, USD, GBP, CHF ou CAD. Vous pouvez aussi comparer les [forfaits](/pricing#packages) fixes.
 
 Si la fourchette correspond à votre budget, réservez un appel et venez avec votre parcours en une phrase. Je vous dirai honnêtement quoi construire en premier, quoi laisser de côté, et si je suis la bonne personne pour le faire.`,
     faq: [

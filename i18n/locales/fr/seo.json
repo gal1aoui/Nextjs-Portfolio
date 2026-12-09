@@ -43,20 +43,17 @@
       ]
     },
     "pricing": {
-      "title": "Tarifs et simulateur de prix de projet",
-      "description": "Simulateur gratuit en deux minutes pour un site, un MVP, une application mobile ou un agent IA, plus formules et maintenance, en euros ou en dinars (TND).",
+      "title": "Tarifs : formules, maintenance et TJM",
+      "description": "Formules au forfait du MVP au produit complet, maintenance mensuelle et TJM, dans la devise de votre région.",
       "keywords": [
-        "devis site internet",
         "prix site web tunisie",
         "prix création site web tunisie",
         "tarif développeur freelance tunisie",
-        "simulateur prix site web",
-        "coût création application",
-        "prix application mobile",
-        "devis création site internet",
         "prix site internet",
         "coût développement mvp",
-        "tarif développeur freelance"
+        "prix application mobile",
+        "tarif développeur freelance",
+        "tjm développeur freelance"
       ]
     },
     "projects": {
@@ -74,6 +71,22 @@
     "skills": {
       "title": "Compétences et stack technique",
       "description": "La stack derrière chaque projet : Next.js, React, React Native, Node.js, NestJS, PostgreSQL, outils d'IA et de LLM, Docker, CI/CD et tests."
+    },
+    "estimator": {
+      "title": "Devis site internet et application en ligne",
+      "description": "Devis site internet gratuit en ligne : cinq questions pour une fourchette de prix, un délai et un devis PDF à télécharger. Site, application web ou mobile, agent IA.",
+      "keywords": [
+        "devis site internet",
+        "devis création site internet",
+        "devis pour site internet",
+        "devis site internet en ligne",
+        "devis gratuit site internet",
+        "devis site internet pdf",
+        "exemple devis site internet",
+        "devis site web tunisie",
+        "coût création application",
+        "simulateur prix site web"
+      ]
     }
   }
 }

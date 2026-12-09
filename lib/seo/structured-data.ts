@@ -1,5 +1,5 @@
 import type { Blog, BlogFaq } from "@/components/blogs/types";
-import { currencies } from "@/config/pricing";
+import { currencies, isLocalCurrency } from "@/config/pricing";
 import { siteConfig } from "@/config/site";
 import { getAbsoluteLocalizedUrl } from "@/i18n/routing";
 import type { AppLanguage } from "@/i18n/settings";
@@ -76,6 +76,7 @@ export function personJsonLd(lng: AppLanguage) {
         ? "Développeur full-stack freelance, IA et mobile"
         : "Freelance full-stack, AI and mobile developer",
     worksFor: { "@id": BUSINESS_ID },
+    telephone: siteConfig.phone.e164,
     knowsLanguage: ["en", "fr", "ar"],
     knowsAbout: KNOWS_ABOUT,
     sameAs: [
@@ -105,8 +106,19 @@ export function businessJsonLd(lng: AppLanguage, description: string) {
     address: { "@type": "PostalAddress", addressCountry: "TN" },
     areaServed: AREA_SERVED.map((name) => ({ "@type": "Country", name })),
     availableLanguage: ["English", "French", "Arabic"],
+    telephone: siteConfig.phone.e164,
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      telephone: siteConfig.phone.e164,
+      url: siteConfig.links.whatsapp,
+      availableLanguage: ["English", "French", "Arabic"],
+    },
     priceRange: "€€",
-    currenciesAccepted: currencies.join(", "),
+    // Public to every crawler, so no local currency (TND is for Tunisia only).
+    currenciesAccepted: currencies
+      .filter((code) => !isLocalCurrency(code))
+      .join(", "),
     knowsAbout: KNOWS_ABOUT,
     sameAs: [siteConfig.links.linkedin, siteConfig.links.github],
   };
@@ -221,6 +233,26 @@ export function offerCatalogJsonLd(name: string, offers: OfferInput[]) {
         provider: { "@id": BUSINESS_ID },
       },
     })),
+  };
+}
+
+/** A free tool on the site, such as the cost calculator. */
+export function webApplicationJsonLd(
+  lng: AppLanguage,
+  app: { name: string; description: string; url: string },
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: app.name,
+    description: app.description,
+    url: app.url,
+    inLanguage: lng,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Any",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" },
+    provider: { "@id": BUSINESS_ID },
   };
 }
 
