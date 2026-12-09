@@ -2,7 +2,7 @@
 
 import { useParams } from "next/navigation";
 
-import { getResumeFileName, siteConfig } from "@/config/site";
+import { getResumeFileName, getWhatsAppHref, siteConfig } from "@/config/site";
 import { useTranslation } from "@/i18n/client";
 import { fallbackLng, isLanguage } from "@/i18n/settings";
 import {
@@ -57,6 +57,23 @@ export function QaLinkedInLink() {
       onClick={() => trackQaQuickLinkClicked("linkedin")}
     >
       {t("qa.quickLinks.linkedin")}
+    </a>
+  );
+}
+
+/** `[[whatsapp]]` — a direct chat, offered with the contact form. */
+export function QaWhatsAppLink() {
+  const { t } = useTranslation("common");
+
+  return (
+    <a
+      className={CHIP}
+      href={getWhatsAppHref(t("whatsapp.prefill"))}
+      rel="noopener noreferrer"
+      target="_blank"
+      onClick={() => trackQaQuickLinkClicked("whatsapp")}
+    >
+      {t("qa.quickLinks.whatsapp")}
     </a>
   );
 }

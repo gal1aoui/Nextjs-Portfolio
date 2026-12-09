@@ -40,11 +40,24 @@ The model is a reasoning model but runs with `reasoning_budget: 0` — the
 `<think>` block is stripped before it reaches the client, so any budget is time
 the visitor spends watching a typing indicator (~16s at 1024, ~1s at 0).
 
+## Pricing regions
+
+Prices and invoices follow the visitor's country: `proxy.ts` copies
+`x-vercel-ip-country` into the `visitor-country` cookie. TND (local Tunisian
+prices) is shown only when that country is `TN`, never from a time zone or
+locale guess (`availableCurrencies` in `config/pricing.ts`). Shared copy,
+meta and JSON-LD never mention TND or local prices; the region note and the
+QA prompt (`buildSystemPrompt(..., { localPrices })`) add them for Tunisia.
+Locally there is no country header: set the cookie by hand to test.
+
 ## Env vars
 
 - `NVIDIA_API_KEY` — QA bot free-text answers (optional; canned mode without it)
 - `RESEND_API_KEY` — contact form email
 - `CONTACT_EMAIL` — contact form recipient (optional override)
+- `RESEND_FROM` — sender on a Resend-verified domain (optional). Without it
+  mail goes from `onboarding@resend.dev`, which Resend only delivers to the
+  Resend account's own address, so `CONTACT_EMAIL` must be that address
 - `NEXT_PUBLIC_GA_ID` — Google Analytics 4 measurement id (optional; GA off without it)
 - `NEXT_PUBLIC_MIXPANEL_TOKEN` — Mixpanel project token (optional; Mixpanel off without it)
 

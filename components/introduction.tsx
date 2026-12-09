@@ -14,7 +14,7 @@ import {
   trackProjectInquiryStarted,
   trackSocialLinkClicked,
 } from "@/lib/analytics";
-import { siteConfig } from "@/config/site";
+import { getWhatsAppHref, siteConfig } from "@/config/site";
 
 import {
   GithubIcon,
@@ -22,6 +22,7 @@ import {
   MediumIcon,
   PricingIcon,
   RelatedContactIcon,
+  WhatsAppIcon,
 } from "./icons";
 import { Button } from "./ui/button";
 import ContactFormSkeleton from "./contact/contact-form-skeleton";
@@ -37,6 +38,7 @@ const DynamicContactForm = dynamic(() => import("./contact/contact-form"), {
 export default function Introduction() {
   const { openModal } = useModal();
   const { t } = useTranslation("home");
+  const { t: tCommon } = useTranslation("common");
   const params = useParams<{ lng?: string }>();
   const lng = params?.lng && isLanguage(params.lng) ? params.lng : fallbackLng;
 
@@ -73,7 +75,7 @@ export default function Introduction() {
             <Button
               as={NextLink}
               endContent={<PricingIcon size={18} />}
-              href={localizePath(lng, "/pricing#estimator")}
+              href={localizePath(lng, "/estimator")}
               size="md"
             >
               {t("intro.estimate")}
@@ -81,7 +83,10 @@ export default function Introduction() {
           </Tooltip>
         </div>
 
-        <div className="flex gap-12 items-center mx-auto md:mx-0 mb-4">
+        <div
+          data-floating-avoid
+          className="flex gap-12 items-center mx-auto md:mx-0 mb-4"
+        >
           <Tooltip content={t("intro.social.linkedin")} placement="top">
             <Link
               isExternal
@@ -120,6 +125,22 @@ export default function Introduction() {
               }
             >
               <MediumIcon size={42} />
+            </Link>
+          </Tooltip>
+          <Tooltip
+            content={`${t("intro.social.whatsapp")} ${siteConfig.phone.display}`}
+            placement="top"
+          >
+            <Link
+              isExternal
+              aria-label={`${t("intro.social.whatsapp")} ${siteConfig.phone.display}`}
+              color="foreground"
+              href={getWhatsAppHref(tCommon("whatsapp.prefill"))}
+              onClick={() =>
+                trackSocialLinkClicked("whatsapp", siteConfig.links.whatsapp)
+              }
+            >
+              <WhatsAppIcon size={40} />
             </Link>
           </Tooltip>
         </div>

@@ -43,18 +43,17 @@
       ]
     },
     "pricing": {
-      "title": "Pricing & Project Cost Estimator",
-      "description": "A free two-minute estimator for websites, MVPs, mobile apps and AI agents, plus packages and maintenance plans in EUR, USD, GBP, CHF, CAD or TND.",
+      "title": "Pricing: Packages, Care Plans & Day Rate",
+      "description": "Fixed packages from MVP to full product, monthly care plans and a day rate, in your region's currency.",
       "keywords": [
         "mvp development cost",
-        "app development cost calculator",
-        "website cost calculator",
         "mobile app development cost",
-        "software development cost estimate",
         "website development cost uk",
         "website cost tunisia",
         "how much does it cost to build a saas",
-        "website maintenance cost"
+        "website maintenance cost",
+        "freelance developer rates",
+        "freelance developer day rate"
       ]
     },
     "projects": {
@@ -72,6 +71,22 @@
     "skills": {
       "title": "Skills & Tech Stack",
       "description": "The stack behind every project: Next.js, React, React Native, Node.js, NestJS, PostgreSQL, AI and LLM tooling, Docker, CI/CD and testing."
+    },
+    "estimator": {
+      "title": "Website & App Development Cost Calculator",
+      "description": "Free website and app development cost calculator: answer five questions, get a price range and a timeline, then download a PDF estimate. In your currency.",
+      "keywords": [
+        "website cost calculator",
+        "app development cost calculator",
+        "mobile app development cost calculator",
+        "website design cost calculator",
+        "website building cost calculator",
+        "website development cost calculator",
+        "software development cost estimate",
+        "estimate software development cost",
+        "website redesign cost calculator",
+        "project cost estimator"
+      ]
     }
   }
 }

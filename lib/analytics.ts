@@ -539,6 +539,15 @@ export const trackEstimatorStep = (step: string, position: number) => {
   });
 };
 
+/** The visitor downloaded their estimate as a PDF devis (layout, project). */
+export const trackDevisDownloaded = (template: string, kind: string) => {
+  trackAnalyticsEvent({
+    category: "pricing",
+    action: "devis_downloaded",
+    label: `${template}:${kind}`,
+  });
+};
+
 /** The visitor sent their estimator result from the in-page form. */
 export const trackEstimateSent = (
   kind: string,

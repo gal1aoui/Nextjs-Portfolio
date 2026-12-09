@@ -85,8 +85,8 @@ const recruiterQaByLanguage: Record<AppLanguage, RecruiterQuestion[]> = {
       id: "availability",
       question: "When can you start?",
       answers: [
-        "I usually reply within one business day. Send me a short brief or ask for a call, and I will confirm when I can start. [[contact]]",
-        "It depends on my current projects, so the quickest way to know is a short brief. I usually reply within one business day. [[contact]]",
+        "I usually reply within one business day. Send me a short brief, message me on WhatsApp or ask for a call, and I will confirm when I can start. [[contact]] [[whatsapp]]",
+        "It depends on my current projects, so the quickest way to know is a short brief or a WhatsApp message. I usually reply within one business day. [[contact]] [[whatsapp]]",
         "Tell me about the project and your deadline, and the start date will be in the written quote. For a tight date, there is a fast-track option. [[contact]] [[pricing]]",
       ],
     },
@@ -157,8 +157,8 @@ const recruiterQaByLanguage: Record<AppLanguage, RecruiterQuestion[]> = {
       id: "location",
       question: "Where are you based?",
       answers: [
-        "I am based in Tunisia, where clients get local prices in dinars, and I work remotely with clients in Europe, the US and Canada. My working day (UTC+1) overlaps fully with European business hours and with mornings in North America.",
-        "In Tunisia, on UTC+1. I work in English and French, for calls, documents and the product itself, and I can invoice in EUR, USD, GBP, CHF, CAD or TND. [[contact]]",
+        "I am based in Tunisia and work remotely with clients in Europe, the US and Canada. My working day (UTC+1) overlaps fully with European business hours and with mornings in North America.",
+        "In Tunisia, on UTC+1. I work in English and French, for calls, documents and the product itself, and I invoice in the currency of your region. [[contact]]",
         "I work remotely from Tunisia, with a lower cost base than London, Paris or New York, and the same stack and standards. [[pricing]]",
       ],
     },
@@ -204,8 +204,8 @@ const recruiterQaByLanguage: Record<AppLanguage, RecruiterQuestion[]> = {
       id: "availability",
       question: "Quand pouvez-vous commencer ?",
       answers: [
-        "Je réponds en général sous un jour ouvré. Envoyez-moi un court descriptif ou demandez un appel, et je vous confirme quand je peux commencer. [[contact]]",
-        "Cela dépend de mes projets en cours : le plus rapide est de m'envoyer un court descriptif. Je réponds en général sous un jour ouvré. [[contact]]",
+        "Je réponds en général sous un jour ouvré. Envoyez-moi un court descriptif, écrivez-moi sur WhatsApp ou demandez un appel, et je vous confirme quand je peux commencer. [[contact]] [[whatsapp]]",
+        "Cela dépend de mes projets en cours : le plus rapide est de m'envoyer un court descriptif ou un message WhatsApp. Je réponds en général sous un jour ouvré. [[contact]] [[whatsapp]]",
         "Présentez-moi le projet et votre échéance : la date de démarrage figurera dans le devis écrit. Pour un délai serré, une option accélérée existe. [[contact]] [[pricing]]",
       ],
     },
@@ -276,8 +276,8 @@ const recruiterQaByLanguage: Record<AppLanguage, RecruiterQuestion[]> = {
       id: "location",
       question: "Où êtes-vous basé ?",
       answers: [
-        "Je suis basé en Tunisie, où les clients ont des prix locaux en dinars, et je travaille à distance avec des clients en France, en Suisse, en Belgique, au Canada et aux États-Unis. Ma journée de travail (UTC+1) correspond aux horaires européens et recoupe les matinées nord-américaines.",
-        "En Tunisie, sur le fuseau UTC+1. Je travaille en français et en anglais, pour les échanges, les documents et le produit lui-même, et je peux facturer en EUR, USD, GBP, CHF, CAD ou TND. [[contact]]",
+        "Je suis basé en Tunisie et je travaille à distance avec des clients en France, en Suisse, en Belgique, au Canada et aux États-Unis. Ma journée de travail (UTC+1) correspond aux horaires européens et recoupe les matinées nord-américaines.",
+        "En Tunisie, sur le fuseau UTC+1. Je travaille en français et en anglais, pour les échanges, les documents et le produit lui-même, et je facture dans la devise de votre région. [[contact]]",
         "Je travaille à distance depuis la Tunisie, avec des coûts inférieurs à ceux de Paris, Genève ou Montréal, pour la même stack et les mêmes standards. [[pricing]]",
       ],
     },

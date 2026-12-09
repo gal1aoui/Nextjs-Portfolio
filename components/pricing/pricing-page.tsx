@@ -14,8 +14,12 @@ import { localizePath } from "@/i18n/routing";
 import { getTranslator } from "@/i18n/server";
 import type { AppLanguage } from "@/i18n/settings";
 
-import { CurrencyProvider, CurrencySwitcher, Price } from "./currency";
-import Estimator from "./estimator";
+import {
+  CurrencyProvider,
+  CurrencySwitcher,
+  Price,
+  RegionNote,
+} from "./currency";
 
 export default async function PricingPage({ lng }: { lng: AppLanguage }) {
   const { t } = await getTranslator(lng, "services");
@@ -35,31 +39,31 @@ export default async function PricingPage({ lng }: { lng: AppLanguage }) {
             {t("pricing.subtitle")}
           </p>
           <CurrencySwitcher className="mt-8" />
+          <RegionNote className="mt-2" />
         </header>
 
-        {/* The questionnaire leads: the Services page already lists what I
-            do with a starting price each, so this page answers "what will
-            mine cost" first, then shows the packages it maps to. */}
-        <section
-          aria-labelledby="estimator-title"
-          className="mt-12 scroll-mt-24 sm:mt-16"
-          id="estimator"
-        >
-          <p className="text-sm font-semibold uppercase tracking-wider text-primary">
-            {t("estimator.eyebrow")}
-          </p>
-          <h2 className="mt-2 text-3xl font-bold" id="estimator-title">
-            {t("estimator.title")}
-          </h2>
-          <p className="mb-8 mt-2 max-w-3xl text-default-600">
-            {t("estimator.subtitle")}
-          </p>
-          <Estimator />
-        </section>
+        {/* The questionnaire has its own page (the cost calculator), which
+            targets the calculator searches; this one leads with a way in. */}
+        <aside className="mt-10 flex flex-col gap-4 rounded-3xl border border-primary/30 bg-gradient-to-br from-primary/10 to-secondary/10 p-6 sm:mt-12 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div>
+            <h2 className="text-xl font-bold sm:text-2xl">
+              {t("pricing.estimatorTeaser.title")}
+            </h2>
+            <p className="mt-1 text-default-600">
+              {t("pricing.estimatorTeaser.text")}
+            </p>
+          </div>
+          <NextLink
+            className={`${primaryCta} shrink-0`}
+            href={localizePath(lng, "/estimator")}
+          >
+            {t("pricing.estimatorTeaser.cta")}
+          </NextLink>
+        </aside>
 
         <section
           aria-labelledby="packages-title"
-          className="mt-20 scroll-mt-24"
+          className="mt-16 scroll-mt-24"
           id="packages"
         >
           <h2 className="text-3xl font-bold" id="packages-title">

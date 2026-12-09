@@ -18,7 +18,13 @@ import dynamic from "next/dynamic";
 
 import { useTranslation } from "@/i18n/client";
 import { useModal } from "@/providers/modal-provider";
-import { trackContactFormOpened, trackContactFormStep } from "@/lib/analytics";
+import {
+  trackContactFormOpened,
+  trackContactFormStep,
+  trackSocialLinkClicked,
+} from "@/lib/analytics";
+import { getWhatsAppHref, siteConfig } from "@/config/site";
+import { WhatsAppIcon } from "@/components/icons";
 
 import { Button } from "../ui/button";
 import {
@@ -239,7 +245,19 @@ export default function ContactForm({
           </div>
         </div>
       </div>
-      <ModalFooter className="p-0">
+      <ModalFooter className="flex-wrap items-center p-0">
+        <a
+          className="mr-auto flex items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          href={getWhatsAppHref(t("whatsapp.prefill"))}
+          rel="noopener noreferrer"
+          target="_blank"
+          onClick={() =>
+            trackSocialLinkClicked("whatsapp", siteConfig.links.whatsapp)
+          }
+        >
+          <WhatsAppIcon size={16} />
+          {t("whatsapp.contactLink")}
+        </a>
         <Button
           endContent={<ViewIcon />}
           size="md"

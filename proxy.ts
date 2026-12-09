@@ -7,6 +7,8 @@ import {
   headerName,
   languages,
 } from "@/i18n/settings";
+import { COUNTRY_COOKIE, isCountryCode } from "@/config/pricing";
+import { getRouteKey, localizePath, translatedSlugs } from "@/i18n/routing";
 import {
   experienceModeCookieName,
   isExperienceMode,
@@ -63,6 +65,22 @@ export function proxy(request: NextRequest) {
       (lng) => pathname === `/${lng}` || pathname.startsWith(`/${lng}/`),
     ) || fallbackLng;
 
+  // Translated slugs: /fr/cost-calculator, /en/devis-en-ligne and
+  // /{lng}/estimator all land on the slug of the page's own language.
+  const routeKey = getRouteKey(pathname.slice(currentLanguage.length + 1));
+
+  if (translatedSlugs[routeKey]) {
+    const canonicalPath = localizePath(currentLanguage, routeKey);
+
+    if (canonicalPath !== pathname) {
+      const redirectUrl = request.nextUrl.clone();
+
+      redirectUrl.pathname = canonicalPath;
+
+      return NextResponse.redirect(redirectUrl, 308);
+    }
+  }
+
   // Note: /{lng} is deliberately NOT redirected for modern-cookie users —
   // the classic navbar/footer link Home to /{lng}, and redirecting it would
   // make the classic home unreachable from within the classic UI. Stickiness
@@ -83,6 +101,23 @@ export function proxy(request: NextRequest) {
     path: "/",
     sameSite: "lax",
   });
+
+  // Prices and invoicing follow the client's region. Vercel resolves the
+  // country from the connection; the price UI reads it from this cookie
+  // (pages stay static). Not set locally, where the time zone decides.
+  const country = request.headers.get("x-vercel-ip-country")?.toUpperCase();
+
+  if (
+    country &&
+    isCountryCode(country) &&
+    request.cookies.get(COUNTRY_COOKIE)?.value !== country
+  ) {
+    response.cookies.set(COUNTRY_COOKIE, country, {
+      maxAge: 60 * 60 * 24,
+      path: "/",
+      sameSite: "lax",
+    });
+  }
 
   return response;
 }

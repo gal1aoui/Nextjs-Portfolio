@@ -11,7 +11,8 @@
     "services": "Services",
     "pricing": "Tarifs",
     "mainNavigation": "Navigation principale",
-    "openMenu": "Ouvrir le menu"
+    "openMenu": "Ouvrir le menu",
+    "estimator": "Devis"
   },
   "language": {
     "en": "EN",
@@ -58,6 +59,11 @@
       "closing": "Au plaisir d'échanger avec vous."
     }
   },
+  "whatsapp": {
+    "label": "WhatsApp",
+    "prefill": "Bonjour Achref, je vous écris depuis votre site.",
+    "contactLink": "Vous préférez WhatsApp ? Écrivez-moi"
+  },
   "notFound": {
     "title": "Page introuvable",
     "description": "La page que vous cherchez n'existe pas ou a peut-être été déplacée.",
@@ -101,7 +107,8 @@
       "projects": "Voir mes projets",
       "blogs": "Lire mes articles",
       "skills": "Voir mes compétences",
-      "linkedin": "Me suivre sur LinkedIn"
+      "linkedin": "Me suivre sur LinkedIn",
+      "whatsapp": "M'écrire sur WhatsApp"
     }
   },
   "quickMenu": {

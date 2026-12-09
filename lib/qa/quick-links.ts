@@ -60,21 +60,24 @@ const RULES: {
   {
     token: "[[contact]]",
     patterns: {
-      en: /\b(contact|reach|hire|hiring|email|e-mail|get in touch|available|availability|start|call|meeting|work with you)\b/i,
-      fr: /\b(contact\w*|joindre|e-?mail|courriel|disponib\w*|commencer|d[ée]marrer|appel|rendez-vous|travailler avec vous)/i,
+      en: /\b(contact|reach|hire|hiring|email|e-mail|get in touch|available|availability|start|call|meeting|work with you|whatsapp|phone|telephone)\b/i,
+      fr: /\b(contact\w*|joindre|e-?mail|courriel|disponib\w*|commencer|d[ée]marrer|appel|rendez-vous|travailler avec vous|whatsapp|t[ée]l[ée]phone|num[ée]ro)/i,
     },
   },
 ];
 
 const MAX_TOKENS = 2;
 
+/** The direct channels that travel with the contact form. */
+const CONTACT_TOKENS = ["[[contact]]", "[[whatsapp]]", "[[linkedin]]"];
+
 /** Tokens the model may emit; stripped from its output before ours are added. */
 export const QUICK_LINK_TOKEN_PATTERN =
-  /\[\[(?:resume|linkedin|contact|services|pricing|projects|blogs|skills)\]\]/g;
+  /\[\[(?:resume|linkedin|whatsapp|contact|services|pricing|projects|blogs|skills)\]\]/g;
 
 /**
- * Up to two tokens for a question. "contact" always brings LinkedIn with it,
- * which fills the budget on its own.
+ * Up to two topics for a question. "contact" brings WhatsApp and LinkedIn
+ * with it, so a contact question gets up to three chips.
  */
 export function quickLinksFor(message: string, language: AppLanguage): string {
   const matched: string[] = [];
@@ -82,16 +85,14 @@ export function quickLinksFor(message: string, language: AppLanguage): string {
   for (const rule of RULES) {
     if (!rule.patterns[language].test(message)) continue;
 
-    if (rule.token === "[[contact]]") {
-      matched.push("[[contact]]", "[[linkedin]]");
-    } else {
-      matched.push(rule.token);
-    }
+    matched.push(rule.token);
 
     if (matched.length >= MAX_TOKENS) break;
   }
 
-  const tokens = matched.slice(0, MAX_TOKENS);
+  const tokens = matched
+    .flatMap((token) => (token === "[[contact]]" ? CONTACT_TOKENS : [token]))
+    .slice(0, CONTACT_TOKENS.length);
 
   return tokens.length > 0 ? `\n\n${tokens.join(" ")}` : "";
 }

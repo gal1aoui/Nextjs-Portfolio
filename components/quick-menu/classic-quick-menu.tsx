@@ -47,8 +47,7 @@ export default function ClassicQuickMenu() {
           label: t("quickMenu.items.estimate"),
           keywords: "estimator price cost budget prix tarif",
           icon: <PricingIcon size={16} />,
-          perform: () =>
-            router.push(`${localizePath(language, "/pricing")}#estimator`),
+          perform: () => router.push(localizePath(language, "/estimator")),
         },
         {
           id: "ask-ai",

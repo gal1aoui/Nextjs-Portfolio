@@ -137,7 +137,7 @@ A budget range helps both sides. It lets me propose options that fit instead of 
 
 ## Next step
 
-To see numbers for your own project, use the [price estimator](/pricing#estimator). It works like a website cost calculator: you pick the project type, size, features and options, and it returns a price range and a timeline in EUR, USD, GBP, CHF or CAD. A calculator gives you a range to plan with, not a binding quote.
+To see numbers for your own project, use the [price estimator](/estimator). It works like a website cost calculator: you pick the project type, size, features and options, and it returns a price range and a timeline in EUR, USD, GBP, CHF or CAD. A calculator gives you a range to plan with, not a binding quote.
 
 If the range fits, send me your answers to the checklist above and we can book a call. If it does not, I will tell you honestly whether a cheaper route, such as a template or a smaller first version, would serve you better.`,
     faq: [
@@ -295,7 +295,7 @@ Une fourchette de budget aide les deux parties. Elle me permet de proposer des o
 
 ## Prochaine étape
 
-Pour obtenir des chiffres sur votre propre projet, utilisez le [simulateur de prix](/pricing#estimator). Il fonctionne comme un calculateur de prix de site internet : vous choisissez le type de projet, la taille, les fonctionnalités et les options, et il renvoie une fourchette de prix et un délai en EUR, USD, GBP, CHF ou CAD. Un simulateur donne une fourchette pour planifier, pas un devis ferme.
+Pour obtenir des chiffres sur votre propre projet, utilisez le [simulateur de prix](/estimator). Il fonctionne comme un calculateur de prix de site internet : vous choisissez le type de projet, la taille, les fonctionnalités et les options, et il renvoie une fourchette de prix et un délai en EUR, USD, GBP, CHF ou CAD. Un simulateur donne une fourchette pour planifier, pas un devis ferme.
 
 Si la fourchette vous convient, envoyez-moi vos réponses à la liste ci-dessus et nous pourrons planifier un appel. Sinon, je vous dirai honnêtement si une solution moins chère, comme un modèle ou une première version plus petite, vous servirait mieux.`,
     faq: [

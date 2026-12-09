@@ -138,7 +138,7 @@ Walk away from anyone who keeps your domain in their own account or sells "unlim
 
 If you do not have a site yet, start with the build cost: the guide on [how much a website costs](/blogs/how-much-does-a-website-cost) covers ranges by site type. If you are weighing who should build and maintain it, [freelancer or agency](/blogs/freelance-developer-vs-agency) lays out the trade-offs.
 
-To see numbers for your own project, open the [price estimator](/pricing#estimator). You pick the project type, size, features and options, and get a range and timeline in EUR, USD, GBP, CHF or CAD. If you would rather talk it through, send me a message with your site address and what worries you most, and I will tell you which plan, if any, makes sense.`,
+To see numbers for your own project, open the [price estimator](/estimator). You pick the project type, size, features and options, and get a range and timeline in EUR, USD, GBP, CHF or CAD. If you would rather talk it through, send me a message with your site address and what worries you most, and I will tell you which plan, if any, makes sense.`,
     faq: [
       {
         question: "How much does website maintenance cost?",
@@ -302,7 +302,7 @@ Méfiez-vous de tout prestataire qui garde votre domaine dans son propre compte 
 
 Si vous n'avez pas encore de site, commencez par le coût de création : le guide sur le [prix d'un site internet](/blogs/prix-site-internet) détaille les fourchettes. Pour choisir qui construit et maintient le site, [freelance ou agence](/blogs/developpeur-freelance-ou-agence) expose les compromis.
 
-Pour des chiffres sur votre propre projet, ouvrez le [simulateur de prix](/pricing#estimator) : vous choisissez le type de projet, la taille, les fonctionnalités et les options, et vous obtenez une fourchette et un délai en EUR, USD, GBP, CHF ou CAD. Si vous préférez en discuter, écrivez-moi avec l'adresse de votre site et ce qui vous inquiète le plus, et je vous dirai quelle formule, le cas échéant, a du sens.`,
+Pour des chiffres sur votre propre projet, ouvrez le [simulateur de prix](/estimator) : vous choisissez le type de projet, la taille, les fonctionnalités et les options, et vous obtenez une fourchette et un délai en EUR, USD, GBP, CHF ou CAD. Si vous préférez en discuter, écrivez-moi avec l'adresse de votre site et ce qui vous inquiète le plus, et je vous dirai quelle formule, le cas échéant, a du sens.`,
     faq: [
       {
         question: "Combien coûte la maintenance d'un site internet ?",

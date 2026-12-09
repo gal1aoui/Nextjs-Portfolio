@@ -4,6 +4,7 @@ import StartProjectButton from "@/components/contact/start-project-button";
 import {
   CurrencyProvider,
   CurrencySwitcher,
+  RegionNote,
   Price,
 } from "@/components/pricing/currency";
 import DeviceMockup from "@/components/projects/device-mockup";
@@ -69,7 +70,7 @@ export default async function ServicesPage({ lng }: { lng: AppLanguage }) {
           <div className="mt-8 flex flex-wrap gap-3">
             <NextLink
               className={primaryCta}
-              href={localizePath(lng, "/pricing#estimator")}
+              href={localizePath(lng, "/estimator")}
             >
               {t("hero.primaryCta")}
             </NextLink>
@@ -97,7 +98,10 @@ export default async function ServicesPage({ lng }: { lng: AppLanguage }) {
               </h2>
               <p className="mt-2 text-default-600">{t("list.subtitle")}</p>
             </div>
-            <CurrencySwitcher className="self-start sm:self-auto" />
+            <div className="flex flex-col items-start gap-2 self-start sm:items-end sm:self-auto">
+              <CurrencySwitcher />
+              <RegionNote />
+            </div>
           </div>
 
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -274,7 +278,7 @@ export default async function ServicesPage({ lng }: { lng: AppLanguage }) {
             </StartProjectButton>
             <NextLink
               className={secondaryCta}
-              href={localizePath(lng, "/pricing#estimator")}
+              href={localizePath(lng, "/estimator")}
             >
               {t("cta.secondary")}
             </NextLink>

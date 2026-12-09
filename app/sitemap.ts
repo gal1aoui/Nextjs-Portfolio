@@ -34,6 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/", 1],
     ["/services", 0.9],
     ["/pricing", 0.9],
+    ["/estimator", 0.9],
     ["/projects", 0.8],
     ["/blogs", 0.7],
     ["/experience", 0.5],

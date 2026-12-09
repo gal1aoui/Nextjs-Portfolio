@@ -2,7 +2,8 @@
   "nav": {
     "home": "Home",
     "services": "Services",
-    "pricing": "Pricing"
+    "pricing": "Pricing",
+    "estimator": "Cost calculator"
   },
   "common": {
     "from": "from",
@@ -12,7 +13,9 @@
     "currency": "Currency",
     "seeWork": "See the work",
     "learnMore": "Details",
-    "between": "{{low}} to {{high}}"
+    "between": "{{low}} to {{high}}",
+    "regionNote": "Your region: {{region}}. Invoiced in {{currency}}.",
+    "regionNoteLocal": "Your region: {{region}}. Local prices, invoiced in {{currency}}."
   },
   "hero": {
     "eyebrow": "Freelance product development",
@@ -182,7 +185,7 @@
       },
       {
         "question": "Do you work with businesses in Tunisia?",
-        "answer": "Yes. Startups and businesses based in Tunisia get local prices in Tunisian dinars (TND), and we can work in French, English or Arabic."
+        "answer": "Yes. I work with startups and businesses based in Tunisia, and we can work in French, English or Arabic."
       },
       {
         "question": "Do you work alone or with a team?",
@@ -198,7 +201,7 @@
       },
       {
         "question": "How do payments work?",
-        "answer": "Fixed-price projects are paid by milestone, on a schedule agreed in the quote before work starts. Care plans are billed monthly, and I can invoice in EUR, USD, GBP, CHF, CAD or TND."
+        "answer": "Fixed-price projects are paid by milestone, on a schedule agreed in the quote before work starts. Care plans are billed monthly, in the currency of your region."
       },
       {
         "question": "Which languages do you work in?",
@@ -215,7 +218,7 @@
   "pricing": {
     "eyebrow": "Pricing",
     "title": "Clear prices for web, mobile and AI projects",
-    "subtitle": "A two-minute estimator, packages, care plans and rates, in your currency. Every project gets a written fixed quote before work starts.",
+    "subtitle": "Packages, care plans and rates in your currency. Every project gets a written fixed quote before work starts.",
     "packagesTitle": "Packages, from MVP to complete product",
     "packagesSubtitle": "Most projects fit one of these. Prices are starting points for the smallest version; your quote follows your scope.",
     "popular": "Most popular",
@@ -230,9 +233,14 @@
     "dayRate": "Day rate",
     "hourlyRate": "Hourly rate",
     "thirdParty": "Prices exclude third-party costs that stay on your own accounts: hosting, domains, app store fees, paid APIs and AI model usage. VAT may apply depending on your country.",
-    "disclaimer": "Amounts in currencies other than EUR are converted with indicative rates and rounded. Prices in Tunisian dinars (TND) are local prices for clients based in Tunisia.",
+    "disclaimer": "Prices follow your region, detected from your connection, and you are invoiced in its currency. Conversions use indicative rates, rounded.",
     "quoteSubject": "Quote request: {{name}} package",
-    "planSubject": "Care plan: {{name}}"
+    "planSubject": "Care plan: {{name}}",
+    "estimatorTeaser": {
+      "title": "Not sure which package fits?",
+      "text": "The cost calculator prices your project in two minutes and gives you a PDF estimate to share.",
+      "cta": "Open the cost calculator"
+    }
   },
   "packages": {
     "launch": {
@@ -446,6 +454,8 @@
       "privacy": "Used only to reply to you.",
       "error": "Sending failed. Try again, or use the contact form below.",
       "call": "Prefer to pick a call time? Open the contact form",
+      "whatsapp": "Or message me on WhatsApp",
+      "whatsappPrefill": "Hello Achref, I used your cost calculator. Project: {{project}}. Estimate: {{range}}, {{weeks}}. Can we talk about it?",
       "successTitle": "Thanks {{name}}, your estimate is on its way.",
       "successText": "I usually reply within one business day."
     },
@@ -460,6 +470,63 @@
       "estimate": "Estimate",
       "none": "none",
       "line": "{{label}}: {{value}}"
+    },
+    "devis": {
+      "title": "Download your estimate as a PDF",
+      "subtitle": "Pick a layout. The PDF lists every line, the range and the next steps, ready to share with your team.",
+      "templateLabel": "Layout",
+      "templates": {
+        "classic": {
+          "label": "Classic",
+          "hint": "Formal, navy accents"
+        },
+        "modern": {
+          "label": "Modern",
+          "hint": "Bold color header"
+        },
+        "minimal": {
+          "label": "Minimal",
+          "hint": "Light and airy"
+        }
+      },
+      "download": "Download the PDF",
+      "generating": "Preparing the PDF…",
+      "error": "The PDF could not be created. Try again.",
+      "nameHint": "Add your name or company above to put them on the PDF.",
+      "pdf": {
+        "title": "PROJECT ESTIMATE",
+        "prefix": "EST",
+        "fileName": "estimate-achref-gallaoui",
+        "number": "No. {{number}}",
+        "date": "Date: {{date}}",
+        "issuerRole": "Freelance full-stack developer",
+        "for": "Prepared for",
+        "forFallback": "Your project",
+        "project": "Project",
+        "timeline": "Timeline",
+        "description": "Description",
+        "days": "Days",
+        "rate": "Day rate",
+        "amount": "Amount",
+        "lines": {
+          "base": "{{kind}}: core build ({{scope}})",
+          "languages_one": "One more interface language",
+          "languages_other": "{{count}} more interface languages",
+          "companionMobile": "Companion mobile app (iOS and Android)",
+          "companionDesktop": "Companion desktop app",
+          "delivery": "Scoping, testing, deployment and handover",
+          "rush": "Fast-track (+25%)"
+        },
+        "subtotal": "Base estimate",
+        "range": "Expected range after scoping",
+        "notesTitle": "Notes",
+        "notes": {
+          "indicative": "This is an indicative estimate, not a binding quote. A written fixed quote follows a short call, once the scope is clear.",
+          "excludes": "Prices exclude third-party costs (hosting, domains, app store fees, paid APIs, AI usage) and VAT where it applies.",
+          "currency": "Amounts in {{currency}}. You are invoiced in the currency of your region."
+        },
+        "footer": "Estimate made on {{site}}"
+      }
     }
   },
   "pricingFaq": {
@@ -478,8 +545,8 @@
         "answer": "Most projects are fixed-price per milestone, agreed in writing before work starts. Ongoing work runs on a monthly care plan or by the hour, from EUR 32 an hour."
       },
       {
-        "question": "Can I pay in Tunisian dinars?",
-        "answer": "Yes, if your business is based in Tunisia. Pick TND above to see local prices: the same packages and care plans, priced for the Tunisian market and invoiced in dinars."
+        "question": "Which currency will I be invoiced in?",
+        "answer": "Your region's, detected from your connection: for example EUR in Europe, GBP in the UK, CHF in Switzerland, USD in the US or CAD in Canada. The site shows its prices in that currency."
       },
       {
         "question": "What is not included in the price?",
@@ -494,5 +561,57 @@
         "answer": "Not always. A simple site can run for months without changes, but domains, certificates, dependencies and backups still need someone watching. A care plan covers that for a fixed monthly price."
       }
     ]
+  },
+  "estimatorPage": {
+    "eyebrow": "Cost calculator",
+    "title": "Website and app development cost calculator",
+    "subtitle": "Answer five questions and get a price range, a timeline and a PDF estimate you can share. Free, about two minutes.",
+    "how": {
+      "title": "How the calculator works",
+      "steps": [
+        {
+          "title": "Describe the project",
+          "text": "Website, store, web app, mobile app, desktop app or AI agent, then its size, features and extras."
+        },
+        {
+          "title": "Get your range",
+          "text": "Priced from my day rate and past projects, in your region's currency, with a realistic timeline."
+        },
+        {
+          "title": "Keep it or send it",
+          "text": "Download a PDF estimate in one of three layouts, or send it to me for a written fixed quote."
+        }
+      ]
+    },
+    "faq": {
+      "title": "Calculator questions",
+      "items": [
+        {
+          "question": "How is the price calculated?",
+          "answer": "Each answer adds working days: the base build for the project type and size, then features, extras and languages, plus scoping, testing and deployment. Days times my day rate give the estimate, and the range allows for what a short call usually uncovers."
+        },
+        {
+          "question": "Is the PDF estimate a binding quote?",
+          "answer": "No. It is an indicative estimate to share with your team or partners. The binding document is the written fixed quote I send after a short call, once the scope is clear."
+        },
+        {
+          "question": "Which currency does it use?",
+          "answer": "Your region's, detected from your connection, for example EUR, USD, GBP, CHF or CAD. You are invoiced in the same currency."
+        },
+        {
+          "question": "What happens after I send my estimate?",
+          "answer": "I usually reply within one business day, with a few questions or a call slot. The fixed quote follows the call, with its milestones."
+        },
+        {
+          "question": "Does it work for a website redesign?",
+          "answer": "Yes. Pick the type and size of the new version: the range covers the rebuild. Mention the current site when you send your estimate, so the fixed quote accounts for what can be reused."
+        }
+      ]
+    },
+    "packages": {
+      "title": "Prefer fixed packages?",
+      "text": "Launch, MVP, Product and Scale, with care plans and a day rate.",
+      "cta": "See pricing"
+    }
   }
 }

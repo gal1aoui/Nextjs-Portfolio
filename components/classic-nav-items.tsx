@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import {
   AboutIcon,
   BlogIcon,
+  CalculatorIcon,
   ExperienceIcon,
   PricingIcon,
   ProjectsIcon,
@@ -29,6 +30,7 @@ const NAV_ENTRIES = [
   { key: "/services", labelKey: "navbar.services", Icon: ServicesIcon },
   { key: "/projects", labelKey: "navbar.projects", Icon: ProjectsIcon },
   { key: "/pricing", labelKey: "navbar.pricing", Icon: PricingIcon },
+  { key: "/estimator", labelKey: "navbar.estimator", Icon: CalculatorIcon },
   { key: "/blogs", labelKey: "navbar.blogs", Icon: BlogIcon },
   { key: "/experience", labelKey: "navbar.experience", Icon: ExperienceIcon },
   { key: "/skills", labelKey: "navbar.skills", Icon: SkillsIcon },
